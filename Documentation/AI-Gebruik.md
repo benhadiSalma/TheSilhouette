@@ -31,6 +31,34 @@ ontwikkelingsdatabank in plaats van LocalDB.
 - appsettings.json
 - Data/Migrations/
 
+## 11/12/2026 - Basisgegevens en databankseeding
+
+- Tool: ChatGPT
+- Bron: https://chatgpt.com/
+- Prompt: Terminaloutput van de geslaagde
+  EF Core-migraties, als vervolg op het projectplan.
+- Doel: ondersteuning bij het implementeren
+  van asynchrone databankseeding.
+
+### Betrokken bestanden
+
+- Data/DbSeeder.cs
+- Program.cs
+
+### Gebruikte concepten
+
+- Asynchrone verwerking
+- Dependency injection
+- RoleManager
+- LINQ
+- Logging
+- Exception handling
+
+### Eigen aanpassingen
+
+Aan te vullen na eigen controle, aanpassing
+en uitvoering van de testen.
+
 ### Eigen aanpassingen
 
 Aan te vullen na controle en aanpassing van de code.

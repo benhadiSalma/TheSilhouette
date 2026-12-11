@@ -67,4 +67,21 @@ app.MapControllerRoute(
 app.MapRazorPages()
    .WithStaticAssets();
 
+// Initialiseert de databank voordat de applicatie start.
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    try
+    {
+        await DbSeeder.SeedAsync(scope.ServiceProvider);
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogError(
+            ex,
+            "Er is een fout opgetreden tijdens de databankseeding.");
+
+        throw;
+    }
+}
+
 app.Run();
