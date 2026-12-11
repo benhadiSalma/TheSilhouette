@@ -1,0 +1,38 @@
+@page
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Registratie voltooid";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5 text-center">
+
+    <h1>Registratie voltooid</h1>
+
+    @if (TempData["EmailError"] != null)
+    {
+        <div class="alert alert-warning">
+            @TempData["EmailError"]
+        </div>
+    }
+
+    <p>
+        Je account werd aangemaakt.
+        Bevestig eerst je e-mailadres voordat je je aanmeldt.
+    </p>
+
+    <a asp-area="Identity"
+       asp-page="/Account/ResendEmailConfirmation"
+       class="btn btn-outline-dark">
+        Bevestigingsmail opnieuw aanvragen
+    </a>
+
+    <a asp-area="Identity"
+       asp-page="/Account/Login"
+       class="btn btn-dark">
+        Naar aanmelden
+    </a>
+
+</div>

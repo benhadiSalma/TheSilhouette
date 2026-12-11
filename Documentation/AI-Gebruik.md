@@ -54,7 +54,38 @@ ontwikkelingsdatabank in plaats van LocalDB.
 - Logging
 - Exception handling
 
+## 11/12/2026 - Aangepaste registratie
 
+- Tool: ChatGPT
+- Bron: https://chatgpt.com/
+- Prompt: Terminaloutput na het verwijderen van
+  de incompatibele scaffolding-tool, als vervolg
+  op het projectplan van TheSilhouette.
+- Doel: handmatige implementatie van een
+  aangepast registratieformulier.
+
+### Betrokken bestanden
+
+- Areas/Identity/Pages/Account/Register.cshtml
+- Areas/Identity/Pages/Account/Register.cshtml.cs
+- Areas/Identity/Pages/Account/RegisterConfirmation.cshtml
+
+### Gebruikte concepten
+
+- ASP.NET Core Identity
+- Razor Pages
+- Data Annotations
+- Dependency injection
+- Asynchrone verwerking
+- Databanktransacties
+- Automatische roltoekenning
+- E-mailverificatietokens
+- Logging
+
+### Eigen aanpassingen
+
+Aan te vullen na eigen controle, aanpassing
+en uitvoering van de testen.
 
 ## Identity en autorisatie
 

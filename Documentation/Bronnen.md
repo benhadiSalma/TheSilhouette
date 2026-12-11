@@ -13,3 +13,11 @@
 
 - Microsoft Learn - UserManager
   https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.usermanager-1
+
+  ## Aangepaste registratie en e-mailverificatie
+
+- Microsoft Learn - Add custom user data to Identity
+  https://learn.microsoft.com/en-us/aspnet/core/security/authentication/add-user-data
+
+- Microsoft Learn - Account confirmation
+  https://learn.microsoft.com/en-us/aspnet/core/security/authentication/accconfirm
