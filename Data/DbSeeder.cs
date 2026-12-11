@@ -24,6 +24,9 @@ namespace TheSilhouette.Data
             await SeedRolesAsync(roleManager, logger);
             await SeedCategoriesAsync(context, logger);
 
+            // Voegt optionele demogegevens toe in de ontwikkelomgeving.
+            await DemoDataSeeder.SeedAsync(services);
+
             logger.LogInformation("Databankseeding voltooid.");
         }
 

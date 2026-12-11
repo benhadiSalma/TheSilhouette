@@ -5,3 +5,11 @@
 
 - Microsoft Learn - RoleManager
   https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.rolemanager-1
+
+  ## Demogegevens en beveiliging
+
+- Microsoft Learn - Safe storage of app secrets
+  https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets
+
+- Microsoft Learn - UserManager
+  https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.usermanager-1

@@ -54,14 +54,7 @@ ontwikkelingsdatabank in plaats van LocalDB.
 - Logging
 - Exception handling
 
-### Eigen aanpassingen
 
-Aan te vullen na eigen controle, aanpassing
-en uitvoering van de testen.
-
-### Eigen aanpassingen
-
-Aan te vullen na controle en aanpassing van de code.
 
 ## Identity en autorisatie
 
