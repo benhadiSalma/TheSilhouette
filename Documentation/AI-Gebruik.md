@@ -206,6 +206,14 @@ en uitvoering van de testen.
 Aan te vullen na eigen controle, aanpassingen
 en uitvoering van de testen.
 
+### Uitgevoerde testen
+
+- Categorieën ophalen: HTTP 200 OK.
+- Persoonlijke kledingstukken ophalen: HTTP 200 OK.
+- Nieuw kledingstuk aanmaken: HTTP 201 Created.
+- Synchronisatie tussen de REST API en de
+  MVC-webapplicatie succesvol gecontroleerd.
+
 ## Identity en autorisatie
 
 - Microsoft Learn - Configure ASP.NET Core Identity
