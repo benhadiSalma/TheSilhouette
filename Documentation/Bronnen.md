@@ -71,3 +71,20 @@
 
 - curl - Documentation
   https://curl.se/docs/manpage.html
+
+  ## REST API outfitbeheer
+
+- Microsoft Learn - Create web APIs with ASP.NET Core
+  https://learn.microsoft.com/en-us/aspnet/core/web-api/
+
+- Microsoft Learn - Many-to-many relationships
+  https://learn.microsoft.com/en-us/ef/core/modeling/relationships/many-to-many
+
+- Microsoft Learn - Saving related data
+  https://learn.microsoft.com/en-us/ef/core/saving/related-data
+
+- Microsoft Learn - Eager loading
+  https://learn.microsoft.com/en-us/ef/core/querying/related-data/eager
+
+- curl - Documentation
+  https://curl.se/docs/manpage.html

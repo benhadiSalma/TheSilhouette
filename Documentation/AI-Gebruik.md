@@ -213,6 +213,72 @@ en uitvoering van de testen.
 - Nieuw kledingstuk aanmaken: HTTP 201 Created.
 - Synchronisatie tussen de REST API en de
   MVC-webapplicatie succesvol gecontroleerd.
+  ## 13/12/2026 - REST API outfitbeheer
+
+- Tool: ChatGPT
+- Bron: https://chatgpt.com/
+- Prompt: "cest fait", als vervolg op de REST API
+  voor kledingstukken en categorieën.
+
+### Doel
+
+Een beveiligde REST API ontwikkelen waarmee
+de toekomstige MAUI-applicatie persoonlijke
+outfits kan aanmaken, raadplegen, wijzigen
+en verwijderen.
+
+De gebruiker kan kledingstukken combineren
+en outfits toevoegen aan zijn favorieten.
+
+### Betrokken bestanden
+
+- Controllers/Api/OutfitsApiController.cs
+- Models/DTOs/OutfitDtos.cs
+
+### Hergebruikte componenten
+
+- ApplicationDbContext
+- ApplicationUser
+- Outfit
+- OutfitItem
+- ClothingItem
+- ApiAccess authorization policy
+
+### Gebruikte concepten
+
+- REST API en CRUD
+- HTTP-methodes: GET, POST, PUT, PATCH en DELETE
+- HTTP-statuscodes
+- JSON
+- Data Transfer Objects
+- Data Annotations
+- Many-to-many relaties
+- Samengestelde primaire sleutels
+- Entity Framework Core
+- LINQ en IQueryable
+- Include en ThenInclude
+- Dependency injection
+- Bearer Token-authenticatie
+- Controle van gegevenseigendom
+- Asynchrone verwerking
+- Logging en exception handling
+
+### Testplan
+
+- Outfits ophalen via curl.
+- Een outfit aanmaken met meerdere kledingstukken.
+- De samenstelling van een outfit wijzigen.
+- De favorietenstatus aanpassen via PATCH.
+- Zoeken en filteren.
+- Synchronisatie tussen MVC en API controleren.
+- Onbevoegde toegang weigeren.
+- Een outfit verwijderen zonder de kledingstukken
+  zelf te verwijderen.
+
+### Uitgevoerde testen en eigen aanpassingen
+
+Aan te vullen na het uitvoeren van de testen
+en het controleren van de resultaten.
 
 ## Identity en autorisatie
 
