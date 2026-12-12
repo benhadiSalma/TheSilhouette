@@ -53,6 +53,63 @@ builder.Services.Configure<SecurityStampValidatorOptions>(
 
 // Registreert de service voor kledingafbeeldingen.
 builder.Services.AddScoped<ClothingImageService>();
+
+// Registreert Bearer Token-authenticatie voor de mobiele API.
+builder.Services.AddAuthentication()
+    .AddBearerToken(IdentityConstants.BearerScheme, options =>
+    {
+        options.BearerTokenExpiration = TimeSpan.FromMinutes(30);
+        options.RefreshTokenExpiration = TimeSpan.FromDays(7);
+    });
+
+// Beveiligt de API zonder de bestaande MVC-authenticatie te wijzigen.
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("ApiAccess", policy =>
+    {
+        policy.AddAuthenticationSchemes(
+            IdentityConstants.BearerScheme);
+
+        policy.RequireAuthenticatedUser();
+
+        policy.RequireRole(
+            "Admin",
+            "Moderator",
+            "Member");
+
+        // Controleert bij iedere aanvraag de actuele accountstatus.
+        policy.RequireAssertion(async context =>
+        {
+            if (context.User.Identity?.IsAuthenticated != true ||
+                context.Resource is not HttpContext httpContext)
+            {
+                return false;
+            }
+
+            var signInManager = httpContext.RequestServices
+                .GetRequiredService<SignInManager<ApplicationUser>>();
+
+            var userManager = httpContext.RequestServices
+                .GetRequiredService<UserManager<ApplicationUser>>();
+
+            var user = await signInManager
+                .ValidateSecurityStampAsync(context.User);
+
+            if (user == null)
+            {
+                return false;
+            }
+
+            if (await userManager.IsLockedOutAsync(user))
+            {
+                return false;
+            }
+
+            return await signInManager.CanSignInAsync(user);
+        });
+    });
+});
+
 var app = builder.Build();
 // Registreert HTTP-aanvragen en hun uitvoeringstijd.
 app.UseMiddleware<RequestLoggingMiddleware>();
@@ -83,6 +140,8 @@ app.MapControllerRoute(
 
 app.MapRazorPages()
    .WithStaticAssets();
+// Registreert de REST API-controllers.
+app.MapControllers();
 
 // Initialiseert de databank voordat de applicatie start.
 await using (var scope = app.Services.CreateAsyncScope())

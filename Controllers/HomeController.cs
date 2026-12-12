@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TheSilhouette.Models;
+using Microsoft.AspNetCore.Diagnostics;
 
 namespace TheSilhouette.Controllers
 {
@@ -25,15 +26,26 @@ namespace TheSilhouette.Controllers
             return View();
         }
 
-        // Toont een veilige foutpagina zonder technische details.
         [AllowAnonymous]
         [IgnoreAntiforgeryToken]
         [ResponseCache(
-            Duration = 0,
-            Location = ResponseCacheLocation.None,
-            NoStore = true)]
+    Duration = 0,
+    Location = ResponseCacheLocation.None,
+    NoStore = true)]
         public IActionResult Error()
         {
+            var exception = HttpContext.Features
+                .Get<IExceptionHandlerPathFeature>();
+
+            // Geeft JSON-fouten terug voor API-aanvragen.
+            if (exception != null &&
+                new PathString(exception.Path).StartsWithSegments("/api"))
+            {
+                return Problem(
+                    title: "Er is een onverwachte fout opgetreden.",
+                    statusCode: 500);
+            }
+
             if (Response.StatusCode < 400)
             {
                 Response.StatusCode = 500;
