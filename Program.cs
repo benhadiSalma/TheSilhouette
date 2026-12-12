@@ -4,6 +4,7 @@ using TheSilhouette.Data;
 using TheSilhouette.Models;
 using TheSilhouette.Services;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using TheSilhouette.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,6 +54,8 @@ builder.Services.Configure<SecurityStampValidatorOptions>(
 // Registreert de service voor kledingafbeeldingen.
 builder.Services.AddScoped<ClothingImageService>();
 var app = builder.Build();
+// Registreert HTTP-aanvragen en hun uitvoeringstijd.
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

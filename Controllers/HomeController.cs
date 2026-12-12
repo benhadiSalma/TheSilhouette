@@ -1,24 +1,48 @@
-using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TheSilhouette.Models;
 
-namespace TheSilhouette.Controllers;
-
-public class HomeController : Controller
+namespace TheSilhouette.Controllers
 {
-    public IActionResult Index()
+    public class HomeController : Controller
     {
-        return View();
-    }
+        private readonly ILogger<HomeController> _logger;
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
+        public HomeController(ILogger<HomeController> logger)
+        {
+            _logger = logger;
+        }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        // Toont de startpagina.
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        // Toont het privacybeleid.
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        // Toont een veilige foutpagina zonder technische details.
+        [AllowAnonymous]
+        [IgnoreAntiforgeryToken]
+        [ResponseCache(
+            Duration = 0,
+            Location = ResponseCacheLocation.None,
+            NoStore = true)]
+        public IActionResult Error()
+        {
+            if (Response.StatusCode < 400)
+            {
+                Response.StatusCode = 500;
+            }
+
+            return View(new ErrorViewModel
+            {
+                RequestId = HttpContext.TraceIdentifier
+            });
+        }
     }
 }
