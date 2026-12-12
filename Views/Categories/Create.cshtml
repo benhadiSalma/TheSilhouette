@@ -1,0 +1,43 @@
+@model TheSilhouette.Models.Category
+
+@{
+    ViewData["Title"] = "Nieuwe categorie";
+}
+
+<div class="container mt-4">
+
+    <h1>Nieuwe categorie</h1>
+
+    <p class="text-muted">
+        Voeg een nieuwe kledingcategorie toe.
+    </p>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <form asp-action="Create" method="post">
+
+                <partial name="_CategoryForm" model="Model" />
+
+                <button type="submit"
+                        class="btn btn-dark">
+                    Toevoegen
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Annuleren
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

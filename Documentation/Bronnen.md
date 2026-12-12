@@ -21,3 +21,14 @@
 
 - Microsoft Learn - Account confirmation
   https://learn.microsoft.com/en-us/aspnet/core/security/authentication/accconfirm
+
+  ## CRUD kledingcategorieën
+
+- Microsoft Learn - CRUD implementeren met EF Core
+  https://learn.microsoft.com/nl-nl/aspnet/core/data/ef-mvc/crud
+
+- Microsoft Learn - Cascade Delete
+  https://learn.microsoft.com/en-us/ef/core/saving/cascade-delete
+
+- Microsoft Learn - Indexes
+  https://learn.microsoft.com/en-us/ef/core/modeling/indexes

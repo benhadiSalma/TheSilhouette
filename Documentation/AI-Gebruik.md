@@ -87,6 +87,46 @@ ontwikkelingsdatabank in plaats van LocalDB.
 Aan te vullen na eigen controle, aanpassing
 en uitvoering van de testen.
 
+## 12/12/2026 - CRUD kledingcategorieën
+
+- Tool: ChatGPT
+- Bron: https://chatgpt.com/
+- Prompt: "go go", als vervolg op het gebruikersbeheer.
+- Doel: ondersteuning bij het implementeren van
+  CRUD-functionaliteiten voor kledingcategorieën.
+
+### Betrokken bestanden
+
+- Controllers/CategoriesController.cs
+- Views/Categories/Index.cshtml
+- Views/Categories/Create.cshtml
+- Views/Categories/Edit.cshtml
+- Views/Categories/Details.cshtml
+- Views/Categories/Delete.cshtml
+- Views/Categories/_CategoryForm.cshtml
+- Views/Shared/_Layout.cshtml
+
+### Gebruikte concepten
+
+- MVC
+- CRUD
+- Entity Framework Core
+- LINQ
+- Partial Views
+- Dependency injection
+- Asynchrone verwerking
+- Role-based authorization
+- ModelState-validatie
+- CSRF-beveiliging
+- Logging
+- Exception handling
+- Referentiële integriteit
+
+### Eigen aanpassingen
+
+Aan te vullen na eigen controle, aanpassingen
+en uitvoering van de testen.
+
 ## Identity en autorisatie
 
 - Microsoft Learn - Configure ASP.NET Core Identity

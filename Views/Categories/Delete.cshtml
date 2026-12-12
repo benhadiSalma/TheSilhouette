@@ -1,0 +1,66 @@
+@model TheSilhouette.Models.Category
+
+@{
+    ViewData["Title"] = "Categorie verwijderen";
+    string? deleteReason = ViewData["DeleteReason"] as string;
+}
+
+<div class="container mt-4">
+
+    <h1>Categorie verwijderen</h1>
+
+    @if (deleteReason != null)
+    {
+        <div class="alert alert-warning">
+            @deleteReason
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            Ben je zeker dat je deze categorie wilt verwijderen?
+            Deze actie kan niet ongedaan worden gemaakt.
+        </div>
+    }
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h4>@Model.Name</h4>
+
+            <p>
+                @(Model.Description ?? "Geen beschrijving")
+            </p>
+
+        </div>
+
+    </div>
+
+    @if (deleteReason == null)
+    {
+        <form asp-action="Delete"
+              asp-route-id="@Model.Id"
+              method="post">
+
+            <button type="submit"
+                    class="btn btn-danger">
+                Definitief verwijderen
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Annuleren
+            </a>
+
+        </form>
+    }
+    else
+    {
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Terug naar categorieën
+        </a>
+    }
+
+</div>

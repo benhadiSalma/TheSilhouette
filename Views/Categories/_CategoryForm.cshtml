@@ -1,0 +1,52 @@
+@model TheSilhouette.Models.Category
+
+@{
+    bool isDefault = ViewData["IsDefaultCategory"] is true;
+}
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger"></div>
+
+<div class="mb-3">
+
+    <label asp-for="Name" class="form-label">
+        Naam
+    </label>
+
+    @if (isDefault)
+    {
+        <input asp-for="Name"
+               class="form-control"
+               readonly />
+
+        <small class="text-muted">
+            De naam van een standaardcategorie kan niet worden gewijzigd.
+        </small>
+    }
+    else
+    {
+        <input asp-for="Name"
+               class="form-control"
+               placeholder="Bijvoorbeeld: Handtassen" />
+    }
+
+    <span asp-validation-for="Name"
+          class="text-danger"></span>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Description" class="form-label">
+        Beschrijving
+    </label>
+
+    <textarea asp-for="Description"
+              class="form-control"
+              rows="4"
+              placeholder="Beschrijf deze categorie"></textarea>
+
+    <span asp-validation-for="Description"
+          class="text-danger"></span>
+
+</div>
