@@ -1,0 +1,42 @@
+@model TheSilhouette.Models.ViewModels.ClothingItemFormViewModel
+
+@{
+    ViewData["Title"] = "Kledingstuk toevoegen";
+}
+
+<div class="container mt-4">
+
+    <h1>Kledingstuk toevoegen</h1>
+
+    <p class="text-muted">
+        Voeg een nieuw kledingstuk toe aan je garderobe.
+    </p>
+
+    <div class="row">
+        <div class="col-lg-7">
+
+            <form asp-action="Create"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <partial name="_ClothingForm" model="Model" />
+
+                <button type="submit" class="btn btn-dark">
+                    Toevoegen
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Annuleren
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

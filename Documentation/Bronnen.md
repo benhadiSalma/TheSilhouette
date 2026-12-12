@@ -32,3 +32,14 @@
 
 - Microsoft Learn - Indexes
   https://learn.microsoft.com/en-us/ef/core/modeling/indexes
+
+  ## Persoonlijke kledingkast en bestandsuploads
+
+- Microsoft Learn - Upload files in ASP.NET Core
+  https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads
+
+- Microsoft Learn - Model validation
+  https://learn.microsoft.com/en-us/aspnet/core/mvc/models/validation
+
+- Microsoft Learn - Static files
+  https://learn.microsoft.com/en-us/aspnet/core/fundamentals/static-files

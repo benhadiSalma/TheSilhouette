@@ -1,0 +1,59 @@
+@model TheSilhouette.Models.ViewModels.ClothingItemFormViewModel
+
+@{
+    ViewData["Title"] = "Kledingstuk wijzigen";
+}
+
+<div class="container mt-4">
+
+    <h1>Kledingstuk wijzigen</h1>
+
+    <div class="row">
+
+        <div class="col-lg-7">
+
+            <form asp-action="Edit"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <partial name="_ClothingForm" model="Model" />
+
+                <p class="text-muted">
+                    Laat het fotoveld leeg om de huidige foto te behouden.
+                </p>
+
+                <button type="submit" class="btn btn-dark">
+                    Wijzigingen opslaan
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Annuleren
+                </a>
+
+            </form>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            @if (ViewBag.HasImage == true)
+            {
+                <h5>Huidige foto</h5>
+
+                <img src="@Url.Action("Photo", new { id = Model.Id })"
+                     class="img-fluid rounded"
+                     style="max-height: 400px;"
+                     alt="Huidige foto" />
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -42,7 +42,16 @@ builder.Services.AddControllersWithViews();
 
 // Registreert de e-mailservice voor Identity.
 builder.Services.AddTransient<IEmailSender, EmailSender>();
+// Controleert bij elke aanvraag of de beveiligingscookie
+// van de gebruiker nog geldig is.
+builder.Services.Configure<SecurityStampValidatorOptions>(
+    options =>
+    {
+        options.ValidationInterval = TimeSpan.Zero;
+    });
 
+// Registreert de service voor kledingafbeeldingen.
+builder.Services.AddScoped<ClothingImageService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

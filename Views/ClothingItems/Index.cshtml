@@ -1,0 +1,160 @@
+@model IEnumerable<TheSilhouette.Models.ClothingItem>
+
+@{
+    ViewData["Title"] = "Mijn kledingkast";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>Mijn kledingkast</h1>
+            <p class="text-muted">
+                Ontdek en organiseer jouw persoonlijke garderobe.
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-dark">
+            + Kledingstuk
+        </a>
+    </div>
+
+    @if (TempData["ClothingSuccess"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["ClothingSuccess"]
+        </div>
+    }
+
+    @if (TempData["ClothingError"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ClothingError"]
+        </div>
+    }
+
+    <form asp-action="Index" method="get" class="row g-2 mb-4">
+
+        <div class="col-md-5">
+            <input type="search"
+                   name="search"
+                   value="@ViewBag.Search"
+                   class="form-control"
+                   placeholder="Zoek op naam, kleur of merk..." />
+        </div>
+
+        <div class="col-md-4">
+            <select name="categoryId"
+                    asp-items="ViewBag.Categories"
+                    class="form-select">
+                <option value="">Alle categorieën</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-dark">
+                Zoeken
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Reset
+            </a>
+        </div>
+
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+
+            <h3>Geen kledingstukken gevonden</h3>
+
+            <p class="text-muted">
+                Voeg een kledingstuk toe of pas je zoekopdracht aan.
+            </p>
+
+            <a asp-action="Create" class="btn btn-dark">
+                Kledingstuk toevoegen
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col">
+
+                    <div class="card h-100 shadow-sm">
+
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <img src="@Url.Action("Photo", new { id = item.Id })"
+                                 class="card-img-top"
+                                 style="height: 250px; object-fit: cover;"
+                                 alt="@item.Name"
+                                 loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="bg-light d-flex align-items-center justify-content-center"
+                                 style="height: 250px;">
+                                <span class="text-muted">
+                                    Geen foto
+                                </span>
+                            </div>
+                        }
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">@item.Name</h5>
+
+                            <p class="text-muted mb-2">
+                                @item.Category?.Name · @item.Color
+                            </p>
+
+                            @if (!string.IsNullOrWhiteSpace(item.Brand))
+                            {
+                                <p class="mb-2">@item.Brand</p>
+                            }
+
+                            <span class="badge bg-secondary">
+                                @item.Season
+                            </span>
+
+                        </div>
+
+                        <div class="card-footer bg-white">
+
+                            <a asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-dark">
+                                Bekijken
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                Wijzigen
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.Id"
+                               class="btn btn-sm btn-outline-danger">
+                                Verwijderen
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

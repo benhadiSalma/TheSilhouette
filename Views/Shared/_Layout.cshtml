@@ -49,6 +49,18 @@
                             </a>
                         </li>
 
+                        @* Elke gebruiker heeft een persoonlijke kledingkast. *@
+                        @if (User.IsInRole("Admin") ||
+                             User.IsInRole("Moderator") ||
+                             User.IsInRole("Member"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="ClothingItems" asp-action="Index">
+                                    Mijn kledingkast
+                                </a>
+                            </li>
+                        }
+
                         @* Aangemelde gebruikers kunnen categorieën bekijken. *@
                         @if (User.Identity?.IsAuthenticated == true)
                         {

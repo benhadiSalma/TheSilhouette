@@ -1,0 +1,84 @@
+@model TheSilhouette.Models.ViewModels.ClothingItemFormViewModel
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control"
+           placeholder="Bijvoorbeeld: Beige blazer" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="CategoryId" class="form-label"></label>
+    <select asp-for="CategoryId"
+            asp-items="ViewBag.Categories"
+            class="form-select">
+        <option value="">Selecteer een categorie</option>
+    </select>
+    <span asp-validation-for="CategoryId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description"
+              class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="row">
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="Color" class="form-label"></label>
+        <input asp-for="Color" class="form-control"
+               placeholder="Bijvoorbeeld: Beige" />
+        <span asp-validation-for="Color" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="Brand" class="form-label"></label>
+        <input asp-for="Brand" class="form-control"
+               placeholder="Bijvoorbeeld: Mango" />
+        <span asp-validation-for="Brand" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="Size" class="form-label"></label>
+        <input asp-for="Size" class="form-control"
+               placeholder="Bijvoorbeeld: M of 38" />
+        <span asp-validation-for="Size" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label asp-for="Season" class="form-label"></label>
+
+        <select asp-for="Season" class="form-select">
+            <option value="Alle seizoenen">Alle seizoenen</option>
+            <option value="Lente">Lente</option>
+            <option value="Zomer">Zomer</option>
+            <option value="Herfst">Herfst</option>
+            <option value="Winter">Winter</option>
+        </select>
+
+        <span asp-validation-for="Season" class="text-danger"></span>
+    </div>
+
+</div>
+
+<div class="mb-3">
+
+    <label asp-for="Image" class="form-label"></label>
+
+    <input asp-for="Image"
+           type="file"
+           accept=".jpg,.jpeg,.png"
+           class="form-control" />
+
+    <small class="text-muted">
+        JPG, JPEG of PNG. Maximaal 5 MB.
+    </small>
+
+    <span asp-validation-for="Image" class="text-danger"></span>
+
+</div>

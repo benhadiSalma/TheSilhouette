@@ -127,6 +127,47 @@ en uitvoering van de testen.
 Aan te vullen na eigen controle, aanpassingen
 en uitvoering van de testen.
 
+## 12/12/2026 - Persoonlijke kledingkast
+
+- Tool: ChatGPT
+- Bron: https://chatgpt.com/
+- Prompt: "op next", als vervolg op het CRUD
+  van kledingcategorieën.
+- Doel: ondersteuning bij het implementeren
+  van een persoonlijke digitale kledingkast.
+
+### Betrokken bestanden
+
+- Controllers/ClothingItemsController.cs
+- Models/ViewModels/ClothingItemFormViewModel.cs
+- Services/ClothingImageService.cs
+- Views/ClothingItems/
+- Views/Shared/_Layout.cshtml
+- Program.cs
+- .gitignore
+
+### Gebruikte concepten
+
+- MVC en CRUD
+- Entity Framework Core
+- LINQ en IQueryable
+- Dependency injection
+- ViewModels
+- Data Annotations
+- Bestandsuploads
+- Bestandsvalidatie
+- Role-based authorization
+- Controle van gegevenseigendom
+- Zoeken en filteren
+- Asynchrone verwerking
+- Partial Views
+- Logging en exception handling
+
+### Eigen aanpassingen
+
+Aan te vullen na eigen controle, aanpassingen
+en uitvoering van de testen.
+
 ## Identity en autorisatie
 
 - Microsoft Learn - Configure ASP.NET Core Identity
