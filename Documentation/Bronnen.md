@@ -54,3 +54,20 @@
 
 - Microsoft Learn - Saving related data
   https://learn.microsoft.com/en-us/ef/core/saving/related-data
+
+  ## REST API en authenticatie
+
+- Microsoft Learn - Identity API authorization
+  https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-api-authorization
+
+- Microsoft Learn - Authentication
+  https://learn.microsoft.com/en-us/aspnet/core/security/authentication/
+
+- Microsoft Learn - Policy-based authorization
+  https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies
+
+- Microsoft Learn - Create web APIs with ASP.NET Core
+  https://learn.microsoft.com/en-us/aspnet/core/web-api/
+
+- curl - Documentation
+  https://curl.se/docs/manpage.html
