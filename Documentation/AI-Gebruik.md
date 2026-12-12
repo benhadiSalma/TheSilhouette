@@ -168,6 +168,44 @@ en uitvoering van de testen.
 Aan te vullen na eigen controle, aanpassingen
 en uitvoering van de testen.
 
+## 12/12/2026 - Outfitbeheer
+
+- Tool: ChatGPT
+- Bron: https://chatgpt.com/
+- Prompt: "next", als vervolg op de persoonlijke
+  kledingkast van TheSilhouette.
+- Doel: ondersteuning bij het implementeren van
+  CRUD-functionaliteiten voor persoonlijke outfits.
+
+### Betrokken bestanden
+
+- Controllers/OutfitsController.cs
+- Models/ViewModels/OutfitFormViewModel.cs
+- Views/Outfits/
+- Views/Shared/_Layout.cshtml
+
+### Gebruikte concepten
+
+- MVC en CRUD
+- Many-to-many relaties
+- Samengestelde primaire sleutels
+- Entity Framework Core
+- LINQ
+- Include en ThenInclude
+- ViewModels
+- Partial Views
+- Data Annotations
+- Role-based authorization
+- Controle van gegevenseigendom
+- Asynchrone verwerking
+- Favorieten en zoekfilters
+- Logging en exception handling
+
+### Eigen aanpassingen
+
+Aan te vullen na eigen controle, aanpassingen
+en uitvoering van de testen.
+
 ## Identity en autorisatie
 
 - Microsoft Learn - Configure ASP.NET Core Identity

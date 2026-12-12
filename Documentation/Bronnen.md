@@ -43,3 +43,14 @@
 
 - Microsoft Learn - Static files
   https://learn.microsoft.com/en-us/aspnet/core/fundamentals/static-files
+
+  ## Outfitbeheer en many-to-many relaties
+
+- Microsoft Learn - Many-to-many relationships
+  https://learn.microsoft.com/en-us/ef/core/modeling/relationships/many-to-many
+
+- Microsoft Learn - Eager loading
+  https://learn.microsoft.com/en-us/ef/core/querying/related-data/eager
+
+- Microsoft Learn - Saving related data
+  https://learn.microsoft.com/en-us/ef/core/saving/related-data

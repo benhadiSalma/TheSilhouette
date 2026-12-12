@@ -1,0 +1,127 @@
+@model TheSilhouette.Models.ViewModels.OutfitFormViewModel
+
+@{
+    var clothing = ViewBag.AvailableClothing
+        as IEnumerable<TheSilhouette.Models.ClothingItem>
+        ?? Enumerable.Empty<TheSilhouette.Models.ClothingItem>();
+
+    var selectedIds = Model.ClothingItemIds.ToHashSet();
+}
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control"
+           placeholder="Bijvoorbeeld: Elegant office look" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description"
+              class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Description"
+          class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Occasion" class="form-label"></label>
+
+    <input asp-for="Occasion"
+           class="form-control"
+           list="occasions"
+           placeholder="Kies of typ een gelegenheid" />
+
+    <datalist id="occasions">
+        <option value="Dagelijks"></option>
+        <option value="Werk"></option>
+        <option value="School"></option>
+        <option value="Feest"></option>
+        <option value="Sport"></option>
+        <option value="Vakantie"></option>
+        <option value="Formeel"></option>
+    </datalist>
+
+    <span asp-validation-for="Occasion"
+          class="text-danger"></span>
+</div>
+
+<div class="form-check mb-4">
+    <input asp-for="IsFavorite"
+           class="form-check-input" />
+    <label asp-for="IsFavorite"
+           class="form-check-label">
+        Toevoegen aan favorieten
+    </label>
+</div>
+
+<h3>Selecteer je kledingstukken</h3>
+
+<span asp-validation-for="ClothingItemIds"
+      class="text-danger"></span>
+
+@if (!clothing.Any())
+{
+    <div class="alert alert-info">
+        Je hebt nog geen kledingstukken in je garderobe.
+
+        <a asp-controller="ClothingItems" asp-action="Create">
+            Voeg eerst een kledingstuk toe.
+        </a>
+    </div>
+}
+else
+{
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 mb-4">
+
+        @foreach (var item in clothing)
+        {
+            <div class="col">
+
+                <label class="card h-100 shadow-sm"
+                       style="cursor: pointer;">
+
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })"
+                             class="card-img-top"
+                             style="height: 180px; object-fit: cover;"
+                             alt="@item.Name"
+                             loading="lazy" />
+                    }
+                    else
+                    {
+                        <div class="bg-light d-flex align-items-center justify-content-center"
+                             style="height: 180px;">
+                            Geen foto
+                        </div>
+                    }
+
+                    <div class="card-body">
+
+                        <div class="form-check">
+                            <input type="checkbox"
+                                   name="ClothingItemIds"
+                                   value="@item.Id"
+                                   checked="@selectedIds.Contains(item.Id)"
+                                   class="form-check-input" />
+
+                            <span class="form-check-label">
+                                @item.Name
+                            </span>
+                        </div>
+
+                        <small class="text-muted">
+                            @item.Color
+                        </small>
+
+                    </div>
+
+                </label>
+
+            </div>
+        }
+
+    </div>
+}

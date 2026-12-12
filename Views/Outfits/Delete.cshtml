@@ -1,0 +1,51 @@
+@model TheSilhouette.Models.Outfit
+
+@{
+    ViewData["Title"] = "Outfit verwijderen";
+}
+
+<div class="container mt-4">
+
+    <h1>Outfit verwijderen</h1>
+
+    <div class="alert alert-warning">
+        Ben je zeker dat je deze outfit wilt verwijderen?
+        De kledingstukken blijven in je garderobe.
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-body">
+
+            <h4>@Model.Name</h4>
+
+            <p>@(Model.Description ?? "Geen beschrijving")</p>
+
+            <p>
+                Gelegenheid: @(Model.Occasion ?? "-")
+            </p>
+
+            <p>
+                Aantal kledingstukken: @Model.OutfitItems.Count
+            </p>
+
+        </div>
+
+    </div>
+
+    <form asp-action="Delete"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <button type="submit" class="btn btn-danger">
+            Definitief verwijderen
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Annuleren
+        </a>
+
+    </form>
+
+</div>

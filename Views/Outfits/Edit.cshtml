@@ -1,0 +1,36 @@
+@model TheSilhouette.Models.ViewModels.OutfitFormViewModel
+
+@{
+    ViewData["Title"] = "Outfit wijzigen";
+}
+
+<div class="container mt-4">
+
+    <h1>Outfit wijzigen</h1>
+
+    <p class="text-muted">
+        Pas de samenstelling van je outfit aan.
+    </p>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <partial name="_OutfitForm" model="Model" />
+
+        <button type="submit" class="btn btn-dark">
+            Wijzigingen opslaan
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Annuleren
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
