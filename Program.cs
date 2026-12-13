@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TheSilhouette.Data;
@@ -41,7 +42,7 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 })
 .AddRoles<IdentityRole>()
 .AddEntityFrameworkStores<ApplicationDbContext>();
-builder.Services.AddControllersWithViews();
+
 
 // Registreert de e-mailservice voor Identity.
 builder.Services.AddTransient<IEmailSender, EmailSender>();
@@ -142,6 +143,18 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
 
     options.ApplyCurrentCultureToResponseHeaders = true;
 });
+
+// Phase 17.3 - localization
+builder.Services.AddControllersWithViews()
+    .AddDataAnnotationsLocalization(options =>
+    {
+        options.DataAnnotationLocalizerProvider = (type, factory) =>
+            factory.Create(typeof(TheSilhouette.SharedResource));
+    });
+builder.Services.AddScoped<Microsoft.AspNetCore.Identity.IdentityErrorDescriber,
+    TheSilhouette.Services.LocalizedIdentityErrorDescriber>();
+builder.Services.Configure<Microsoft.AspNetCore.Mvc.MvcOptions>(options =>
+    options.Filters.Add<TheSilhouette.Services.LocalizedUiMessagesFilter>());
 
 var app = builder.Build();
 // Registreert HTTP-aanvragen en hun uitvoeringstijd.

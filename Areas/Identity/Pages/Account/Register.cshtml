@@ -3,7 +3,7 @@
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
 @{
-    ViewData["Title"] = "Registreren";
+    ViewData["Title"] = T["Register"].Value;
     Layout = "/Views/Shared/_Layout.cshtml";
 }
 
@@ -12,7 +12,7 @@
         <div class="col-md-6">
 
             <h1 class="text-center">TheSilhouette</h1>
-            <h3 class="text-center mb-4">Maak een account aan</h3>
+            <h3 class="text-center mb-4">@T["AccountCreate"]</h3>
 
             <form method="post">
 
@@ -21,7 +21,7 @@
 
                 <div class="mb-3">
                     <label asp-for="Input.FirstName"
-                           class="form-label"></label>
+                           class="form-label">@T["FirstName"]</label>
                     <input asp-for="Input.FirstName"
                            class="form-control" />
                     <span asp-validation-for="Input.FirstName"
@@ -30,7 +30,7 @@
 
                 <div class="mb-3">
                     <label asp-for="Input.LastName"
-                           class="form-label"></label>
+                           class="form-label">@T["LastName"]</label>
                     <input asp-for="Input.LastName"
                            class="form-control" />
                     <span asp-validation-for="Input.LastName"
@@ -39,7 +39,7 @@
 
                 <div class="mb-3">
                     <label asp-for="Input.Email"
-                           class="form-label"></label>
+                           class="form-label">@T["Email"]</label>
                     <input asp-for="Input.Email"
                            class="form-control"
                            autocomplete="email" />
@@ -49,7 +49,7 @@
 
                 <div class="mb-3">
                     <label asp-for="Input.PreferredLanguage"
-                           class="form-label"></label>
+                           class="form-label">@T["PreferredLanguage"]</label>
 
                     <select asp-for="Input.PreferredLanguage"
                             class="form-select">
@@ -64,7 +64,7 @@
 
                 <div class="mb-3">
                     <label asp-for="Input.Password"
-                           class="form-label"></label>
+                           class="form-label">@T["Password"]</label>
                     <input asp-for="Input.Password"
                            class="form-control"
                            autocomplete="new-password" />
@@ -74,7 +74,7 @@
 
                 <div class="mb-3">
                     <label asp-for="Input.ConfirmPassword"
-                           class="form-label"></label>
+                           class="form-label">@T["ConfirmPassword"]</label>
                     <input asp-for="Input.ConfirmPassword"
                            class="form-control"
                            autocomplete="new-password" />
@@ -84,14 +84,14 @@
 
                 <button type="submit"
                         class="btn btn-dark w-100">
-                    Registreren
+                    @T["Register"]
                 </button>
 
                 <div class="text-center mt-3">
-                    Heb je al een account?
+                    @T["AccountExists"]
                     <a asp-area="Identity"
                        asp-page="/Account/Login">
-                        Aanmelden
+                        @T["Login"]
                     </a>
                 </div>
 

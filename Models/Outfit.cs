@@ -8,14 +8,14 @@ namespace TheSilhouette.Models
         [Key]
         public int Id { get; set; }
 
-        [Required]
-        [StringLength(100)]
+        [Required(ErrorMessage = "ValidationRequired")]
+        [StringLength(100, ErrorMessage = "ValidationLength")]
         public string Name { get; set; } = string.Empty;
 
-        [StringLength(500)]
+        [StringLength(500, ErrorMessage = "ValidationLength")]
         public string? Description { get; set; }
 
-        [StringLength(100)]
+        [StringLength(100, ErrorMessage = "ValidationLength")]
         public string? Occasion { get; set; }
 
         // Geeft aan of de outfit een favoriet is.
@@ -24,7 +24,7 @@ namespace TheSilhouette.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         // Verwijzing naar de eigenaar van de outfit.
-        [Required]
+        [Required(ErrorMessage = "ValidationRequired")]
         public string UserId { get; set; } = string.Empty;
 
         public ApplicationUser User { get; set; } = null!;

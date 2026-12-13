@@ -1,345 +1,603 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
-    <resheader name="resmimetype">
-        <value>text/microsoft-resx</value>
-    </resheader>
-    <resheader name="version">
-        <value>2.0</value>
-    </resheader>
-    <resheader name="reader">
-        <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
-    </resheader>
-    <resheader name="writer">
-        <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
-    </resheader>
-    <data name="Home" xml:space="preserve">
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Home" xml:space="preserve">
         <value>Home</value>
     </data>
-    <data name="Privacy" xml:space="preserve">
+  <data name="Privacy" xml:space="preserve">
         <value>Privacybeleid</value>
     </data>
-    <data name="Wardrobe" xml:space="preserve">
+  <data name="Wardrobe" xml:space="preserve">
         <value>Mijn kledingkast</value>
     </data>
-    <data name="Outfits" xml:space="preserve">
+  <data name="Outfits" xml:space="preserve">
         <value>Mijn outfits</value>
     </data>
-    <data name="Categories" xml:space="preserve">
+  <data name="Categories" xml:space="preserve">
         <value>Categorieën</value>
     </data>
-    <data name="UserManagement" xml:space="preserve">
+  <data name="UserManagement" xml:space="preserve">
         <value>Gebruikersbeheer</value>
     </data>
-    <data name="Language" xml:space="preserve">
+  <data name="Language" xml:space="preserve">
         <value>Taal</value>
     </data>
-    <data name="Apply" xml:space="preserve">
+  <data name="Apply" xml:space="preserve">
         <value>Toepassen</value>
     </data>
-    <data name="Register" xml:space="preserve">
+  <data name="Register" xml:space="preserve">
         <value>Registreren</value>
     </data>
-    <data name="Login" xml:space="preserve">
+  <data name="Login" xml:space="preserve">
         <value>Aanmelden</value>
     </data>
-    <data name="Logout" xml:space="preserve">
+  <data name="Logout" xml:space="preserve">
         <value>Afmelden</value>
     </data>
-    <data name="Hello" xml:space="preserve">
+  <data name="Hello" xml:space="preserve">
         <value>Hallo, {0}!</value>
     </data>
-    <data name="Welcome" xml:space="preserve">
+  <data name="Welcome" xml:space="preserve">
         <value>Welkom bij TheSilhouette</value>
     </data>
-    <data name="HomeDescription" xml:space="preserve">
+  <data name="HomeDescription" xml:space="preserve">
         <value>Ontdek en organiseer jouw persoonlijke garderobe.</value>
     </data>
-    <data name="PrivacyDescription" xml:space="preserve">
+  <data name="PrivacyDescription" xml:space="preserve">
         <value>Op deze pagina vind je informatie over het privacybeleid van TheSilhouette.</value>
     </data>
-    <data name="Create" xml:space="preserve">
+  <data name="Create" xml:space="preserve">
         <value>Toevoegen</value>
     </data>
-    <data name="Edit" xml:space="preserve">
+  <data name="Edit" xml:space="preserve">
         <value>Wijzigen</value>
     </data>
-    <data name="Delete" xml:space="preserve">
+  <data name="Delete" xml:space="preserve">
         <value>Verwijderen</value>
     </data>
-    <data name="Details" xml:space="preserve">
+  <data name="Details" xml:space="preserve">
         <value>Bekijken</value>
     </data>
-    <data name="Save" xml:space="preserve">
+  <data name="Save" xml:space="preserve">
         <value>Opslaan</value>
     </data>
-    <data name="Cancel" xml:space="preserve">
+  <data name="Cancel" xml:space="preserve">
         <value>Annuleren</value>
     </data>
-    <data name="Back" xml:space="preserve">
+  <data name="Back" xml:space="preserve">
         <value>Terug naar overzicht</value>
     </data>
-    <data name="Search" xml:space="preserve">
+  <data name="Search" xml:space="preserve">
         <value>Zoeken</value>
     </data>
-    <data name="Reset" xml:space="preserve">
+  <data name="Reset" xml:space="preserve">
         <value>Resetten</value>
     </data>
-    <data name="Name" xml:space="preserve">
+  <data name="Name" xml:space="preserve">
         <value>Naam</value>
     </data>
-    <data name="Description" xml:space="preserve">
+  <data name="Description" xml:space="preserve">
         <value>Beschrijving</value>
     </data>
-    <data name="Category" xml:space="preserve">
+  <data name="Category" xml:space="preserve">
         <value>Categorie</value>
     </data>
-    <data name="Color" xml:space="preserve">
+  <data name="Color" xml:space="preserve">
         <value>Kleur</value>
     </data>
-    <data name="Brand" xml:space="preserve">
+  <data name="Brand" xml:space="preserve">
         <value>Merk</value>
     </data>
-    <data name="Size" xml:space="preserve">
+  <data name="Size" xml:space="preserve">
         <value>Maat</value>
     </data>
-    <data name="Season" xml:space="preserve">
+  <data name="Season" xml:space="preserve">
         <value>Seizoen</value>
     </data>
-    <data name="Photo" xml:space="preserve">
+  <data name="Photo" xml:space="preserve">
         <value>Foto</value>
     </data>
-    <data name="NoPhoto" xml:space="preserve">
+  <data name="NoPhoto" xml:space="preserve">
         <value>Geen foto</value>
     </data>
-    <data name="Occasion" xml:space="preserve">
+  <data name="Occasion" xml:space="preserve">
         <value>Gelegenheid</value>
     </data>
-    <data name="Actions" xml:space="preserve">
+  <data name="Actions" xml:space="preserve">
         <value>Acties</value>
     </data>
-    <data name="CreatedAt" xml:space="preserve">
+  <data name="CreatedAt" xml:space="preserve">
         <value>Aangemaakt op</value>
     </data>
-    <data name="AddClothing" xml:space="preserve">
+  <data name="AddClothing" xml:space="preserve">
         <value>Kledingstuk toevoegen</value>
     </data>
-    <data name="EditClothing" xml:space="preserve">
+  <data name="EditClothing" xml:space="preserve">
         <value>Kledingstuk wijzigen</value>
     </data>
-    <data name="DeleteClothing" xml:space="preserve">
+  <data name="DeleteClothing" xml:space="preserve">
         <value>Kledingstuk verwijderen</value>
     </data>
-    <data name="ClothingDetails" xml:space="preserve">
+  <data name="ClothingDetails" xml:space="preserve">
         <value>Details van kledingstuk</value>
     </data>
-    <data name="ClothingCount" xml:space="preserve">
+  <data name="ClothingCount" xml:space="preserve">
         <value>{0} kledingstuk(ken)</value>
     </data>
-    <data name="NoClothing" xml:space="preserve">
+  <data name="NoClothing" xml:space="preserve">
         <value>Geen kledingstukken gevonden</value>
     </data>
-    <data name="NoClothingDescription" xml:space="preserve">
+  <data name="NoClothingDescription" xml:space="preserve">
         <value>Voeg een kledingstuk toe of pas je zoekopdracht aan.</value>
     </data>
-    <data name="WardrobeDescription" xml:space="preserve">
+  <data name="WardrobeDescription" xml:space="preserve">
         <value>Ontdek en organiseer jouw persoonlijke garderobe.</value>
     </data>
-    <data name="SearchClothing" xml:space="preserve">
+  <data name="SearchClothing" xml:space="preserve">
         <value>Zoek op naam, kleur of merk...</value>
     </data>
-    <data name="AllCategories" xml:space="preserve">
+  <data name="AllCategories" xml:space="preserve">
         <value>Alle categorieën</value>
     </data>
-    <data name="SelectCategory" xml:space="preserve">
+  <data name="SelectCategory" xml:space="preserve">
         <value>Selecteer een categorie</value>
     </data>
-    <data name="SelectSeason" xml:space="preserve">
+  <data name="SelectSeason" xml:space="preserve">
         <value>Selecteer een seizoen</value>
     </data>
-    <data name="AddOutfit" xml:space="preserve">
+  <data name="AddOutfit" xml:space="preserve">
         <value>Outfit toevoegen</value>
     </data>
-    <data name="EditOutfit" xml:space="preserve">
+  <data name="EditOutfit" xml:space="preserve">
         <value>Outfit wijzigen</value>
     </data>
-    <data name="DeleteOutfit" xml:space="preserve">
+  <data name="DeleteOutfit" xml:space="preserve">
         <value>Outfit verwijderen</value>
     </data>
-    <data name="OutfitDetails" xml:space="preserve">
+  <data name="OutfitDetails" xml:space="preserve">
         <value>Details van outfit</value>
     </data>
-    <data name="OutfitsDescription" xml:space="preserve">
+  <data name="OutfitsDescription" xml:space="preserve">
         <value>Combineer je kledingstukken en creëer jouw outfits.</value>
     </data>
-    <data name="SearchOutfits" xml:space="preserve">
+  <data name="SearchOutfits" xml:space="preserve">
         <value>Zoek op naam of gelegenheid...</value>
     </data>
-    <data name="NoOutfits" xml:space="preserve">
+  <data name="NoOutfits" xml:space="preserve">
         <value>Geen outfits gevonden</value>
     </data>
-    <data name="Favorites" xml:space="preserve">
+  <data name="Favorites" xml:space="preserve">
         <value>Favorieten</value>
     </data>
-    <data name="FavoritesOnly" xml:space="preserve">
+  <data name="FavoritesOnly" xml:space="preserve">
         <value>Enkel favorieten</value>
     </data>
-    <data name="ToggleFavorite" xml:space="preserve">
+  <data name="ToggleFavorite" xml:space="preserve">
         <value>Favorieten aanpassen</value>
     </data>
-    <data name="FavoriteAdded" xml:space="preserve">
+  <data name="FavoriteAdded" xml:space="preserve">
         <value>Outfit toegevoegd aan favorieten.</value>
     </data>
-    <data name="FavoriteRemoved" xml:space="preserve">
+  <data name="FavoriteRemoved" xml:space="preserve">
         <value>Outfit verwijderd uit favorieten.</value>
     </data>
-    <data name="FavoriteError" xml:space="preserve">
+  <data name="FavoriteError" xml:space="preserve">
         <value>De favorietenstatus kon niet worden bijgewerkt. Probeer opnieuw.</value>
     </data>
-    <data name="NoFavorites" xml:space="preserve">
+  <data name="NoFavorites" xml:space="preserve">
         <value>Geen favoriete outfits gevonden.</value>
     </data>
-    <data name="SelectClothing" xml:space="preserve">
+  <data name="SelectClothing" xml:space="preserve">
         <value>Selecteer kledingstukken</value>
     </data>
-    <data name="AddCategory" xml:space="preserve">
+  <data name="AddCategory" xml:space="preserve">
         <value>Categorie toevoegen</value>
     </data>
-    <data name="EditCategory" xml:space="preserve">
+  <data name="EditCategory" xml:space="preserve">
         <value>Categorie wijzigen</value>
     </data>
-    <data name="DeleteCategory" xml:space="preserve">
+  <data name="DeleteCategory" xml:space="preserve">
         <value>Categorie verwijderen</value>
     </data>
-    <data name="CategoryDetails" xml:space="preserve">
+  <data name="CategoryDetails" xml:space="preserve">
         <value>Details van categorie</value>
     </data>
-    <data name="NoCategories" xml:space="preserve">
+  <data name="NoCategories" xml:space="preserve">
         <value>Geen categorieën gevonden</value>
     </data>
-    <data name="ConfirmDelete" xml:space="preserve">
+  <data name="ConfirmDelete" xml:space="preserve">
         <value>Ben je zeker dat je dit wilt verwijderen?</value>
     </data>
-    <data name="Loading" xml:space="preserve">
+  <data name="Loading" xml:space="preserve">
         <value>Laden...</value>
     </data>
-    <data name="ResultsUpdated" xml:space="preserve">
+  <data name="ResultsUpdated" xml:space="preserve">
         <value>Resultaten bijgewerkt.</value>
     </data>
-    <data name="ResultsError" xml:space="preserve">
+  <data name="ResultsError" xml:space="preserve">
         <value>De resultaten konden niet worden geladen. Probeer opnieuw.</value>
     </data>
-    <data name="Close" xml:space="preserve">
+  <data name="Close" xml:space="preserve">
         <value>Sluiten</value>
     </data>
-    <data name="Season.Lente" xml:space="preserve">
+  <data name="Season.Lente" xml:space="preserve">
         <value>Lente</value>
     </data>
-    <data name="Season.Zomer" xml:space="preserve">
+  <data name="Season.Zomer" xml:space="preserve">
         <value>Zomer</value>
     </data>
-    <data name="Season.Herfst" xml:space="preserve">
+  <data name="Season.Herfst" xml:space="preserve">
         <value>Herfst</value>
     </data>
-    <data name="Season.Winter" xml:space="preserve">
+  <data name="Season.Winter" xml:space="preserve">
         <value>Winter</value>
     </data>
-    <data name="Season.Alle seizoenen" xml:space="preserve">
+  <data name="Season.Alle seizoenen" xml:space="preserve">
         <value>Alle seizoenen</value>
     </data>
-    <data name="Category.Tops" xml:space="preserve">
+  <data name="Category.Tops" xml:space="preserve">
         <value>Tops</value>
     </data>
-    <data name="Category.Broeken" xml:space="preserve">
+  <data name="Category.Broeken" xml:space="preserve">
         <value>Broeken</value>
     </data>
-    <data name="Category.Jurken" xml:space="preserve">
+  <data name="Category.Jurken" xml:space="preserve">
         <value>Jurken</value>
     </data>
-    <data name="Category.Rokken" xml:space="preserve">
+  <data name="Category.Rokken" xml:space="preserve">
         <value>Rokken</value>
     </data>
-    <data name="Category.Jassen" xml:space="preserve">
+  <data name="Category.Jassen" xml:space="preserve">
         <value>Jassen</value>
     </data>
-    <data name="Category.Truien" xml:space="preserve">
+  <data name="Category.Truien" xml:space="preserve">
         <value>Truien</value>
     </data>
-    <data name="Category.Schoenen" xml:space="preserve">
+  <data name="Category.Schoenen" xml:space="preserve">
         <value>Schoenen</value>
     </data>
-    <data name="Category.Tassen" xml:space="preserve">
+  <data name="Category.Tassen" xml:space="preserve">
         <value>Tassen</value>
     </data>
-    <data name="Category.Accessoires" xml:space="preserve">
+  <data name="Category.Accessoires" xml:space="preserve">
         <value>Accessoires</value>
     </data>
-    <data name="Category.Sportkleding" xml:space="preserve">
+  <data name="Category.Sportkleding" xml:space="preserve">
         <value>Sportkleding</value>
     </data>
-    <data name="Category.Formele kleding" xml:space="preserve">
+  <data name="Category.Formele kleding" xml:space="preserve">
         <value>Formele kleding</value>
     </data>
-    <data name="Category.Hoofddeksels" xml:space="preserve">
+  <data name="Category.Hoofddeksels" xml:space="preserve">
         <value>Hoofddeksels</value>
     </data>
-    <data name="NoOccasion" xml:space="preserve">
+  <data name="NoOccasion" xml:space="preserve">
         <value>Geen gelegenheid</value>
     </data>
-    <data name="NoOutfitsDescription" xml:space="preserve">
+  <data name="NoOutfitsDescription" xml:space="preserve">
         <value>Maak je eerste outfit of pas je zoekopdracht aan.</value>
     </data>
-    <data name="ExampleClothingName" xml:space="preserve">
+  <data name="ExampleClothingName" xml:space="preserve">
         <value>Bijvoorbeeld: Beige blazer</value>
     </data>
-    <data name="ExampleColor" xml:space="preserve">
+  <data name="ExampleColor" xml:space="preserve">
         <value>Bijvoorbeeld: Beige</value>
     </data>
-    <data name="ExampleBrand" xml:space="preserve">
+  <data name="ExampleBrand" xml:space="preserve">
         <value>Bijvoorbeeld: Mango</value>
     </data>
-    <data name="ExampleSize" xml:space="preserve">
+  <data name="ExampleSize" xml:space="preserve">
         <value>Bijvoorbeeld: M of 38</value>
     </data>
-    <data name="PhotoUploadHelp" xml:space="preserve">
+  <data name="PhotoUploadHelp" xml:space="preserve">
         <value>JPG, JPEG of PNG. Maximaal 5 MB.</value>
     </data>
-    <data name="ExampleOutfitName" xml:space="preserve">
+  <data name="ExampleOutfitName" xml:space="preserve">
         <value>Bijvoorbeeld: Casual outfit</value>
     </data>
-    <data name="ExampleOccasion" xml:space="preserve">
+  <data name="ExampleOccasion" xml:space="preserve">
         <value>Bijvoorbeeld: Werk</value>
     </data>
-    <data name="ExampleCategoryName" xml:space="preserve">
+  <data name="ExampleCategoryName" xml:space="preserve">
         <value>Bijvoorbeeld: Zomerkleding</value>
     </data>
-    <data name="NoAvailableClothing" xml:space="preserve">
+  <data name="NoAvailableClothing" xml:space="preserve">
         <value>Je hebt nog geen kledingstukken. Voeg eerst een kledingstuk toe.</value>
     </data>
-    <data name="FavoriteLabel" xml:space="preserve">
+  <data name="FavoriteLabel" xml:space="preserve">
         <value>Toevoegen aan favorieten</value>
     </data>
-    <data name="Yes" xml:space="preserve">
+  <data name="Yes" xml:space="preserve">
         <value>Ja</value>
     </data>
-    <data name="No" xml:space="preserve">
+  <data name="No" xml:space="preserve">
         <value>Nee</value>
     </data>
-    <data name="PhotoKeepHelp" xml:space="preserve">
+  <data name="PhotoKeepHelp" xml:space="preserve">
         <value>Laat dit veld leeg om de huidige foto te behouden.</value>
     </data>
-    <data name="DeleteOutfitHelp" xml:space="preserve">
+  <data name="DeleteOutfitHelp" xml:space="preserve">
         <value>De kledingstukken zelf blijven in je kledingkast.</value>
     </data>
-    <data name="DeleteClothingHelp" xml:space="preserve">
+  <data name="DeleteClothingHelp" xml:space="preserve">
         <value>Dit kledingstuk wordt ook uit gekoppelde outfits verwijderd.</value>
     </data>
-    <data name="StandardCategoryHelp" xml:space="preserve">
+  <data name="StandardCategoryHelp" xml:space="preserve">
         <value>De naam van een standaardcategorie kan niet worden gewijzigd.</value>
     </data>
-    <data name="CategoryDeleteHelp" xml:space="preserve">
+  <data name="CategoryDeleteHelp" xml:space="preserve">
         <value>Een categorie met gekoppelde kledingstukken kan niet worden verwijderd.</value>
     </data>
-    <data name="NoDescription" xml:space="preserve">
+  <data name="NoDescription" xml:space="preserve">
         <value>Geen beschrijving</value>
     </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>Voornaam</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Familienaam</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>E-mailadres</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Wachtwoord</value>
+  </data>
+  <data name="ConfirmPassword" xml:space="preserve">
+    <value>Bevestig wachtwoord</value>
+  </data>
+  <data name="PreferredLanguage" xml:space="preserve">
+    <value>Voorkeurstaal</value>
+  </data>
+  <data name="RememberMe" xml:space="preserve">
+    <value>Onthoud mij</value>
+  </data>
+  <data name="ForgotPassword" xml:space="preserve">
+    <value>Wachtwoord vergeten?</value>
+  </data>
+  <data name="ResendConfirmation" xml:space="preserve">
+    <value>Bevestigingsmail opnieuw versturen</value>
+  </data>
+  <data name="AccountCreate" xml:space="preserve">
+    <value>Maak een account aan</value>
+  </data>
+  <data name="AccountExists" xml:space="preserve">
+    <value>Heb je al een account?</value>
+  </data>
+  <data name="NoAccount" xml:space="preserve">
+    <value>Nog geen account?</value>
+  </data>
+  <data name="LoginIntro" xml:space="preserve">
+    <value>Meld je aan bij TheSilhouette.</value>
+  </data>
+  <data name="RegisterIntro" xml:space="preserve">
+    <value>Maak je persoonlijke account aan.</value>
+  </data>
+  <data name="ConfirmEmailTitle" xml:space="preserve">
+    <value>Bevestig je e-mailadres</value>
+  </data>
+  <data name="ConfirmEmailHelp" xml:space="preserve">
+    <value>Controleer je inbox en bevestig je e-mailadres voordat je je aanmeldt.</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Mijn profiel</value>
+  </data>
+  <data name="PersonalDetails" xml:space="preserve">
+    <value>Persoonlijke gegevens</value>
+  </data>
+  <data name="ChangePassword" xml:space="preserve">
+    <value>Wachtwoord wijzigen</value>
+  </data>
+  <data name="TwoFactor" xml:space="preserve">
+    <value>Tweestapsverificatie</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Rollen</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="EmailConfirmed" xml:space="preserve">
+    <value>E-mail bevestigd</value>
+  </data>
+  <data name="EmailNotConfirmed" xml:space="preserve">
+    <value>Niet bevestigd</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Actief</value>
+  </data>
+  <data name="Blocked" xml:space="preserve">
+    <value>Geblokkeerd</value>
+  </data>
+  <data name="Block" xml:space="preserve">
+    <value>Blokkeren</value>
+  </data>
+  <data name="Unblock" xml:space="preserve">
+    <value>Deblokkeren</value>
+  </data>
+  <data name="ChangeRole" xml:space="preserve">
+    <value>Rol wijzigen</value>
+  </data>
+  <data name="AdminLabel" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="ModeratorLabel" xml:space="preserve">
+    <value>Moderator</value>
+  </data>
+  <data name="MemberLabel" xml:space="preserve">
+    <value>Lid</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>Gebruiker</value>
+  </data>
+  <data name="Users" xml:space="preserve">
+    <value>Gebruikers</value>
+  </data>
+  <data name="NoUsers" xml:space="preserve">
+    <value>Geen gebruikers gevonden</value>
+  </data>
+  <data name="ReadOnly" xml:space="preserve">
+    <value>Alleen lezen</value>
+  </data>
+  <data name="OwnAccount" xml:space="preserve">
+    <value>Eigen account</value>
+  </data>
+  <data name="UsersIntro" xml:space="preserve">
+    <value>Beheer gebruikers, rollen en accounttoegang.</value>
+  </data>
+  <data name="ValidationRequired" xml:space="preserve">
+    <value>Dit veld is verplicht.</value>
+  </data>
+  <data name="ValidationLength" xml:space="preserve">
+    <value>De lengte van dit veld is ongeldig.</value>
+  </data>
+  <data name="ValidationEmail" xml:space="preserve">
+    <value>Geef een geldig e-mailadres op.</value>
+  </data>
+  <data name="ValidationCompare" xml:space="preserve">
+    <value>De waarden komen niet overeen.</value>
+  </data>
+  <data name="ValidationRange" xml:space="preserve">
+    <value>De waarde ligt buiten het toegestane bereik.</value>
+  </data>
+  <data name="ValidationPattern" xml:space="preserve">
+    <value>De ingevoerde waarde is ongeldig.</value>
+  </data>
+  <data name="ValidationMinLength" xml:space="preserve">
+    <value>De waarde is te kort of bevat te weinig elementen.</value>
+  </data>
+  <data name="ValidationMaxLength" xml:space="preserve">
+    <value>De waarde is te lang of bevat te veel elementen.</value>
+  </data>
+  <data name="IdentityDuplicateEmail" xml:space="preserve">
+    <value>Dit e-mailadres is al in gebruik.</value>
+  </data>
+  <data name="IdentityDuplicateUserName" xml:space="preserve">
+    <value>Deze gebruikersnaam is al in gebruik.</value>
+  </data>
+  <data name="IdentityPasswordTooShort" xml:space="preserve">
+    <value>Het wachtwoord moet minstens {0} tekens bevatten.</value>
+  </data>
+  <data name="IdentityPasswordDigit" xml:space="preserve">
+    <value>Het wachtwoord moet een cijfer bevatten.</value>
+  </data>
+  <data name="IdentityPasswordUpper" xml:space="preserve">
+    <value>Het wachtwoord moet een hoofdletter bevatten.</value>
+  </data>
+  <data name="IdentityPasswordLower" xml:space="preserve">
+    <value>Het wachtwoord moet een kleine letter bevatten.</value>
+  </data>
+  <data name="IdentityPasswordSymbol" xml:space="preserve">
+    <value>Het wachtwoord moet een speciaal teken bevatten.</value>
+  </data>
+  <data name="IdentityPasswordMismatch" xml:space="preserve">
+    <value>Het wachtwoord is onjuist.</value>
+  </data>
+  <data name="IdentityInvalidToken" xml:space="preserve">
+    <value>De verificatielink is ongeldig of verlopen.</value>
+  </data>
+  <data name="InvalidLogin" xml:space="preserve">
+    <value>Ongeldige inloggegevens.</value>
+  </data>
+  <data name="AccountBlocked" xml:space="preserve">
+    <value>Je account is geblokkeerd.</value>
+  </data>
+  <data name="AccountNotAllowed" xml:space="preserve">
+    <value>Je account heeft geen toegang.</value>
+  </data>
+  <data name="ProfileSaved" xml:space="preserve">
+    <value>Je profiel werd bijgewerkt.</value>
+  </data>
+  <data name="SelectAtLeastOne" xml:space="preserve">
+    <value>Selecteer minstens één kledingstuk.</value>
+  </data>
+  <data name="ClothingUnavailable" xml:space="preserve">
+    <value>Een geselecteerd kledingstuk is niet beschikbaar.</value>
+  </data>
+  <data name="OutfitCreated" xml:space="preserve">
+    <value>De outfit werd toegevoegd.</value>
+  </data>
+  <data name="OutfitUpdated" xml:space="preserve">
+    <value>De outfit werd gewijzigd.</value>
+  </data>
+  <data name="OutfitDeleted" xml:space="preserve">
+    <value>De outfit werd verwijderd.</value>
+  </data>
+  <data name="OutfitSaveError" xml:space="preserve">
+    <value>De outfit kon niet worden opgeslagen.</value>
+  </data>
+  <data name="OutfitDeleteError" xml:space="preserve">
+    <value>De outfit kon niet worden verwijderd.</value>
+  </data>
+  <data name="ClothingCreated" xml:space="preserve">
+    <value>Het kledingstuk werd toegevoegd.</value>
+  </data>
+  <data name="ClothingUpdated" xml:space="preserve">
+    <value>Het kledingstuk werd gewijzigd.</value>
+  </data>
+  <data name="ClothingDeleted" xml:space="preserve">
+    <value>Het kledingstuk werd verwijderd.</value>
+  </data>
+  <data name="ClothingSaveError" xml:space="preserve">
+    <value>Het kledingstuk kon niet worden opgeslagen.</value>
+  </data>
+  <data name="ClothingDeleteError" xml:space="preserve">
+    <value>Het kledingstuk kon niet worden verwijderd.</value>
+  </data>
+  <data name="CategoryCreated" xml:space="preserve">
+    <value>De categorie werd toegevoegd.</value>
+  </data>
+  <data name="CategoryUpdated" xml:space="preserve">
+    <value>De categorie werd gewijzigd.</value>
+  </data>
+  <data name="CategoryDeleted" xml:space="preserve">
+    <value>De categorie werd verwijderd.</value>
+  </data>
+  <data name="CategorySaveError" xml:space="preserve">
+    <value>De categorie kon niet worden opgeslagen.</value>
+  </data>
+  <data name="CategoryDeleteError" xml:space="preserve">
+    <value>De categorie kon niet worden verwijderd.</value>
+  </data>
+  <data name="CategoryUnavailable" xml:space="preserve">
+    <value>Selecteer een geldige categorie.</value>
+  </data>
+  <data name="DuplicateCategory" xml:space="preserve">
+    <value>Deze categorie bestaat al.</value>
+  </data>
+  <data name="UserBlocked" xml:space="preserve">
+    <value>De gebruiker werd geblokkeerd.</value>
+  </data>
+  <data name="UserUnblocked" xml:space="preserve">
+    <value>De gebruiker werd gedeblokkeerd.</value>
+  </data>
+  <data name="RoleUpdated" xml:space="preserve">
+    <value>De rol werd gewijzigd.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Er is iets misgegaan.</value>
+  </data>
+  <data name="ErrorHelp" xml:space="preserve">
+    <value>Probeer het later opnieuw.</value>
+  </data>
+  <data name="RequestId" xml:space="preserve">
+    <value>Aanvraag-ID</value>
+  </data>
+  <data name="WelcomeBack" xml:space="preserve">
+    <value>Welkom, {0}!</value>
+  </data>
 </root>

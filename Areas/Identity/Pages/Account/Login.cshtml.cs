@@ -34,12 +34,12 @@ namespace TheSilhouette.Areas.Identity.Pages.Account
 
         public class InputModel
         {
-            [Required]
-            [EmailAddress]
+            [Required(ErrorMessage = "ValidationRequired")]
+            [EmailAddress(ErrorMessage = "ValidationEmail")]
             [Display(Name = "E-mailadres")]
             public string Email { get; set; } = string.Empty;
 
-            [Required]
+            [Required(ErrorMessage = "ValidationRequired")]
             [DataType(DataType.Password)]
             [Display(Name = "Wachtwoord")]
             public string Password { get; set; } = string.Empty;

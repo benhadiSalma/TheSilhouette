@@ -1,0 +1,131 @@
+@page
+@model TheSilhouette.Areas.Identity.Pages.Account.Manage.IndexModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = T["Profile"].Value;
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+
+    <h1>@T["Profile"]</h1>
+    <p class="text-muted">
+        Beheer je persoonlijke gegevens en instellingen.
+    </p>
+
+    <hr />
+
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+
+            <div class="list-group">
+
+                <a asp-page="./Index"
+                   class="list-group-item list-group-item-action active">
+                    @T["Profile"]
+                </a>
+
+                <a asp-page="./Email"
+                   class="list-group-item list-group-item-action">
+                    @T["Email"]
+                </a>
+
+                <a asp-page="./ChangePassword"
+                   class="list-group-item list-group-item-action">
+                    @T["ChangePassword"]
+                </a>
+
+                <a asp-page="./TwoFactorAuthentication"
+                   class="list-group-item list-group-item-action">
+                    Beveiliging
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-7">
+
+            <h3>@T["PersonalDetails"]</h3>
+
+            @if (!string.IsNullOrEmpty(Model.StatusMessage))
+            {
+                <div class="alert alert-success">
+                    @Model.StatusMessage
+                </div>
+            }
+
+            <form method="post" asp-page="./Index">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label class="form-label"
+                           for="profile-email">
+                        @T["Email"]
+                    </label>
+
+                    <input id="profile-email"
+                           value="@Model.Email"
+                           class="form-control"
+                           disabled />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.FirstName"
+                           class="form-label">@T["FirstName"]</label>
+
+                    <input asp-for="Input.FirstName"
+                           class="form-control" />
+
+                    <span asp-validation-for="Input.FirstName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.LastName"
+                           class="form-label">@T["LastName"]</label>
+
+                    <input asp-for="Input.LastName"
+                           class="form-control" />
+
+                    <span asp-validation-for="Input.LastName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Input.PreferredLanguage"
+                           class="form-label">@T["PreferredLanguage"]</label>
+
+                    <select asp-for="Input.PreferredLanguage"
+                            class="form-select">
+
+                        <option value="nl">Nederlands</option>
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+
+                    </select>
+
+                    <span asp-validation-for="Input.PreferredLanguage"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-dark">
+                    Wijzigingen opslaan
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

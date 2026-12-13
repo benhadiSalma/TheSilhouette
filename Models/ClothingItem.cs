@@ -8,40 +8,40 @@ namespace TheSilhouette.Models
         [Key]
         public int Id { get; set; }
 
-        [Required]
-        [StringLength(100)]
+        [Required(ErrorMessage = "ValidationRequired")]
+        [StringLength(100, ErrorMessage = "ValidationLength")]
         public string Name { get; set; } = string.Empty;
 
-        [StringLength(500)]
+        [StringLength(500, ErrorMessage = "ValidationLength")]
         public string? Description { get; set; }
 
-        [Required]
-        [StringLength(50)]
+        [Required(ErrorMessage = "ValidationRequired")]
+        [StringLength(50, ErrorMessage = "ValidationLength")]
         public string Color { get; set; } = string.Empty;
 
-        [StringLength(100)]
+        [StringLength(100, ErrorMessage = "ValidationLength")]
         public string? Brand { get; set; }
 
-        [StringLength(30)]
+        [StringLength(30, ErrorMessage = "ValidationLength")]
         public string? Size { get; set; }
 
-        [Required]
-        [StringLength(30)]
+        [Required(ErrorMessage = "ValidationRequired")]
+        [StringLength(30, ErrorMessage = "ValidationLength")]
         public string Season { get; set; } = string.Empty;
 
-        [StringLength(500)]
+        [StringLength(500, ErrorMessage = "ValidationLength")]
         public string? ImageUrl { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         // Verwijzing naar de kledingcategorie.
-        [Range(1, int.MaxValue)]
+        [Range(1, int.MaxValue, ErrorMessage = "ValidationRange")]
         public int CategoryId { get; set; }
 
         public Category Category { get; set; } = null!;
 
         // Verwijzing naar de eigenaar.
-        [Required]
+        [Required(ErrorMessage = "ValidationRequired")]
         public string UserId { get; set; } = string.Empty;
 
         public ApplicationUser User { get; set; } = null!;

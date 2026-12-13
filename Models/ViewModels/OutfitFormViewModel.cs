@@ -7,16 +7,16 @@ namespace TheSilhouette.Models.ViewModels
     {
         public int Id { get; set; }
 
-        [Required]
-        [StringLength(100)]
+        [Required(ErrorMessage = "ValidationRequired")]
+        [StringLength(100, ErrorMessage = "ValidationLength")]
         [Display(Name = "Naam")]
         public string Name { get; set; } = string.Empty;
 
-        [StringLength(500)]
+        [StringLength(500, ErrorMessage = "ValidationLength")]
         [Display(Name = "Beschrijving")]
         public string? Description { get; set; }
 
-        [StringLength(100)]
+        [StringLength(100, ErrorMessage = "ValidationLength")]
         [Display(Name = "Gelegenheid")]
         public string? Occasion { get; set; }
 

@@ -39,33 +39,33 @@ namespace TheSilhouette.Areas.Identity.Pages.Account
         // Bevat uitsluitend de gegevens die de gebruiker mag invoeren.
         public class InputModel
         {
-            [Required]
-            [StringLength(50)]
+            [Required(ErrorMessage = "ValidationRequired")]
+            [StringLength(50, ErrorMessage = "ValidationLength")]
             [Display(Name = "Voornaam")]
             public string FirstName { get; set; } = string.Empty;
 
-            [Required]
-            [StringLength(50)]
+            [Required(ErrorMessage = "ValidationRequired")]
+            [StringLength(50, ErrorMessage = "ValidationLength")]
             [Display(Name = "Achternaam")]
             public string LastName { get; set; } = string.Empty;
 
-            [Required]
-            [EmailAddress]
+            [Required(ErrorMessage = "ValidationRequired")]
+            [EmailAddress(ErrorMessage = "ValidationEmail")]
             [Display(Name = "E-mailadres")]
             public string Email { get; set; } = string.Empty;
 
-            [Required]
-            [RegularExpression("^(nl|fr|en)$")]
+            [Required(ErrorMessage = "ValidationRequired")]
+            [RegularExpression("^(nl|fr|en)$", ErrorMessage = "ValidationPattern")]
             [Display(Name = "Voorkeurstaal")]
             public string PreferredLanguage { get; set; } = "nl";
 
-            [Required]
-            [StringLength(100, MinimumLength = 8)]
+            [Required(ErrorMessage = "ValidationRequired")]
+            [StringLength(100, MinimumLength = 8, ErrorMessage = "ValidationLength")]
             [DataType(DataType.Password)]
             [Display(Name = "Wachtwoord")]
             public string Password { get; set; } = string.Empty;
 
-            [Required]
+            [Required(ErrorMessage = "ValidationRequired")]
             [DataType(DataType.Password)]
             [Display(Name = "Bevestig wachtwoord")]
             [Compare(nameof(Password),

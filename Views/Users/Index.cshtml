@@ -1,14 +1,14 @@
 @model IEnumerable<TheSilhouette.Models.ViewModels.UserAdminViewModel>
 
 @{
-    ViewData["Title"] = "Gebruikersbeheer";
+    ViewData["Title"] = T["UserManagement"].Value;
     var isAdmin = User.IsInRole("Admin");
     string? currentUserId = ViewBag.CurrentUserId;
 }
 
 <div class="container mt-4">
 
-    <h1>Gebruikersbeheer</h1>
+    <h1>@T["UserManagement"]</h1>
 
     <p class="text-muted">
         Beheer de gebruikers en hun toegangsrechten.
@@ -34,15 +34,15 @@
 
             <thead class="table-dark">
                 <tr>
-                    <th>Naam</th>
-                    <th>E-mailadres</th>
-                    <th>Rol</th>
+                    <th>@T["Name"]</th>
+                    <th>@T["Email"]</th>
+                    <th>@T["Role"]</th>
                     <th>Verificatie</th>
-                    <th>Status</th>
+                    <th>@T["Status"]</th>
 
                     @if (isAdmin)
                     {
-                        <th>Acties</th>
+                        <th>@T["Actions"]</th>
                     }
                 </tr>
             </thead>
@@ -71,13 +71,13 @@
                             @if (user.EmailConfirmed)
                             {
                                 <span class="badge bg-success">
-                                    Bevestigd
+                                    @T["EmailConfirmed"]
                                 </span>
                             }
                             else
                             {
                                 <span class="badge bg-warning text-dark">
-                                    Niet bevestigd
+                                    @T["EmailNotConfirmed"]
                                 </span>
                             }
                         </td>
@@ -86,13 +86,13 @@
                             @if (user.IsLocked)
                             {
                                 <span class="badge bg-danger">
-                                    Geblokkeerd
+                                    @T["Blocked"]
                                 </span>
                             }
                             else
                             {
                                 <span class="badge bg-success">
-                                    Niet geblokkeerd
+                                    @T["Active"]
                                 </span>
                             }
                         </td>
@@ -104,7 +104,7 @@
                                 @if (user.Id == currentUserId)
                                 {
                                     <span class="text-muted">
-                                        Eigen account
+                                        @T["OwnAccount"]
                                     </span>
                                 }
                                 else
@@ -141,7 +141,7 @@
 
                                         <button type="submit"
                                                 class="btn btn-sm btn-dark">
-                                            Opslaan
+                                            @T["Save"]
                                         </button>
 
                                     </form>
@@ -157,7 +157,7 @@
 
                                             <button type="submit"
                                                     class="btn btn-sm btn-success">
-                                                Deblokkeren
+                                                @T["Unblock"]
                                             </button>
                                         </form>
                                     }
@@ -173,7 +173,7 @@
 
                                             <button type="submit"
                                                     class="btn btn-sm btn-outline-danger">
-                                                Blokkeren
+                                                @T["Block"]
                                             </button>
 
                                         </form>
