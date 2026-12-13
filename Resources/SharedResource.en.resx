@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+    </resheader>
+
+    <data name="Home"><value>Home</value></data>
+    <data name="Privacy"><value>Privacy policy</value></data>
+    <data name="Wardrobe"><value>My wardrobe</value></data>
+    <data name="Outfits"><value>My outfits</value></data>
+    <data name="Categories"><value>Categories</value></data>
+    <data name="UserManagement"><value>User management</value></data>
+    <data name="Language"><value>Language</value></data>
+    <data name="Apply"><value>Apply</value></data>
+    <data name="Register"><value>Register</value></data>
+    <data name="Login"><value>Sign in</value></data>
+    <data name="Logout"><value>Sign out</value></data>
+    <data name="Hello"><value>Hello, {0}!</value></data>
+    <data name="Welcome"><value>Welcome to TheSilhouette</value></data>
+    <data name="HomeDescription"><value>Discover and organize your personal wardrobe.</value></data>
+    <data name="PrivacyDescription"><value>On this page you will find information about TheSilhouette's privacy policy.</value></data>
+</root>

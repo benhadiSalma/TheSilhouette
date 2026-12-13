@@ -1,0 +1,48 @@
+@using System.Globalization
+
+@{
+    var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+
+    var returnUrl =
+        Context.Request.PathBase.ToString() +
+        Context.Request.Path.ToString() +
+        Context.Request.QueryString.ToString();
+}
+
+<form asp-area=""
+      asp-controller="Language"
+      asp-action="SetLanguage"
+      method="post"
+      class="d-flex align-items-center gap-2 me-3">
+
+    <input type="hidden"
+           name="returnUrl"
+           value="@returnUrl" />
+
+    <select name="culture"
+            class="form-select form-select-sm"
+            aria-label="@T["Language"]"
+            onchange="this.form.submit()">
+
+        <option value="nl" selected="@(culture == "nl")">
+            NL
+        </option>
+
+        <option value="fr" selected="@(culture == "fr")">
+            FR
+        </option>
+
+        <option value="en" selected="@(culture == "en")">
+            EN
+        </option>
+
+    </select>
+
+    <noscript>
+        <button type="submit"
+                class="btn btn-sm btn-outline-dark">
+            @T["Apply"]
+        </button>
+    </noscript>
+
+</form>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+    </resheader>
+
+    <data name="Home"><value>Accueil</value></data>
+    <data name="Privacy"><value>Confidentialité</value></data>
+    <data name="Wardrobe"><value>Mon dressing</value></data>
+    <data name="Outfits"><value>Mes tenues</value></data>
+    <data name="Categories"><value>Catégories</value></data>
+    <data name="UserManagement"><value>Gestion des utilisateurs</value></data>
+    <data name="Language"><value>Langue</value></data>
+    <data name="Apply"><value>Appliquer</value></data>
+    <data name="Register"><value>S'inscrire</value></data>
+    <data name="Login"><value>Se connecter</value></data>
+    <data name="Logout"><value>Se déconnecter</value></data>
+    <data name="Hello"><value>Bonjour, {0} !</value></data>
+    <data name="Welcome"><value>Bienvenue sur TheSilhouette</value></data>
+    <data name="HomeDescription"><value>Découvrez et organisez votre garde-robe personnelle.</value></data>
+    <data name="PrivacyDescription"><value>Vous trouverez sur cette page des informations concernant la politique de confidentialité de TheSilhouette.</value></data>
+</root>

@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name">
 
 <head>
     <meta charset="utf-8" />
@@ -26,7 +26,7 @@
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                        aria-expanded="false" aria-label="@T["Language"] / Menu">
 
                     <span class="navbar-toggler-icon"></span>
 
@@ -39,13 +39,13 @@
 
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">
-                                Home
+                                @T["Home"]
                             </a>
                         </li>
 
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">
-                                Privacy
+                                @T["Privacy"]
                             </a>
                         </li>
 
@@ -56,7 +56,7 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Outfits" asp-action="Index">
-                                    Mijn outfits
+                                    @T["Outfits"]
                                 </a>
                             </li>
                         }
@@ -68,7 +68,7 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="ClothingItems" asp-action="Index">
-                                    Mijn kledingkast
+                                    @T["Wardrobe"]
                                 </a>
                             </li>
                         }
@@ -78,7 +78,7 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">
-                                    Categorieën
+                                    @T["Categories"]
                                 </a>
                             </li>
                         }
@@ -88,13 +88,15 @@
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Users" asp-action="Index">
-                                    Gebruikersbeheer
+                                    @T["UserManagement"]
                                 </a>
                             </li>
                         }
 
                     </ul>
 
+                    @* Taalkeuze en gebruikersmenu. *@
+                    <partial name="_LanguagePartial" />
                     <partial name="_LoginPartial" />
 
                 </div>
@@ -115,7 +117,8 @@
 
                     @welcomeMessage
 
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Sluiten">
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="alert" aria-label="Sluiten">
                     </button>
 
                 </div>
@@ -134,7 +137,7 @@
             &copy; 2026 - TheSilhouette -
 
             <a asp-area="" asp-controller="Home" asp-action="Privacy">
-                Privacy
+                @T["Privacy"]
             </a>
 
         </div>

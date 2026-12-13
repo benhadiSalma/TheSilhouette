@@ -5,6 +5,8 @@ using TheSilhouette.Models;
 using TheSilhouette.Services;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using TheSilhouette.Middleware;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -110,6 +112,37 @@ builder.Services.AddAuthorization(options =>
     });
 });
 
+// Registreert de centrale vertaalbestanden.
+builder.Services.AddLocalization(options =>
+{
+    options.ResourcesPath = "Resources";
+});
+
+// Configureert de ondersteunde talen.
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    var supportedCultures = new[]
+    {
+        new CultureInfo("nl"),
+        new CultureInfo("fr"),
+        new CultureInfo("en")
+    };
+
+    options.DefaultRequestCulture =
+        new RequestCulture("nl");
+
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+
+    // Gebruikt de gekozen taal uit de culture cookie.
+    options.RequestCultureProviders.Clear();
+
+    options.RequestCultureProviders.Add(
+        new CookieRequestCultureProvider());
+
+    options.ApplyCurrentCultureToResponseHeaders = true;
+});
+
 var app = builder.Build();
 // Registreert HTTP-aanvragen en hun uitvoeringstijd.
 app.UseMiddleware<RequestLoggingMiddleware>();
@@ -129,6 +162,10 @@ else
 app.UseHttpsRedirection();
 app.UseRouting();
 
+// Activeert de taalkeuze voor iedere HTTP-aanvraag.
+app.UseRequestLocalization();
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();

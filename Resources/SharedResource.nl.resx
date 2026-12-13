@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+    </resheader>
+
+    <data name="Home"><value>Home</value></data>
+    <data name="Privacy"><value>Privacybeleid</value></data>
+    <data name="Wardrobe"><value>Mijn kledingkast</value></data>
+    <data name="Outfits"><value>Mijn outfits</value></data>
+    <data name="Categories"><value>Categorieën</value></data>
+    <data name="UserManagement"><value>Gebruikersbeheer</value></data>
+    <data name="Language"><value>Taal</value></data>
+    <data name="Apply"><value>Toepassen</value></data>
+    <data name="Register"><value>Registreren</value></data>
+    <data name="Login"><value>Aanmelden</value></data>
+    <data name="Logout"><value>Afmelden</value></data>
+    <data name="Hello"><value>Hallo, {0}!</value></data>
+    <data name="Welcome"><value>Welkom bij TheSilhouette</value></data>
+    <data name="HomeDescription"><value>Ontdek en organiseer jouw persoonlijke garderobe.</value></data>
+    <data name="PrivacyDescription"><value>Op deze pagina vind je informatie over het privacybeleid van TheSilhouette.</value></data>
+</root>

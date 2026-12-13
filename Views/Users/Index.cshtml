@@ -1,0 +1,192 @@
+@model IEnumerable<TheSilhouette.Models.ViewModels.UserAdminViewModel>
+
+@{
+    ViewData["Title"] = "Gebruikersbeheer";
+    var isAdmin = User.IsInRole("Admin");
+    string? currentUserId = ViewBag.CurrentUserId;
+}
+
+<div class="container mt-4">
+
+    <h1>Gebruikersbeheer</h1>
+
+    <p class="text-muted">
+        Beheer de gebruikers en hun toegangsrechten.
+    </p>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Naam</th>
+                    <th>E-mailadres</th>
+                    <th>Rol</th>
+                    <th>Verificatie</th>
+                    <th>Status</th>
+
+                    @if (isAdmin)
+                    {
+                        <th>Acties</th>
+                    }
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>
+                            @user.FirstName @user.LastName
+                        </td>
+
+                        <td>@user.Email</td>
+
+                        <td>
+                            @foreach (var role in user.Roles)
+                            {
+                                <span class="badge bg-secondary">
+                                    @role
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            @if (user.EmailConfirmed)
+                            {
+                                <span class="badge bg-success">
+                                    Bevestigd
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    Niet bevestigd
+                                </span>
+                            }
+                        </td>
+
+                        <td>
+                            @if (user.IsLocked)
+                            {
+                                <span class="badge bg-danger">
+                                    Geblokkeerd
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">
+                                    Niet geblokkeerd
+                                </span>
+                            }
+                        </td>
+
+                        @if (isAdmin)
+                        {
+                            <td>
+
+                                @if (user.Id == currentUserId)
+                                {
+                                    <span class="text-muted">
+                                        Eigen account
+                                    </span>
+                                }
+                                else
+                                {
+                                    <form asp-action="ChangeRole"
+                                          method="post"
+                                          class="d-flex gap-2 mb-2">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@user.Id" />
+
+                                        <select name="role"
+                                                class="form-select form-select-sm"
+                                                required>
+
+                                            <option value="">
+                                                Kies een rol
+                                            </option>
+
+                                            <option value="Admin">
+                                                Admin
+                                            </option>
+
+                                            <option value="Moderator">
+                                                Moderator
+                                            </option>
+
+                                            <option value="Member">
+                                                Member
+                                            </option>
+
+                                        </select>
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-dark">
+                                            Opslaan
+                                        </button>
+
+                                    </form>
+
+                                    @if (user.IsLocked)
+                                    {
+                                        <form asp-action="Unblock"
+                                              method="post">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@user.Id" />
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-success">
+                                                Deblokkeren
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Block"
+                                              method="post"
+                                              onsubmit="return confirm('Ben je zeker dat je deze gebruiker wilt blokkeren?');">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@user.Id" />
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                Blokkeren
+                                            </button>
+
+                                        </form>
+                                    }
+                                }
+
+                            </td>
+                        }
+
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>
