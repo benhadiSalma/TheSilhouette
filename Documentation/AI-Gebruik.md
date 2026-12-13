@@ -1149,3 +1149,20 @@ en CSRF-controle behouden.
 - AJAX-aanvragen controleren via de browserontwikkelaarstools.
 - Onbevoegde toegang tot persoonlijke gegevens weigeren.
 - De normale formulieren zonder JavaScript controleren.
+
+### Uitgevoerde testen
+
+- Dynamisch zoeken zonder paginavernieuwing.
+- Automatisch filteren op kledingcategorie.
+- Zoekopdrachten combineren met categoriefilters.
+- Actieve filters opnieuw instellen.
+- Zoekopdrachten zonder resultaten verwerken.
+- Snel opeenvolgende zoekopdrachten uitvoeren.
+- Outfits toevoegen aan favorieten via AJAX.
+- Outfits verwijderen uit favorieten via AJAX.
+- Favorieten behouden na het herladen van de pagina.
+- AJAX-aanvragen controleren via de ontwikkelaarstools.
+- Controle van gebruikersrechten en gegevensisolatie.
+- Formulieren controleren zonder JavaScript.
+
+Resultaat: alle testen zijn geslaagd.
