@@ -176,10 +176,14 @@ namespace TheSilhouette.Controllers
         }
 
         // Wijzigt de favorietenstatus.
+        // Wijzigt de favorietenstatus via AJAX of een gewone POST-aanvraag.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ToggleFavorite(int id)
         {
+            bool isAjax =
+                Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+
             var outfit = await OwnOutfits()
                 .FirstOrDefaultAsync(o => o.Id == id);
 
@@ -194,14 +198,40 @@ namespace TheSilhouette.Controllers
             {
                 await _context.SaveChangesAsync();
 
-                TempData["OutfitSuccess"] = outfit.IsFavorite
+                string message = outfit.IsFavorite
                     ? "Outfit toegevoegd aan favorieten."
                     : "Outfit verwijderd uit favorieten.";
+
+                _logger.LogInformation(
+                    "Favorietenstatus van outfit {OutfitId} gewijzigd.",
+                    outfit.Id);
+
+                // Geeft JSON terug bij een AJAX-aanvraag.
+                if (isAjax)
+                {
+                    return Json(new
+                    {
+                        id = outfit.Id,
+                        isFavorite = outfit.IsFavorite,
+                        message
+                    });
+                }
+
+                // Ondersteunt ook gebruikers zonder JavaScript.
+                TempData["OutfitSuccess"] = message;
             }
             catch (DbUpdateException ex)
             {
                 _logger.LogError(
                     ex, "De favorietenstatus kon niet worden aangepast.");
+
+                if (isAjax)
+                {
+                    return StatusCode(500, new
+                    {
+                        message = "De favorietenstatus kon niet worden opgeslagen."
+                    });
+                }
 
                 TempData["OutfitError"] =
                     "De favorietenstatus kon niet worden opgeslagen.";
@@ -209,7 +239,6 @@ namespace TheSilhouette.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
         // DELETE: toont de bevestigingspagina.
         [HttpGet]
         public async Task<IActionResult> Delete(int id)

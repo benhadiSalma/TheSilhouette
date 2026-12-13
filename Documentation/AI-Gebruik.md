@@ -1052,3 +1052,100 @@ AI werd gebruikt als ondersteuning bij de
 ontwikkeling. Ik blijf zelf verantwoordelijk
 voor het begrijpen, testen en verdedigen
 van de geïmplementeerde functionaliteiten.
+
+## 13/12/2026 - AJAX en dynamische gebruikersinterface
+
+- Tool: ChatGPT
+- Bron: https://chatgpt.com/
+- Prompt: "go", als vervolg op de REST API
+  en het ontwikkelingsplan van TheSilhouette.
+
+### Doel
+
+AJAX implementeren op twee verschillende pagina's
+om de gebruikerservaring te verbeteren en te
+voldoen aan de technische projectvereisten.
+
+De gebruiker kan kledingstukken zoeken, filteren
+en outfits aan favorieten toevoegen zonder
+de volledige pagina opnieuw te laden.
+
+### Betrokken bestanden
+
+- Controllers/ClothingItemsController.cs
+- Controllers/OutfitsController.cs
+- Views/ClothingItems/Index.cshtml
+- Views/ClothingItems/_ClothingResults.cshtml
+- Views/Outfits/Index.cshtml
+- wwwroot/js/wardrobe.js
+- wwwroot/js/outfits.js
+
+### Gebruikte concepten
+
+- AJAX
+- JavaScript Fetch API
+- Async en await
+- DOM-manipulatie
+- Event listeners
+- Debouncing
+- AbortController
+- Partial Views
+- JSON-responses
+- HTTP GET en POST
+- FormData
+- CSRF-beveiliging
+- Role-based authorization
+- Controle van gegevenseigendom
+- Exception handling
+
+### Eigen aanpassingen
+
+Ik heb de voorgestelde AJAX-functionaliteiten
+geïntegreerd in de bestaande MVC-structuur
+van TheSilhouette.
+
+Voor de persoonlijke kledingkast heb ik de
+weergave van kledingstukken verplaatst naar
+een afzonderlijke Partial View.
+
+De zoekfunctie en categoriefilter werken
+via asynchrone aanvragen. Hierbij wordt enkel
+het gedeelte met de zoekresultaten bijgewerkt.
+
+Om onnodige aanvragen tijdens het typen te
+vermijden, wordt een debounce van 350
+milliseconden gebruikt.
+
+Oudere aanvragen worden geannuleerd via
+AbortController, zodat verouderde resultaten
+geen nieuwere resultaten kunnen overschrijven.
+
+Voor de outfitpagina heb ik de bestaande
+favorietenfunctionaliteit uitgebreid met
+een JSON-response.
+
+De kleur en inhoud van het hartje worden
+aangepast op basis van het antwoord van
+de server.
+
+Wanneer enkel favoriete outfits worden
+weergegeven, verdwijnt een outfit automatisch
+uit de lijst wanneer deze niet langer
+een favoriet is.
+
+Ik heb de bestaande gebruikersbeveiliging
+en CSRF-controle behouden.
+
+### Testplan
+
+- Dynamisch zoeken in de kledingkast.
+- Filteren op kledingcategorie.
+- Zoekopdrachten combineren met categorieën.
+- De filters opnieuw instellen.
+- Snel na elkaar verschillende zoekopdrachten uitvoeren.
+- Een outfit toevoegen aan favorieten.
+- Een outfit verwijderen uit favorieten.
+- De opgeslagen favorieten controleren na herladen.
+- AJAX-aanvragen controleren via de browserontwikkelaarstools.
+- Onbevoegde toegang tot persoonlijke gegevens weigeren.
+- De normale formulieren zonder JavaScript controleren.

@@ -40,44 +40,52 @@ namespace TheSilhouette.Controllers
         }
 
         // READ: toont de persoonlijke kledingkast.
-        [HttpGet]
-        public async Task<IActionResult> Index(
-            string? search, int? categoryId)
-        {
-            var query = OwnItems()
-                .AsNoTracking()
-                .Include(c => c.Category)
-                .AsQueryable();
+        // READ: toont de kledingkast en ondersteunt AJAX-filters.
+[HttpGet]
+[ResponseCache(
+    NoStore = true,
+    Location = ResponseCacheLocation.None)]
+public async Task<IActionResult> Index(
+    string? search, int? categoryId)
+{
+    var query = OwnItems()
+        .AsNoTracking()
+        .Include(c => c.Category)
+        .AsQueryable();
 
-            // Zoeken op naam, kleur of merk.
-            if (!string.IsNullOrWhiteSpace(search))
-            {
-                search = search.Trim();
+    if (!string.IsNullOrWhiteSpace(search))
+    {
+        search = search.Trim();
 
-                query = query.Where(c =>
-                    c.Name.Contains(search) ||
-                    c.Color.Contains(search) ||
-                    (c.Brand != null &&
-                     c.Brand.Contains(search)));
-            }
+        query = query.Where(c =>
+            c.Name.Contains(search) ||
+            c.Color.Contains(search) ||
+            (c.Brand != null &&
+             c.Brand.Contains(search)));
+    }
 
-            // Filteren op categorie.
-            if (categoryId.HasValue)
-            {
-                query = query.Where(c =>
-                    c.CategoryId == categoryId.Value);
-            }
+    if (categoryId.HasValue)
+    {
+        query = query.Where(c =>
+            c.CategoryId == categoryId.Value);
+    }
 
-            await LoadCategoriesAsync(categoryId);
+    var items = await query
+        .OrderByDescending(c => c.CreatedAt)
+        .ToListAsync();
 
-            ViewBag.Search = search;
+    // Geeft enkel de resultaten terug bij een AJAX-aanvraag.
+    if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+    {
+        return PartialView("_ClothingResults", items);
+    }
 
-            var items = await query
-                .OrderByDescending(c => c.CreatedAt)
-                .ToListAsync();
+    await LoadCategoriesAsync(categoryId);
 
-            return View(items);
-        }
+    ViewBag.Search = search;
+
+    return View(items);
+}
 
         // READ: toont één eigen kledingstuk.
         [HttpGet]

@@ -35,30 +35,22 @@
             @TempData["OutfitError"]
         </div>
     }
+    <div id="outfitAjaxStatus" class="mb-3" data-favorites-only="@(favoritesOnly ? "true" : "false")" role="status"
+         aria-live="polite"></div>
 
-    <form asp-action="Index"
-          method="get"
-          class="row g-2 align-items-center mb-4">
+    <form asp-action="Index" method="get" class="row g-2 align-items-center mb-4">
 
         <div class="col-md-5">
-            <input type="search"
-                   name="search"
-                   value="@ViewBag.Search"
-                   class="form-control"
+            <input type="search" name="search" value="@ViewBag.Search" class="form-control"
                    placeholder="Zoek op naam of gelegenheid..." />
         </div>
 
         <div class="col-md-3">
             <div class="form-check">
-                <input type="checkbox"
-                       id="favoritesOnly"
-                       name="favoritesOnly"
-                       value="true"
-                       checked="@favoritesOnly"
+                <input type="checkbox" id="favoritesOnly" name="favoritesOnly" value="true" checked="@favoritesOnly"
                        class="form-check-input" />
 
-                <label for="favoritesOnly"
-                       class="form-check-label">
+                <label for="favoritesOnly" class="form-check-label">
                     Enkel favorieten
                 </label>
             </div>
@@ -69,8 +61,7 @@
                 Zoeken
             </button>
 
-            <a asp-action="Index"
-               class="btn btn-outline-secondary">
+            <a asp-action="Index" class="btn btn-outline-secondary">
                 Reset
             </a>
         </div>
@@ -105,7 +96,7 @@
                     .OrderBy(oi => oi.ClothingItemId)
                     .Take(4);
 
-                <div class="col">
+                <div class="col" data-outfit-card>
                     <div class="card h-100 shadow-sm">
 
                         <div class="row g-1 p-2">
@@ -118,11 +109,8 @@
 
                                     @if (!string.IsNullOrEmpty(item.ImageUrl))
                                     {
-                                        <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })"
-                                             class="w-100 rounded"
-                                             style="height: 150px; object-fit: cover;"
-                                             alt="@item.Name"
-                                             loading="lazy" />
+                                        <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })" class="w-100 rounded"
+                                             style="height: 150px; object-fit: cover;" alt="@item.Name" loading="lazy" />
                                     }
                                     else
                                     {
@@ -143,13 +131,13 @@
 
                                 <h5>@outfit.Name</h5>
 
-                                <form asp-action="ToggleFavorite"
-                                      asp-route-id="@outfit.Id"
-                                      method="post">
+                                <form asp-action="ToggleFavorite" asp-route-id="@outfit.Id" method="post"
+                                      data-ajax-favorite="true">
 
                                     <button type="submit"
                                             class="btn btn-sm @(outfit.IsFavorite ? "btn-danger" : "btn-outline-danger")"
-                                            aria-label="Favorieten aanpassen">
+                                            aria-label="Favorieten aanpassen"
+                                            aria-pressed="@(outfit.IsFavorite ? "true" : "false")">
 
                                         @(outfit.IsFavorite ? "♥" : "♡")
 
@@ -171,21 +159,15 @@
 
                         <div class="card-footer bg-white">
 
-                            <a asp-action="Details"
-                               asp-route-id="@outfit.Id"
-                               class="btn btn-sm btn-outline-dark">
+                            <a asp-action="Details" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-dark">
                                 Bekijken
                             </a>
 
-                            <a asp-action="Edit"
-                               asp-route-id="@outfit.Id"
-                               class="btn btn-sm btn-outline-primary">
+                            <a asp-action="Edit" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-primary">
                                 Wijzigen
                             </a>
 
-                            <a asp-action="Delete"
-                               asp-route-id="@outfit.Id"
-                               class="btn btn-sm btn-outline-danger">
+                            <a asp-action="Delete" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-danger">
                                 Verwijderen
                             </a>
 
@@ -199,3 +181,8 @@
     }
 
 </div>
+
+@section Scripts {
+    <script src="~/js/outfits.js"
+            asp-append-version="true"></script>
+}

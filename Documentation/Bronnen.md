@@ -102,3 +102,20 @@
 
 - Microsoft Learn - Data Protection
   https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/introduction
+
+  ## AJAX en dynamische gebruikersinterface
+
+- MDN - Using the Fetch API
+  https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+
+- MDN - AbortController
+  https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+
+- MDN - FormData
+  https://developer.mozilla.org/en-US/docs/Web/API/FormData
+
+- Microsoft Learn - Partial views in ASP.NET Core
+  https://learn.microsoft.com/en-us/aspnet/core/mvc/views/partial
+
+- Microsoft Learn - Prevent CSRF attacks
+  https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery
