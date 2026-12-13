@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <root>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
@@ -12,20 +12,334 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
     </resheader>
-
-    <data name="Home"><value>Home</value></data>
-    <data name="Privacy"><value>Privacybeleid</value></data>
-    <data name="Wardrobe"><value>Mijn kledingkast</value></data>
-    <data name="Outfits"><value>Mijn outfits</value></data>
-    <data name="Categories"><value>Categorieën</value></data>
-    <data name="UserManagement"><value>Gebruikersbeheer</value></data>
-    <data name="Language"><value>Taal</value></data>
-    <data name="Apply"><value>Toepassen</value></data>
-    <data name="Register"><value>Registreren</value></data>
-    <data name="Login"><value>Aanmelden</value></data>
-    <data name="Logout"><value>Afmelden</value></data>
-    <data name="Hello"><value>Hallo, {0}!</value></data>
-    <data name="Welcome"><value>Welkom bij TheSilhouette</value></data>
-    <data name="HomeDescription"><value>Ontdek en organiseer jouw persoonlijke garderobe.</value></data>
-    <data name="PrivacyDescription"><value>Op deze pagina vind je informatie over het privacybeleid van TheSilhouette.</value></data>
+    <data name="Home" xml:space="preserve">
+        <value>Home</value>
+    </data>
+    <data name="Privacy" xml:space="preserve">
+        <value>Privacybeleid</value>
+    </data>
+    <data name="Wardrobe" xml:space="preserve">
+        <value>Mijn kledingkast</value>
+    </data>
+    <data name="Outfits" xml:space="preserve">
+        <value>Mijn outfits</value>
+    </data>
+    <data name="Categories" xml:space="preserve">
+        <value>Categorieën</value>
+    </data>
+    <data name="UserManagement" xml:space="preserve">
+        <value>Gebruikersbeheer</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>Taal</value>
+    </data>
+    <data name="Apply" xml:space="preserve">
+        <value>Toepassen</value>
+    </data>
+    <data name="Register" xml:space="preserve">
+        <value>Registreren</value>
+    </data>
+    <data name="Login" xml:space="preserve">
+        <value>Aanmelden</value>
+    </data>
+    <data name="Logout" xml:space="preserve">
+        <value>Afmelden</value>
+    </data>
+    <data name="Hello" xml:space="preserve">
+        <value>Hallo, {0}!</value>
+    </data>
+    <data name="Welcome" xml:space="preserve">
+        <value>Welkom bij TheSilhouette</value>
+    </data>
+    <data name="HomeDescription" xml:space="preserve">
+        <value>Ontdek en organiseer jouw persoonlijke garderobe.</value>
+    </data>
+    <data name="PrivacyDescription" xml:space="preserve">
+        <value>Op deze pagina vind je informatie over het privacybeleid van TheSilhouette.</value>
+    </data>
+    <data name="Create" xml:space="preserve">
+        <value>Toevoegen</value>
+    </data>
+    <data name="Edit" xml:space="preserve">
+        <value>Wijzigen</value>
+    </data>
+    <data name="Delete" xml:space="preserve">
+        <value>Verwijderen</value>
+    </data>
+    <data name="Details" xml:space="preserve">
+        <value>Bekijken</value>
+    </data>
+    <data name="Save" xml:space="preserve">
+        <value>Opslaan</value>
+    </data>
+    <data name="Cancel" xml:space="preserve">
+        <value>Annuleren</value>
+    </data>
+    <data name="Back" xml:space="preserve">
+        <value>Terug naar overzicht</value>
+    </data>
+    <data name="Search" xml:space="preserve">
+        <value>Zoeken</value>
+    </data>
+    <data name="Reset" xml:space="preserve">
+        <value>Resetten</value>
+    </data>
+    <data name="Name" xml:space="preserve">
+        <value>Naam</value>
+    </data>
+    <data name="Description" xml:space="preserve">
+        <value>Beschrijving</value>
+    </data>
+    <data name="Category" xml:space="preserve">
+        <value>Categorie</value>
+    </data>
+    <data name="Color" xml:space="preserve">
+        <value>Kleur</value>
+    </data>
+    <data name="Brand" xml:space="preserve">
+        <value>Merk</value>
+    </data>
+    <data name="Size" xml:space="preserve">
+        <value>Maat</value>
+    </data>
+    <data name="Season" xml:space="preserve">
+        <value>Seizoen</value>
+    </data>
+    <data name="Photo" xml:space="preserve">
+        <value>Foto</value>
+    </data>
+    <data name="NoPhoto" xml:space="preserve">
+        <value>Geen foto</value>
+    </data>
+    <data name="Occasion" xml:space="preserve">
+        <value>Gelegenheid</value>
+    </data>
+    <data name="Actions" xml:space="preserve">
+        <value>Acties</value>
+    </data>
+    <data name="CreatedAt" xml:space="preserve">
+        <value>Aangemaakt op</value>
+    </data>
+    <data name="AddClothing" xml:space="preserve">
+        <value>Kledingstuk toevoegen</value>
+    </data>
+    <data name="EditClothing" xml:space="preserve">
+        <value>Kledingstuk wijzigen</value>
+    </data>
+    <data name="DeleteClothing" xml:space="preserve">
+        <value>Kledingstuk verwijderen</value>
+    </data>
+    <data name="ClothingDetails" xml:space="preserve">
+        <value>Details van kledingstuk</value>
+    </data>
+    <data name="ClothingCount" xml:space="preserve">
+        <value>{0} kledingstuk(ken)</value>
+    </data>
+    <data name="NoClothing" xml:space="preserve">
+        <value>Geen kledingstukken gevonden</value>
+    </data>
+    <data name="NoClothingDescription" xml:space="preserve">
+        <value>Voeg een kledingstuk toe of pas je zoekopdracht aan.</value>
+    </data>
+    <data name="WardrobeDescription" xml:space="preserve">
+        <value>Ontdek en organiseer jouw persoonlijke garderobe.</value>
+    </data>
+    <data name="SearchClothing" xml:space="preserve">
+        <value>Zoek op naam, kleur of merk...</value>
+    </data>
+    <data name="AllCategories" xml:space="preserve">
+        <value>Alle categorieën</value>
+    </data>
+    <data name="SelectCategory" xml:space="preserve">
+        <value>Selecteer een categorie</value>
+    </data>
+    <data name="SelectSeason" xml:space="preserve">
+        <value>Selecteer een seizoen</value>
+    </data>
+    <data name="AddOutfit" xml:space="preserve">
+        <value>Outfit toevoegen</value>
+    </data>
+    <data name="EditOutfit" xml:space="preserve">
+        <value>Outfit wijzigen</value>
+    </data>
+    <data name="DeleteOutfit" xml:space="preserve">
+        <value>Outfit verwijderen</value>
+    </data>
+    <data name="OutfitDetails" xml:space="preserve">
+        <value>Details van outfit</value>
+    </data>
+    <data name="OutfitsDescription" xml:space="preserve">
+        <value>Combineer je kledingstukken en creëer jouw outfits.</value>
+    </data>
+    <data name="SearchOutfits" xml:space="preserve">
+        <value>Zoek op naam of gelegenheid...</value>
+    </data>
+    <data name="NoOutfits" xml:space="preserve">
+        <value>Geen outfits gevonden</value>
+    </data>
+    <data name="Favorites" xml:space="preserve">
+        <value>Favorieten</value>
+    </data>
+    <data name="FavoritesOnly" xml:space="preserve">
+        <value>Enkel favorieten</value>
+    </data>
+    <data name="ToggleFavorite" xml:space="preserve">
+        <value>Favorieten aanpassen</value>
+    </data>
+    <data name="FavoriteAdded" xml:space="preserve">
+        <value>Outfit toegevoegd aan favorieten.</value>
+    </data>
+    <data name="FavoriteRemoved" xml:space="preserve">
+        <value>Outfit verwijderd uit favorieten.</value>
+    </data>
+    <data name="FavoriteError" xml:space="preserve">
+        <value>De favorietenstatus kon niet worden bijgewerkt. Probeer opnieuw.</value>
+    </data>
+    <data name="NoFavorites" xml:space="preserve">
+        <value>Geen favoriete outfits gevonden.</value>
+    </data>
+    <data name="SelectClothing" xml:space="preserve">
+        <value>Selecteer kledingstukken</value>
+    </data>
+    <data name="AddCategory" xml:space="preserve">
+        <value>Categorie toevoegen</value>
+    </data>
+    <data name="EditCategory" xml:space="preserve">
+        <value>Categorie wijzigen</value>
+    </data>
+    <data name="DeleteCategory" xml:space="preserve">
+        <value>Categorie verwijderen</value>
+    </data>
+    <data name="CategoryDetails" xml:space="preserve">
+        <value>Details van categorie</value>
+    </data>
+    <data name="NoCategories" xml:space="preserve">
+        <value>Geen categorieën gevonden</value>
+    </data>
+    <data name="ConfirmDelete" xml:space="preserve">
+        <value>Ben je zeker dat je dit wilt verwijderen?</value>
+    </data>
+    <data name="Loading" xml:space="preserve">
+        <value>Laden...</value>
+    </data>
+    <data name="ResultsUpdated" xml:space="preserve">
+        <value>Resultaten bijgewerkt.</value>
+    </data>
+    <data name="ResultsError" xml:space="preserve">
+        <value>De resultaten konden niet worden geladen. Probeer opnieuw.</value>
+    </data>
+    <data name="Close" xml:space="preserve">
+        <value>Sluiten</value>
+    </data>
+    <data name="Season.Lente" xml:space="preserve">
+        <value>Lente</value>
+    </data>
+    <data name="Season.Zomer" xml:space="preserve">
+        <value>Zomer</value>
+    </data>
+    <data name="Season.Herfst" xml:space="preserve">
+        <value>Herfst</value>
+    </data>
+    <data name="Season.Winter" xml:space="preserve">
+        <value>Winter</value>
+    </data>
+    <data name="Season.Alle seizoenen" xml:space="preserve">
+        <value>Alle seizoenen</value>
+    </data>
+    <data name="Category.Tops" xml:space="preserve">
+        <value>Tops</value>
+    </data>
+    <data name="Category.Broeken" xml:space="preserve">
+        <value>Broeken</value>
+    </data>
+    <data name="Category.Jurken" xml:space="preserve">
+        <value>Jurken</value>
+    </data>
+    <data name="Category.Rokken" xml:space="preserve">
+        <value>Rokken</value>
+    </data>
+    <data name="Category.Jassen" xml:space="preserve">
+        <value>Jassen</value>
+    </data>
+    <data name="Category.Truien" xml:space="preserve">
+        <value>Truien</value>
+    </data>
+    <data name="Category.Schoenen" xml:space="preserve">
+        <value>Schoenen</value>
+    </data>
+    <data name="Category.Tassen" xml:space="preserve">
+        <value>Tassen</value>
+    </data>
+    <data name="Category.Accessoires" xml:space="preserve">
+        <value>Accessoires</value>
+    </data>
+    <data name="Category.Sportkleding" xml:space="preserve">
+        <value>Sportkleding</value>
+    </data>
+    <data name="Category.Formele kleding" xml:space="preserve">
+        <value>Formele kleding</value>
+    </data>
+    <data name="Category.Hoofddeksels" xml:space="preserve">
+        <value>Hoofddeksels</value>
+    </data>
+    <data name="NoOccasion" xml:space="preserve">
+        <value>Geen gelegenheid</value>
+    </data>
+    <data name="NoOutfitsDescription" xml:space="preserve">
+        <value>Maak je eerste outfit of pas je zoekopdracht aan.</value>
+    </data>
+    <data name="ExampleClothingName" xml:space="preserve">
+        <value>Bijvoorbeeld: Beige blazer</value>
+    </data>
+    <data name="ExampleColor" xml:space="preserve">
+        <value>Bijvoorbeeld: Beige</value>
+    </data>
+    <data name="ExampleBrand" xml:space="preserve">
+        <value>Bijvoorbeeld: Mango</value>
+    </data>
+    <data name="ExampleSize" xml:space="preserve">
+        <value>Bijvoorbeeld: M of 38</value>
+    </data>
+    <data name="PhotoUploadHelp" xml:space="preserve">
+        <value>JPG, JPEG of PNG. Maximaal 5 MB.</value>
+    </data>
+    <data name="ExampleOutfitName" xml:space="preserve">
+        <value>Bijvoorbeeld: Casual outfit</value>
+    </data>
+    <data name="ExampleOccasion" xml:space="preserve">
+        <value>Bijvoorbeeld: Werk</value>
+    </data>
+    <data name="ExampleCategoryName" xml:space="preserve">
+        <value>Bijvoorbeeld: Zomerkleding</value>
+    </data>
+    <data name="NoAvailableClothing" xml:space="preserve">
+        <value>Je hebt nog geen kledingstukken. Voeg eerst een kledingstuk toe.</value>
+    </data>
+    <data name="FavoriteLabel" xml:space="preserve">
+        <value>Toevoegen aan favorieten</value>
+    </data>
+    <data name="Yes" xml:space="preserve">
+        <value>Ja</value>
+    </data>
+    <data name="No" xml:space="preserve">
+        <value>Nee</value>
+    </data>
+    <data name="PhotoKeepHelp" xml:space="preserve">
+        <value>Laat dit veld leeg om de huidige foto te behouden.</value>
+    </data>
+    <data name="DeleteOutfitHelp" xml:space="preserve">
+        <value>De kledingstukken zelf blijven in je kledingkast.</value>
+    </data>
+    <data name="DeleteClothingHelp" xml:space="preserve">
+        <value>Dit kledingstuk wordt ook uit gekoppelde outfits verwijderd.</value>
+    </data>
+    <data name="StandardCategoryHelp" xml:space="preserve">
+        <value>De naam van een standaardcategorie kan niet worden gewijzigd.</value>
+    </data>
+    <data name="CategoryDeleteHelp" xml:space="preserve">
+        <value>Een categorie met gekoppelde kledingstukken kan niet worden verwijderd.</value>
+    </data>
+    <data name="NoDescription" xml:space="preserve">
+        <value>Geen beschrijving</value>
+    </data>
 </root>

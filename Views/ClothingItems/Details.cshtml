@@ -1,83 +1,27 @@
 @model TheSilhouette.Models.ClothingItem
-
-@{
-    ViewData["Title"] = Model.Name;
-}
-
+@{ ViewData["Title"] = T["ClothingDetails"].Value; }
 <div class="container mt-4">
-
+    <h1 class="mb-4">@T["ClothingDetails"]</h1>
     <div class="row g-4">
-
         <div class="col-md-5">
-
             @if (!string.IsNullOrEmpty(Model.ImageUrl))
-            {
-                <img src="@Url.Action("Photo", new { id = Model.Id })"
-                     class="img-fluid rounded"
-                     alt="@Model.Name" />
-            }
-            else
-            {
-                <div class="bg-light rounded text-center py-5">
-                    Geen foto
-                </div>
-            }
-
+            { <img src="@Url.Action("Photo", new { id = Model.Id })" class="img-fluid rounded" alt="@Model.Name" /> }
+            else { <div class="bg-light rounded p-5 text-center">@T["NoPhoto"]</div> }
         </div>
-
         <div class="col-md-7">
-
-            <h1>@Model.Name</h1>
-
-            <p class="text-muted">@Model.Category?.Name</p>
-
-            <hr />
-
             <dl class="row">
-
-                <dt class="col-sm-4">Kleur</dt>
-                <dd class="col-sm-8">@Model.Color</dd>
-
-                <dt class="col-sm-4">Merk</dt>
-                <dd class="col-sm-8">@(Model.Brand ?? "-")</dd>
-
-                <dt class="col-sm-4">Maat</dt>
-                <dd class="col-sm-8">@(Model.Size ?? "-")</dd>
-
-                <dt class="col-sm-4">Seizoen</dt>
-                <dd class="col-sm-8">@Model.Season</dd>
-
-                <dt class="col-sm-4">Beschrijving</dt>
-                <dd class="col-sm-8">
-                    @(Model.Description ?? "-")
-                </dd>
-
-                <dt class="col-sm-4">Toegevoegd op</dt>
-                <dd class="col-sm-8">
-                    @Model.CreatedAt.ToString("dd/MM/yyyy")
-                </dd>
-
+                <dt class="col-sm-4">@T["Name"]</dt><dd class="col-sm-8">@Model.Name</dd>
+                <dt class="col-sm-4">@T["Category"]</dt><dd class="col-sm-8">@T.TranslateValue("Category", Model.Category?.Name)</dd>
+                <dt class="col-sm-4">@T["Description"]</dt><dd class="col-sm-8">@(Model.Description ?? T["NoDescription"].Value)</dd>
+                <dt class="col-sm-4">@T["Color"]</dt><dd class="col-sm-8">@Model.Color</dd>
+                <dt class="col-sm-4">@T["Brand"]</dt><dd class="col-sm-8">@Model.Brand</dd>
+                <dt class="col-sm-4">@T["Size"]</dt><dd class="col-sm-8">@Model.Size</dd>
+                <dt class="col-sm-4">@T["Season"]</dt><dd class="col-sm-8">@T.TranslateValue("Season", Model.Season)</dd>
+                <dt class="col-sm-4">@T["CreatedAt"]</dt><dd class="col-sm-8">@Model.CreatedAt.ToString("d")</dd>
             </dl>
-
-            <a asp-action="Edit"
-               asp-route-id="@Model.Id"
-               class="btn btn-dark">
-                Wijzigen
-            </a>
-
-            <a asp-action="Delete"
-               asp-route-id="@Model.Id"
-               class="btn btn-outline-danger">
-                Verwijderen
-            </a>
-
-            <a asp-action="Index"
-               class="btn btn-outline-secondary">
-                Terug
-            </a>
-
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-dark">@T["Edit"]</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">@T["Delete"]</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">@T["Back"]</a>
         </div>
-
     </div>
-
 </div>

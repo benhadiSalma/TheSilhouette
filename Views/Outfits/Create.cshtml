@@ -1,34 +1,15 @@
 @model TheSilhouette.Models.ViewModels.OutfitFormViewModel
-
-@{
-    ViewData["Title"] = "Nieuwe outfit";
-}
-
+@{ ViewData["Title"] = T["AddOutfit"].Value; }
 <div class="container mt-4">
-
-    <h1>Nieuwe outfit</h1>
-
-    <p class="text-muted">
-        Combineer kledingstukken uit jouw persoonlijke garderobe.
-    </p>
-
+    <h1 class="mb-4">@T["AddOutfit"]</h1>
+    <div class="row"><div class="col-lg-8">
     <form asp-action="Create" method="post">
-
         <partial name="_OutfitForm" model="Model" />
-
-        <button type="submit" class="btn btn-dark">
-            Outfit opslaan
-        </button>
-
-        <a asp-action="Index"
-           class="btn btn-outline-secondary">
-            Annuleren
-        </a>
-
+        <button type="submit" class="btn btn-dark">@T["Save"]</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">@T["Cancel"]</a>
     </form>
-
+    </div></div>
 </div>
-
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }

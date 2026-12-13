@@ -1,101 +1,38 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
 @model IEnumerable<TheSilhouette.Models.ClothingItem>
-
 @{
-    ViewData["Title"] = "Mijn kledingkast";
+    ViewData["Title"] = T["Wardrobe"].Value;
+    var categories = ViewBag.Categories as IEnumerable<SelectListItem>
+        ?? Enumerable.Empty<SelectListItem>();
+    var localizedCategories = categories.Select(c => new SelectListItem
+    {
+        Value = c.Value,
+        Text = T.TranslateValue("Category", c.Text),
+        Selected = c.Selected,
+        Disabled = c.Disabled
+    }).ToList();
 }
-
 <div class="container mt-4">
-
     <div class="d-flex justify-content-between align-items-center mb-4">
-
-        <div>
-            <h1>Mijn kledingkast</h1>
-            <p class="text-muted">
-                Ontdek en organiseer jouw persoonlijke garderobe.
-            </p>
-        </div>
-
-        <a asp-action="Create" class="btn btn-dark">
-            + Kledingstuk
-        </a>
-
+        <div><h1>@T["Wardrobe"]</h1><p class="text-muted">@T["WardrobeDescription"]</p></div>
+        <a asp-action="Create" class="btn btn-dark">+ @T["AddClothing"]</a>
     </div>
-
-    @if (TempData["ClothingSuccess"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["ClothingSuccess"]
-        </div>
-    }
-
-    @if (TempData["ClothingError"] != null)
-    {
-        <div class="alert alert-danger">
-            @TempData["ClothingError"]
-        </div>
-    }
-
-    <form id="wardrobeFilter"
-          asp-action="Index"
-          method="get"
-          class="row g-2 mb-4">
-
-        <div class="col-md-5">
-
-            <input type="search"
-                   id="wardrobeSearch"
-                   name="search"
-                   value="@ViewBag.Search"
-                   class="form-control"
-                   aria-label="Kledingstukken zoeken"
-                   placeholder="Zoek op naam, kleur of merk..." />
-
-        </div>
-
-        <div class="col-md-4">
-
-            <select id="wardrobeCategory"
-                    name="categoryId"
-                    asp-items="ViewBag.Categories"
-                    aria-label="Categorie"
-                    class="form-select">
-
-                <option value="">Alle categorieën</option>
-
-            </select>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <button type="submit" class="btn btn-dark">
-                Zoeken
-            </button>
-
-            <a id="wardrobeReset"
-               asp-action="Index"
-               class="btn btn-outline-secondary">
-                Reset
-            </a>
-
-        </div>
-
+@if (TempData["ClothingSuccess"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+@if (TempData["ClothingError"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+    <form id="wardrobeFilter" asp-action="Index" method="get" class="row g-2 mb-4">
+        <div class="col-md-5"><input type="search" id="wardrobeSearch" name="search" value="@ViewBag.Search" class="form-control" aria-label="@T["Search"]" placeholder="@T["SearchClothing"]" /></div>
+        <div class="col-md-4"><select id="wardrobeCategory" name="categoryId" asp-items="localizedCategories" aria-label="@T["Category"]" class="form-select"><option value="">@T["AllCategories"]</option></select></div>
+        <div class="col-md-3"><button type="submit" class="btn btn-dark">@T["Search"]</button> <a id="wardrobeReset" asp-action="Index" class="btn btn-outline-secondary">@T["Reset"]</a></div>
     </form>
-
-    <div id="wardrobeStatus"
-         class="text-muted mb-3"
-         role="status"
-         aria-live="polite"></div>
-
-    <div id="wardrobeResults" aria-busy="false">
-
-        <partial name="_ClothingResults" model="Model" />
-
-    </div>
-
+    <div id="wardrobeStatus" class="text-muted mb-3" data-loading="@T["Loading"]" data-updated="@T["ResultsUpdated"]" data-error="@T["ResultsError"]" role="status" aria-live="polite"></div>
+    <div id="wardrobeResults" aria-busy="false"><partial name="_ClothingResults" model="Model" /></div>
 </div>
-
 @section Scripts {
-    <script src="~/js/wardrobe.js"
-            asp-append-version="true"></script>
+    <script src="~/js/wardrobe.js" asp-append-version="true"></script>
 }

@@ -1,188 +1,55 @@
 @model IEnumerable<TheSilhouette.Models.Outfit>
-
 @{
-    ViewData["Title"] = "Mijn outfits";
+    ViewData["Title"] = T["Outfits"].Value;
     bool favoritesOnly = ViewBag.FavoritesOnly == true;
 }
-
 <div class="container mt-4">
-
-    <div class="d-flex justify-content-between align-items-center mb-4">
-
-        <div>
-            <h1>Mijn outfits</h1>
-            <p class="text-muted">
-                Creëer, bewaar en ontdek jouw favoriete combinaties.
-            </p>
-        </div>
-
-        <a asp-action="Create" class="btn btn-dark">
-            + Nieuwe outfit
-        </a>
-
-    </div>
-
-    @if (TempData["OutfitSuccess"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["OutfitSuccess"]
-        </div>
-    }
-
-    @if (TempData["OutfitError"] != null)
-    {
-        <div class="alert alert-danger">
-            @TempData["OutfitError"]
-        </div>
-    }
-    <div id="outfitAjaxStatus" class="mb-3" data-favorites-only="@(favoritesOnly ? "true" : "false")" role="status"
-         aria-live="polite"></div>
-
+    <div class="d-flex justify-content-between align-items-center mb-4"><div><h1>@T["Outfits"]</h1><p class="text-muted">@T["OutfitsDescription"]</p></div><a asp-action="Create" class="btn btn-dark">+ @T["AddOutfit"]</a></div>
+@if (TempData["OutfitSuccess"] is string success)
+{
+    <div class="alert alert-success" role="status">@success</div>
+}
+@if (TempData["OutfitError"] is string error)
+{
+    <div class="alert alert-danger" role="alert">@error</div>
+}
+    <div id="outfitAjaxStatus" class="mb-3" data-favorites-only="@(favoritesOnly ? "true" : "false")" data-error="@T["FavoriteError"]" data-empty="@T["NoFavorites"]" role="status" aria-live="polite"></div>
     <form asp-action="Index" method="get" class="row g-2 align-items-center mb-4">
-
-        <div class="col-md-5">
-            <input type="search" name="search" value="@ViewBag.Search" class="form-control"
-                   placeholder="Zoek op naam of gelegenheid..." />
-        </div>
-
-        <div class="col-md-3">
-            <div class="form-check">
-                <input type="checkbox" id="favoritesOnly" name="favoritesOnly" value="true" checked="@favoritesOnly"
-                       class="form-check-input" />
-
-                <label for="favoritesOnly" class="form-check-label">
-                    Enkel favorieten
-                </label>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <button type="submit" class="btn btn-dark">
-                Zoeken
-            </button>
-
-            <a asp-action="Index" class="btn btn-outline-secondary">
-                Reset
-            </a>
-        </div>
-
+        <div class="col-md-5"><input type="search" name="search" value="@ViewBag.Search" class="form-control" aria-label="@T["Search"]" placeholder="@T["SearchOutfits"]" /></div>
+        <div class="col-md-3"><div class="form-check"><input type="checkbox" id="favoritesOnly" name="favoritesOnly" value="true" checked="@favoritesOnly" class="form-check-input" /><label for="favoritesOnly" class="form-check-label">@T["FavoritesOnly"]</label></div></div>
+        <div class="col-md-4"><button type="submit" class="btn btn-dark">@T["Search"]</button> <a asp-action="Index" class="btn btn-outline-secondary">@T["Reset"]</a></div>
     </form>
-
     @if (!Model.Any())
     {
-        <div class="text-center py-5">
-
-            <h3>Geen outfits gevonden</h3>
-
-            <p class="text-muted">
-                Maak je eerste outfit of pas je zoekopdracht aan.
-            </p>
-
-            <a asp-action="Create" class="btn btn-dark">
-                Outfit samenstellen
-            </a>
-
-        </div>
+        <div class="text-center py-5"><h3>@T["NoOutfits"]</h3><p class="text-muted">@T["NoOutfitsDescription"]</p><a asp-action="Create" class="btn btn-dark">@T["AddOutfit"]</a></div>
     }
     else
     {
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-
-            @foreach (var outfit in Model)
-            {
-                var previewItems = outfit.OutfitItems
-                    .Where(oi => oi.ClothingItem != null &&
-                        oi.ClothingItem.UserId == outfit.UserId)
-                    .OrderBy(oi => oi.ClothingItemId)
-                    .Take(4);
-
-                <div class="col" data-outfit-card>
-                    <div class="card h-100 shadow-sm">
-
-                        <div class="row g-1 p-2">
-
-                            @foreach (var link in previewItems)
-                            {
-                                var item = link.ClothingItem!;
-
-                                <div class="col-6">
-
-                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
-                                    {
-                                        <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })" class="w-100 rounded"
-                                             style="height: 150px; object-fit: cover;" alt="@item.Name" loading="lazy" />
-                                    }
-                                    else
-                                    {
-                                        <div class="bg-light rounded d-flex align-items-center justify-content-center text-center"
-                                             style="height: 150px;">
-                                            @item.Name
-                                        </div>
-                                    }
-
-                                </div>
-                            }
-
-                        </div>
-
-                        <div class="card-body">
-
-                            <div class="d-flex justify-content-between">
-
-                                <h5>@outfit.Name</h5>
-
-                                <form asp-action="ToggleFavorite" asp-route-id="@outfit.Id" method="post"
-                                      data-ajax-favorite="true">
-
-                                    <button type="submit"
-                                            class="btn btn-sm @(outfit.IsFavorite ? "btn-danger" : "btn-outline-danger")"
-                                            aria-label="Favorieten aanpassen"
-                                            aria-pressed="@(outfit.IsFavorite ? "true" : "false")">
-
-                                        @(outfit.IsFavorite ? "♥" : "♡")
-
-                                    </button>
-
-                                </form>
-
-                            </div>
-
-                            <p class="text-muted">
-                                @(outfit.Occasion ?? "Geen gelegenheid")
-                            </p>
-
-                            <p>
-                                @outfit.OutfitItems.Count kledingstuk(ken)
-                            </p>
-
-                        </div>
-
-                        <div class="card-footer bg-white">
-
-                            <a asp-action="Details" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-dark">
-                                Bekijken
-                            </a>
-
-                            <a asp-action="Edit" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-primary">
-                                Wijzigen
-                            </a>
-
-                            <a asp-action="Delete" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-danger">
-                                Verwijderen
-                            </a>
-
-                        </div>
-
+        @foreach (var outfit in Model)
+        {
+            var ownItems = outfit.OutfitItems.Where(oi => oi.ClothingItem != null && oi.ClothingItem.UserId == outfit.UserId).OrderBy(oi => oi.ClothingItemId).ToList();
+            <div class="col" data-outfit-card><div class="card h-100 shadow-sm">
+                <div class="row g-1 p-2">
+                @foreach (var link in ownItems.Take(4))
+                {
+                    var item = link.ClothingItem!;
+                    <div class="col-6">
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    { <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })" class="w-100 rounded" style="height:150px;object-fit:cover;" alt="@item.Name" loading="lazy" /> }
+                    else { <div class="bg-light rounded d-flex align-items-center justify-content-center text-center" style="height:150px;">@item.Name</div> }
                     </div>
+                }
                 </div>
-            }
-
+                <div class="card-body"><div class="d-flex justify-content-between"><h5>@outfit.Name</h5>
+                    <form asp-action="ToggleFavorite" asp-route-id="@outfit.Id" method="post" data-ajax-favorite="true"><button type="submit" class="btn btn-sm @(outfit.IsFavorite ? "btn-danger" : "btn-outline-danger")" aria-label="@T["ToggleFavorite"]" aria-pressed="@(outfit.IsFavorite ? "true" : "false")">@(outfit.IsFavorite ? "♥" : "♡")</button></form>
+                </div><p class="text-muted">@(string.IsNullOrWhiteSpace(outfit.Occasion) ? T["NoOccasion"].Value : outfit.Occasion)</p><p>@T["ClothingCount", ownItems.Count]</p></div>
+                <div class="card-footer bg-white"><a asp-action="Details" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a> <a asp-action="Edit" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-primary">@T["Edit"]</a> <a asp-action="Delete" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a></div>
+            </div></div>
+        }
         </div>
     }
-
 </div>
-
 @section Scripts {
-    <script src="~/js/outfits.js"
-            asp-append-version="true"></script>
+    <script src="~/js/outfits.js" asp-append-version="true"></script>
 }

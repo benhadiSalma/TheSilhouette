@@ -1,52 +1,18 @@
 @model TheSilhouette.Models.Category
-
 @{
-    bool isDefault = ViewData["IsDefaultCategory"] is true;
+    var standardNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    { "Tops", "Broeken", "Jurken", "Rokken", "Jassen", "Truien", "Schoenen", "Tassen", "Accessoires", "Sportkleding", "Formele kleding", "Hoofddeksels" };
+    bool isStandard = Model.Id != 0 && standardNames.Contains(Model.Name);
 }
-
-<div asp-validation-summary="ModelOnly"
-     class="text-danger"></div>
-
-<div class="mb-3">
-
-    <label asp-for="Name" class="form-label">
-        Naam
-    </label>
-
-    @if (isDefault)
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3"><label asp-for="Name" class="form-label">@T["Name"]</label>
+    @if (isStandard)
     {
-        <input asp-for="Name"
-               class="form-control"
-               readonly />
-
-        <small class="text-muted">
-            De naam van een standaardcategorie kan niet worden gewijzigd.
-        </small>
+        <input asp-for="Name" type="hidden" />
+        <input type="text" class="form-control" value="@T.TranslateValue("Category", Model.Name)" readonly />
+        <div class="form-text">@T["StandardCategoryHelp"]</div>
     }
-    else
-    {
-        <input asp-for="Name"
-               class="form-control"
-               placeholder="Bijvoorbeeld: Handtassen" />
-    }
-
-    <span asp-validation-for="Name"
-          class="text-danger"></span>
-
+    else { <input asp-for="Name" class="form-control" placeholder="@T["ExampleCategoryName"]" /> }
+    <span asp-validation-for="Name" class="text-danger"></span>
 </div>
-
-<div class="mb-3">
-
-    <label asp-for="Description" class="form-label">
-        Beschrijving
-    </label>
-
-    <textarea asp-for="Description"
-              class="form-control"
-              rows="4"
-              placeholder="Beschrijf deze categorie"></textarea>
-
-    <span asp-validation-for="Description"
-          class="text-danger"></span>
-
-</div>
+<div class="mb-3"><label asp-for="Description" class="form-label">@T["Description"]</label><textarea asp-for="Description" rows="3" class="form-control"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
