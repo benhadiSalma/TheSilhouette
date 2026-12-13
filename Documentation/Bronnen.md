@@ -88,3 +88,17 @@
 
 - curl - Documentation
   https://curl.se/docs/manpage.html
+
+  ## REST API tokenvernieuwing
+
+- Microsoft Learn - Identity API authorization
+  https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-api-authorization
+
+- Microsoft Learn - BearerTokenOptions
+  https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.bearertoken.bearertokenoptions
+
+- ASP.NET Core - Identity API source code
+  https://source.dot.net/Microsoft.AspNetCore.Identity/IdentityApiEndpointRouteBuilderExtensions.cs.html
+
+- Microsoft Learn - Data Protection
+  https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/introduction

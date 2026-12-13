@@ -9,6 +9,9 @@ using TheSilhouette.Models;
 using TheSilhouette.Models.DTOs;
 using IEmailSender =
     Microsoft.AspNetCore.Identity.UI.Services.IEmailSender;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.BearerToken;
+using Microsoft.Extensions.Options;
 
 namespace TheSilhouette.Controllers.Api
 {
@@ -216,6 +219,99 @@ namespace TheSilhouette.Controllers.Api
                 user.Id);
 
             // Geeft een Bearer Token terug in plaats van een cookie.
+            return SignIn(
+                principal,
+                IdentityConstants.BearerScheme);
+        }
+        // POST: api/auth/refresh
+        [HttpPost("refresh")]
+        [AllowAnonymous]
+        public async Task<IActionResult> Refresh(
+            ApiRefreshDto input,
+            [FromServices]
+    IOptionsMonitor<BearerTokenOptions> bearerOptions)
+        {
+            var options = bearerOptions.Get(
+                IdentityConstants.BearerScheme);
+
+            // Ontsleutelt en valideert het refresh token.
+            var refreshTicket = options.RefreshTokenProtector
+                .Unprotect(input.RefreshToken);
+
+            if (refreshTicket == null ||
+                refreshTicket.Properties.ExpiresUtc == null ||
+                refreshTicket.Properties.ExpiresUtc.Value
+                    <= DateTimeOffset.UtcNow)
+            {
+                return Unauthorized(new
+                {
+                    message = "Het refresh token is ongeldig of verlopen."
+                });
+            }
+
+            // Controleert of de beveiligingsgegevens nog geldig zijn.
+            var user = await _signInManager
+                .ValidateSecurityStampAsync(
+                    refreshTicket.Principal);
+
+            if (user == null)
+            {
+                return Unauthorized(new
+                {
+                    message = "Je sessie is niet meer geldig."
+                });
+            }
+
+            // Geblokkeerde gebruikers mogen geen nieuwe tokens ontvangen.
+            if (await _userManager.IsLockedOutAsync(user))
+            {
+                return Unauthorized(new
+                {
+                    message = "Je sessie is niet meer geldig."
+                });
+            }
+
+            // Controleert onder andere de e-mailbevestiging.
+            if (!await _signInManager.CanSignInAsync(user))
+            {
+                return Unauthorized(new
+                {
+                    message = "Je account heeft geen toegang."
+                });
+            }
+
+            // Tweestapsverificatie wordt nog niet ondersteund via de API.
+            if (await _userManager.GetTwoFactorEnabledAsync(user))
+            {
+                return Unauthorized(new
+                {
+                    message = "Je moet opnieuw aanmelden via de website."
+                });
+            }
+
+            // Controleert de actuele gebruikersrollen.
+            var roles = await _userManager.GetRolesAsync(user);
+
+            if (!roles.Any(r =>
+                r == "Admin" ||
+                r == "Moderator" ||
+                r == "Member"))
+            {
+                return Unauthorized(new
+                {
+                    message = "Je hebt geen toegang tot deze applicatie."
+                });
+            }
+
+            // Maakt een nieuwe identiteit met actuele rechten.
+            var principal = await _signInManager
+                .CreateUserPrincipalAsync(user);
+
+            _logger.LogInformation(
+                "API-tokens vernieuwd voor gebruiker {UserId}",
+                user.Id);
+
+            // Genereert een nieuw access token en refresh token.
             return SignIn(
                 principal,
                 IdentityConstants.BearerScheme);

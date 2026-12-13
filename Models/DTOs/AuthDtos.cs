@@ -41,6 +41,13 @@ namespace TheSilhouette.Models.DTOs
         [Required]
         public string Password { get; set; } = string.Empty;
     }
+    // Gegevens voor het vernieuwen van authenticatietokens.
+    public class ApiRefreshDto
+    {
+        [Required]
+        [StringLength(8192)]
+        public string RefreshToken { get; set; } = string.Empty;
+    }
 
     // Veilige gebruikersgegevens voor de mobiele applicatie.
     public class ApiUserDto
