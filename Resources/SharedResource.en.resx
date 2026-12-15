@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -599,5 +599,236 @@
   </data>
   <data name="WelcomeBack" xml:space="preserve">
     <value>Welcome, {0}!</value>
+  </data>
+  <data name="GalleryNavigation" xml:space="preserve">
+        <value>Main navigation</value>
+    </data>
+  <data name="GalleryAppearance" xml:space="preserve">
+        <value>Theme</value>
+    </data>
+  <data name="GalleryAccount" xml:space="preserve">
+        <value>My account</value>
+    </data>
+  <data name="GalleryTagline" xml:space="preserve">
+        <value>Your personal wardrobe.</value>
+    </data>
+  <data name="GalleryEnter" xml:space="preserve">
+        <value>Enter</value>
+    </data>
+  <data name="GalleryThemeTitle" xml:space="preserve">
+        <value>Wardrobe finishes</value>
+    </data>
+  <data name="GalleryThemeSubtitle" xml:space="preserve">
+        <value>Choose your materials and colours.</value>
+    </data>
+  <data name="GalleryThemeClose" xml:space="preserve">
+        <value>Close</value>
+    </data>
+  <data name="GalleryMaterialChampagne" xml:space="preserve">
+        <value>Light oak · brass</value>
+    </data>
+  <data name="GalleryMaterialOnyx" xml:space="preserve">
+        <value>Dark wood · bronze</value>
+    </data>
+  <data name="GalleryMaterialBordeaux" xml:space="preserve">
+        <value>Wine red · walnut</value>
+    </data>
+  <data name="GalleryMaterialOlive" xml:space="preserve">
+        <value>Olive green · aged wood</value>
+    </data>
+  <data name="GalleryMaterialRose" xml:space="preserve">
+        <value>Dusty pink · champagne</value>
+    </data>
+  <data name="StudioOverview" xml:space="preserve">
+        <value>Overview</value>
+    </data>
+  <data name="StudioSpace" xml:space="preserve">
+        <value>My space</value>
+    </data>
+  <data name="StudioAccount" xml:space="preserve">
+        <value>Account</value>
+    </data>
+  <data name="StudioEntrance" xml:space="preserve">
+        <value>Back to entrance</value>
+    </data>
+  <data name="StudioSkip" xml:space="preserve">
+        <value>Skip to content</value>
+    </data>
+  <data name="StudioMenu" xml:space="preserve">
+        <value>Menu</value>
+    </data>
+  <data name="StudioCollection" xml:space="preserve">
+        <value>My collection</value>
+    </data>
+  <data name="StudioOverviewDescription" xml:space="preserve">
+        <value>Your clothes and favourite outfits, all in one place.</value>
+    </data>
+  <data name="StudioRecent" xml:space="preserve">
+        <value>Recently added</value>
+    </data>
+  <data name="StudioViewAll" xml:space="preserve">
+        <value>View all</value>
+    </data>
+  <data name="CollectionDisplay" xml:space="preserve">
+        <value>Display</value>
+    </data>
+  <data name="CollectionCabinet" xml:space="preserve">
+        <value>Wardrobe</value>
+    </data>
+  <data name="CollectionCatalogue" xml:space="preserve">
+        <value>Catalogue</value>
+    </data>
+  <data name="CollectionOpenCategory" xml:space="preserve">
+        <value>Open wardrobe</value>
+    </data>
+  <data name="LensIntro" xml:space="preserve">
+    <value>Identify garments in an inspiration image.</value>
+  </data>
+  <data name="LensImage" xml:space="preserve">
+    <value>Inspiration image</value>
+  </data>
+  <data name="LensChoose" xml:space="preserve">
+    <value>Choose a photo</value>
+  </data>
+  <data name="LensConsent" xml:space="preserve">
+    <value>I agree to send this photo to Google Gemini. Do not use personal or sensitive images; the free service may use content to improve its products.</value>
+  </data>
+  <data name="LensAnalyze" xml:space="preserve">
+    <value>Analyze the photo</value>
+  </data>
+  <data name="LensResults" xml:space="preserve">
+    <value>Detected garments</value>
+  </data>
+  <data name="LensWaiting" xml:space="preserve">
+    <value>Choose a photo to start the analysis.</value>
+  </data>
+  <data name="LensDisclaimer" xml:space="preserve">
+    <value>AI can make mistakes. Boxes are approximate. Search terms are suggestions, not verified products.</value>
+  </data>
+  <data name="LensInvalidFile" xml:space="preserve">
+    <value>Choose a valid JPEG or PNG file up to 5 MB.</value>
+  </data>
+  <data name="LensWorking" xml:space="preserve">
+    <value>Analyzing the photo…</value>
+  </data>
+  <data name="LensProviderError" xml:space="preserve">
+    <value>The AI service is unavailable. Check the configuration or try again later.</value>
+  </data>
+  <data name="LensEmpty" xml:space="preserve">
+    <value>No clearly identifiable garments found.</value>
+  </data>
+  <data name="LensDone" xml:space="preserve">
+    <value>Analysis complete. Review the suggested items.</value>
+  </data>
+  <data name="LensCut" xml:space="preserve">
+    <value>Cut</value>
+  </data>
+  <data name="LensQuery" xml:space="preserve">
+    <value>Search term</value>
+  </data>
+  <data name="LensNotConfigured" xml:space="preserve">
+    <value>Lens is not yet enabled or configured.</value>
+  </data>
+  <data name="LensConsentRequired" xml:space="preserve">
+    <value>First consent to sending the photo.</value>
+  </data>
+  <data name="LensQuota" xml:space="preserve">
+    <value>Request limit reached. Try again later.</value>
+  </data>
+  <data name="LensTimeout" xml:space="preserve">
+    <value>Analysis timed out. Try another photo or try again later.</value>
+  </data>
+  <data name="LensJs" xml:space="preserve">
+    <value>JavaScript is required for interactive analysis.</value>
+  </data>
+  <data name="ShopTitle" xml:space="preserve">
+    <value>Find similar pieces</value>
+  </data>
+  <data name="ShopIntro" xml:space="preserve">
+    <value>Select a garment or the full photo and search the web visually.</value>
+  </data>
+  <data name="ShopSelection" xml:space="preserve">
+    <value>Selected image</value>
+  </data>
+  <data name="ShopType" xml:space="preserve">
+    <value>Search mode</value>
+  </data>
+  <data name="ShopVisual" xml:space="preserve">
+    <value>Visual matches</value>
+  </data>
+  <data name="ShopExact" xml:space="preserve">
+    <value>Matching images</value>
+  </data>
+  <data name="ShopConsent" xml:space="preserve">
+    <value>I agree to send this image to SerpApi and Google for visual search. The provider may retain search data.</value>
+  </data>
+  <data name="ShopSearch" xml:space="preserve">
+    <value>Search the web</value>
+  </data>
+  <data name="ShopDisclaimer" xml:space="preserve">
+    <value>A match does not prove that the item is identical. Check price, stock and the website. Avoid personal photos.</value>
+  </data>
+  <data name="ShopWorking" xml:space="preserve">
+    <value>Visual search in progress…</value>
+  </data>
+  <data name="ShopError" xml:space="preserve">
+    <value>Visual search failed. Try again later.</value>
+  </data>
+  <data name="ShopEmpty" xml:space="preserve">
+    <value>No matches for this selection or filters.</value>
+  </data>
+  <data name="ShopConsentRequired" xml:space="preserve">
+    <value>First consent to sharing this image.</value>
+  </data>
+  <data name="ShopInvalid" xml:space="preserve">
+    <value>Invalid image or selection.</value>
+  </data>
+  <data name="ShopOpen" xml:space="preserve">
+    <value>Visit website</value>
+  </data>
+  <data name="ShopUnknown" xml:space="preserve">
+    <value>Price not provided</value>
+  </data>
+  <data name="ShopInStock" xml:space="preserve">
+    <value>In stock according to source</value>
+  </data>
+  <data name="ShopOutStock" xml:space="preserve">
+    <value>Out of stock according to source</value>
+  </data>
+  <data name="ShopSearchPiece" xml:space="preserve">
+    <value>Find this garment</value>
+  </data>
+  <data name="ShopCount" xml:space="preserve">
+    <value>{0} results</value>
+  </data>
+  <data name="ShopAllSites" xml:space="preserve">
+    <value>All websites</value>
+  </data>
+  <data name="ShopFull" xml:space="preserve">
+    <value>Full image</value>
+  </data>
+  <data name="ShopSite" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="ShopBudget" xml:space="preserve">
+    <value>Maximum budget in euros</value>
+  </data>
+  <data name="ShopSort" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="ShopRelevance" xml:space="preserve">
+    <value>Relevance</value>
+  </data>
+  <data name="ShopPriceAsc" xml:space="preserve">
+    <value>Euro price ascending</value>
+  </data>
+  <data name="ShopNotConfigured" xml:space="preserve">
+    <value>Visual search is not configured yet.</value>
+  </data>
+  <data name="ShopKeyError" xml:space="preserve">
+    <value>The search provider rejected the key. Check configuration.</value>
+  </data>
+  <data name="ShopQuota" xml:space="preserve">
+    <value>Search limit reached. Try again later.</value>
   </data>
 </root>

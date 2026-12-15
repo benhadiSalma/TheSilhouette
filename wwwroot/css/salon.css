@@ -1,0 +1,53 @@
+/* Salon privé — originele architectuur uit het goedgekeurde ontwerp. */
+.ts-salon{--salon-wood:#c0a789;--salon-wood-light:#e4d1b5;--salon-wood-dark:#80654b;--salon-edge:#826448;--salon-inside:#e9ddc9;--salon-line:#b79a71;--salon-paper:#fbf6ed;--salon-ink:#392d25;--salon-muted:#776453;--salon-button:#513c2e;--salon-bag:#795946}
+html[data-ts-theme="onyx"] .ts-salon{--salon-wood:#423d38;--salon-wood-light:#74675a;--salon-wood-dark:#25221f;--salon-edge:#393027;--salon-inside:#8a7b67;--salon-line:#a8916d;--salon-paper:#302c28;--salon-ink:#f7ecdb;--salon-muted:#d0bfa9;--salon-button:#786044;--salon-bag:#392e27}
+html[data-ts-theme="bordeaux"] .ts-salon{--salon-wood:#713143;--salon-wood-light:#a76871;--salon-wood-dark:#391b27;--salon-edge:#4d2633;--salon-inside:#b98f88;--salon-line:#ad8b62;--salon-paper:#f8eee3;--salon-ink:#49232e;--salon-muted:#82636a;--salon-button:#662c3b;--salon-bag:#582b38}
+html[data-ts-theme="olive"] .ts-salon{--salon-wood:#899477;--salon-wood-light:#b5bea2;--salon-wood-dark:#505c43;--salon-edge:#5f694d;--salon-inside:#d5d8bb;--salon-line:#a79a70;--salon-paper:#f4f2e7;--salon-ink:#343e2c;--salon-muted:#627057;--salon-button:#505e42;--salon-bag:#4b4b33}
+html[data-ts-theme="rose"] .ts-salon{--salon-wood:#c48ca2;--salon-wood-light:#e8c4cf;--salon-wood-dark:#8a5368;--salon-edge:#9c687b;--salon-inside:#f0d7dc;--salon-line:#bd9978;--salon-paper:#fff3f6;--salon-ink:#573443;--salon-muted:#876477;--salon-button:#925b73;--salon-bag:#95596d}
+.ts-studio-main.ts-salon-main{padding:0;max-width:none;width:100%;align-self:stretch}
+.ts-salon{position:relative;isolation:isolate;display:grid;place-items:center;min-height:calc(100vh - 130px);min-height:calc(100svh - 130px);padding:75px 24px 70px;overflow:hidden;background:var(--salon-wood);color:var(--salon-ink)}
+.ts-salon-room{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.ts-salon::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,transparent 35%,#25150b35 100%);pointer-events:none;z-index:-1}
+.ts-salon-vanity{width:min(440px,100%);min-width:0;padding:9px;background:linear-gradient(100deg,var(--salon-wood-dark),var(--salon-wood-light) 7%,var(--salon-wood) 40%,var(--salon-wood-dark) 100%);border:1px solid var(--salon-edge);border-radius:150px 150px 7px 7px;box-shadow:0 12px 38px #25190e55,0 0 0 3px var(--salon-wood-dark),inset 0 0 0 3px var(--salon-line)}
+.ts-salon-mirror{background:var(--salon-paper);border:2px solid var(--salon-line);border-radius:140px 140px 1px 1px;padding:46px 36px 29px;position:relative;box-shadow:inset 0 0 26px #886d4520;min-width:0;overflow-wrap:anywhere;color:var(--salon-ink)}
+.ts-salon-emblem{display:grid;place-items:center;margin:0 auto 18px;width:45px;height:45px;border:1px solid var(--salon-line);border-radius:50%;color:var(--salon-ink);font:italic 24px Georgia;box-shadow:0 0 0 4px var(--salon-paper),0 0 0 5px var(--salon-line)}
+.ts-salon-plinth{height:41px;margin:8px -10px -11px;border:1px solid var(--salon-edge);background:linear-gradient(var(--salon-wood-light),var(--salon-wood) 12%,var(--salon-wood-dark) 97%);box-shadow:0 6px 12px #23160e44,inset 0 0 0 4px var(--salon-wood),inset 0 0 0 5px var(--salon-line);display:grid;place-items:center}
+.ts-salon-handle{width:63px;height:7px;border-radius:5px;background:linear-gradient(#e1c68e,#9b784b 50%,#e0c58c);box-shadow:0 2px 3px #24170955}
+.ts-salon-tabs{display:flex;border-bottom:1px solid var(--salon-line);margin:0 0 20px;gap:18px}
+.ts-salon-tabs a{flex:1;background:none;color:var(--salon-muted);border-bottom:2px solid transparent;text-align:center;padding:8px 0;font-size:12px;text-decoration:none}
+.ts-salon-tabs a[aria-current=page]{border-bottom-color:var(--salon-ink);color:var(--salon-ink);font-weight:600}
+.ts-salon .ts-salon-mirror :is(h1,h2,h3){color:var(--salon-ink);font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}
+.ts-salon--auth .ts-salon-mirror h1{font-size:clamp(28px,3vw,37px);line-height:1.15;text-align:center;margin:12px 0 9px}
+.ts-salon--auth .ts-salon-mirror h2{font-size:22px;text-align:center;margin:8px 0 14px}
+.ts-salon--auth .ts-salon-mirror .row{margin-inline:0;gap:8px}
+.ts-salon--auth .ts-salon-mirror .row > [class*="col-"]{width:100%;max-width:100%;flex:0 0 100%;padding-inline:0}
+.ts-salon--auth .ts-salon-mirror form{padding:0;background:none;border:0;box-shadow:none;margin:0}
+.ts-salon--auth .ts-salon-mirror form .form-floating{margin-bottom:13px!important}
+.ts-salon--auth .ts-salon-mirror hr{color:var(--salon-line);opacity:.65;margin:12px 0 18px}
+.ts-salon .ts-salon-mirror :is(.form-control,.form-select){color:var(--salon-ink);background:var(--salon-paper);border:1px solid var(--salon-line);border-radius:2px;box-shadow:inset 0 2px 6px #30201018;min-height:44px}
+.ts-salon .ts-salon-mirror :is(.form-control,.form-select):focus{border-color:var(--salon-ink);box-shadow:0 0 0 2px var(--salon-line)}
+.ts-salon .ts-salon-mirror :is(.form-label,label){color:var(--salon-ink)}
+.ts-salon .ts-salon-mirror .form-floating>label::after{background-color:var(--salon-paper)}
+.ts-salon .ts-salon-mirror .form-control::placeholder{color:var(--salon-muted)}
+.ts-salon .ts-salon-mirror .text-muted{color:var(--salon-muted)!important}
+.ts-salon .ts-salon-mirror .form-check-input{accent-color:var(--salon-button);border-color:var(--salon-line);background-color:var(--salon-paper)}
+.ts-salon .ts-salon-mirror .form-check-input:checked{background-color:var(--salon-button);border-color:var(--salon-button)}
+.ts-salon .ts-salon-mirror :is(.btn-primary,.btn-dark,.btn-success){background:linear-gradient(180deg,var(--salon-button),var(--salon-wood-dark));border:1px solid #a68b60;color:#fff4e5;box-shadow:inset 0 0 0 3px var(--salon-button),inset 0 0 0 4px #d2b37c,0 4px 7px #22170930;padding:13px 15px;letter-spacing:.3px;min-height:46px}
+.ts-salon .ts-salon-mirror :is(.btn-primary,.btn-dark,.btn-success):hover{filter:brightness(1.12);color:#fff4e5}
+.ts-salon--auth .ts-salon-mirror form button[type=submit]{width:100%;margin-block:8px 12px}
+.ts-salon--auth .ts-salon-mirror p{font-size:12px;color:var(--salon-muted);margin:9px 0}
+.ts-salon .ts-salon-mirror a:not(.btn){color:var(--salon-ink);text-underline-offset:3px}
+.ts-salon .ts-salon-mirror :focus-visible{outline:2px solid var(--salon-ink);outline-offset:3px}
+.ts-salon--auth.ts-salon--register .ts-salon-vanity{width:min(490px,100%)}
+.ts-salon--wide{padding:64px clamp(15px,4vw,70px)}
+.ts-salon--wide .ts-salon-vanity{width:min(1100px,100%);border-radius:28px 28px 7px 7px}
+.ts-salon--wide .ts-salon-mirror{border-radius:22px 22px 1px 1px;padding:30px clamp(14px,3vw,36px)}
+.ts-salon--wide .ts-account-content{padding:0;border:0;background:none;box-shadow:none;color:var(--salon-ink)}
+.ts-salon--wide .ts-salon-mirror .table-responsive{overflow-x:auto}
+.ts-salon--wide .ts-salon-mirror .table{--bs-table-color:var(--salon-ink);--bs-table-bg:var(--salon-paper);--bs-table-striped-bg:var(--ts-studio-soft)}
+.ts-salon--wide .ts-salon-mirror .nav-pills{background:var(--ts-studio-soft);padding:9px;border:1px solid var(--salon-line);box-shadow:inset 0 0 0 3px var(--salon-paper)}
+.ts-salon--wide .ts-salon-mirror .nav-pills .nav-link.active{color:#fff4e5;background:linear-gradient(var(--salon-button),var(--salon-wood-dark));border:1px solid var(--salon-line);box-shadow:inset 0 0 0 3px var(--salon-wood-dark),inset 0 0 0 4px #d2b37c}
+.ts-salon--wide .ts-salon-mirror .nav-pills .nav-link{overflow-wrap:anywhere}
+.ts-salon--wide .ts-salon-mirror .row > [class*="col-"]{min-width:0}
+@media(max-width:700px){.ts-salon{padding:48px 20px 60px}.ts-salon-mirror{padding:38px 23px 26px}.ts-salon-vanity{max-width:390px}.ts-salon-room{width:170%;left:-35%}.ts-salon--wide{padding:26px 13px 40px}.ts-salon--wide .ts-salon-vanity{max-width:none}.ts-salon--wide .ts-salon-mirror{padding:20px 12px}.ts-salon--wide .ts-salon-mirror .row{margin-inline:0}.ts-salon--wide .ts-salon-mirror .row > [class*="col-"]{padding-inline:4px}}
+@media(prefers-reduced-motion:no-preference){.ts-salon-vanity{animation:ts-salon-appear .65s ease-out both}@keyframes ts-salon-appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}

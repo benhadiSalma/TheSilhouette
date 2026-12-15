@@ -1,0 +1,9 @@
+@using System.Globalization
+@{
+    var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var hide = language switch { "fr" => "Masquer les préférences", "en" => "Hide preferences", _ => "Voorkeuren verbergen" };
+    var show = language switch { "fr" => "Afficher les préférences", "en" => "Show preferences", _ => "Voorkeuren tonen" };
+}
+<button type="button" class="ts-preferences-toggle" data-ts-preferences-toggle data-hide-label="@hide" data-show-label="@show" aria-label="@hide" title="@hide" aria-expanded="true" aria-controls="ts-studio-preferences" hidden>
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg>
+</button>

@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="~/css/lens-shopping.css" asp-append-version="true" />
+<section class="lens-cabinet lens-shopping" id="lens-shopping" hidden aria-labelledby="shop-heading"
+         data-url="@Url.Action("Search", "LensShopping")" data-working="@T["ShopWorking"]" data-error="@T["ShopError"]"
+         data-empty="@T["ShopEmpty"]" data-consent="@T["ShopConsentRequired"]" data-invalid="@T["ShopInvalid"]"
+         data-open="@T["ShopOpen"]" data-unknown="@T["ShopUnknown"]" data-instock="@T["ShopInStock"]" data-outstock="@T["ShopOutStock"]"
+         data-visual="@T["ShopVisual"]" data-exact="@T["ShopExact"]" data-search="@T["ShopSearchPiece"]" data-count="@T["ShopCount"]"
+         data-all="@T["ShopAllSites"]" data-full="@T["ShopFull"]">
+    <div class="lens-cornice" aria-hidden="true"></div>
+    <div class="lens-nameplate">03 · Visual Shopping</div>
+    <div class="shop-paper">
+        <h2 id="shop-heading">@T["ShopTitle"]</h2>
+        <p>@T["ShopIntro"]</p>
+        <div class="shop-selection">
+            <img id="shop-crop" hidden alt="@T["ShopSelection"]" />
+            <div class="shop-controls">
+                <label for="shop-piece">@T["ShopSelection"]</label>
+                <select id="shop-piece" class="form-select"></select>
+                <label for="shop-type">@T["ShopType"]</label>
+                <select id="shop-type" class="form-select"><option value="visual_matches">@T["ShopVisual"]</option><option value="exact_matches">@T["ShopExact"]</option></select>
+                <label class="lens-consent"><input type="checkbox" id="shop-consent" /><span>@T["ShopConsent"]</span></label>
+                <button type="button" class="lens-run" id="shop-run"><span aria-hidden="true">⌕</span>@T["ShopSearch"]</button>
+            </div>
+        </div>
+        <p class="shop-disclaimer">@T["ShopDisclaimer"]</p>
+        <p id="shop-status" role="status" aria-live="polite"></p>
+        <div id="shop-filters" class="shop-filters" hidden>
+            <div><label for="shop-site">@T["ShopSite"]</label><select class="form-select" id="shop-site"></select></div>
+            <div><label for="shop-budget">@T["ShopBudget"]</label><input id="shop-budget" class="form-control" type="number" min="0" step="0.01" placeholder="€" /></div>
+            <div><label for="shop-sort">@T["ShopSort"]</label><select class="form-select" id="shop-sort"><option value="relevance">@T["ShopRelevance"]</option><option value="price">@T["ShopPriceAsc"]</option></select></div>
+        </div>
+        <div id="shop-results" class="shop-results"></div>
+    </div>
+</section>

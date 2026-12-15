@@ -1,15 +1,15 @@
 @model TheSilhouette.Models.ClothingItem
 @{ ViewData["Title"] = T["ClothingDetails"].Value; }
-<div class="container mt-4">
-    <h1 class="mb-4">@T["ClothingDetails"]</h1>
-    <div class="row g-4">
-        <div class="col-md-5">
+<div class="ts-collection">
+    <header class="ts-collection-header"><div><span class="ts-collection-kicker">@T["ClothingDetails"]</span><h1>@Model.Name</h1></div><a asp-action="Index" class="btn btn-outline-secondary">@T["Back"]</a></header>
+    <div class="ts-detail-grid">
+        <div class="ts-detail-photo">
             @if (!string.IsNullOrEmpty(Model.ImageUrl))
-            { <img src="@Url.Action("Photo", new { id = Model.Id })" class="img-fluid rounded" alt="@Model.Name" /> }
-            else { <div class="bg-light rounded p-5 text-center">@T["NoPhoto"]</div> }
+            { <img src="@Url.Action("Photo", new { id = Model.Id })"  alt="@Model.Name" /> }
+            else { <div class="ts-piece-placeholder">@T["NoPhoto"]</div> }
         </div>
-        <div class="col-md-7">
-            <dl class="row">
+        <div class="ts-detail-sheet">
+            <dl class="ts-detail-ledger">
                 <dt class="col-sm-4">@T["Name"]</dt><dd class="col-sm-8">@Model.Name</dd>
                 <dt class="col-sm-4">@T["Category"]</dt><dd class="col-sm-8">@T.TranslateValue("Category", Model.Category?.Name)</dd>
                 <dt class="col-sm-4">@T["Description"]</dt><dd class="col-sm-8">@(Model.Description ?? T["NoDescription"].Value)</dd>

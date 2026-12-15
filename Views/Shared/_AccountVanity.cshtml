@@ -1,0 +1,25 @@
+@using System.Globalization
+@inject Microsoft.AspNetCore.Identity.UserManager<TheSilhouette.Models.ApplicationUser> VanityUsers
+@inject Microsoft.Extensions.Localization.IStringLocalizer<TheSilhouette.SharedResource> AccountT
+@{
+    var account = await VanityUsers.GetUserAsync(User);
+    var firstName = account?.FirstName?.Trim();
+    // De titel is decoratief; de echte Identity-pagina blijft verantwoordelijk voor het formulier.
+    var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var greeting = string.IsNullOrWhiteSpace(firstName)
+        ? (language switch { "fr" => "Bienvenue", "en" => "Welcome", _ => "Welkom" })
+        : AccountT["Hello", firstName].Value;
+    var roomName = language switch { "fr" => "Salon privé", "en" => "Private salon", _ => "Privésalon" };
+    var roomDescription = language switch { "fr" => "Vos informations, vos accès et votre confidentialité.", "en" => "Your details, access and privacy.", _ => "Je gegevens, toegang en privacy." };
+}
+<header class="ts-account-vanity-header">
+    <div class="ts-av-side" aria-hidden="true"><div class="ts-av-light"></div><div class="ts-av-bottle"><i></i></div><div class="ts-av-tray"></div><div class="ts-av-drawer"><i></i></div></div>
+    <div class="ts-av-centre">
+        <div class="ts-av-monogram" aria-hidden="true">S</div>
+        <span class="ts-av-room-name">@roomName</span>
+        <div class="ts-av-heading">@greeting</div>
+        <p>@roomDescription</p>
+        <div class="ts-av-divider" aria-hidden="true"><i></i><b></b><i></i></div>
+    </div>
+    <div class="ts-av-side ts-av-side--right" aria-hidden="true"><div class="ts-av-light"></div><div class="ts-av-box"><i></i></div><div class="ts-av-tray"></div><div class="ts-av-drawer"><i></i></div></div>
+</header>

@@ -1,0 +1,30 @@
+/* Een open bovenruimte, met afzonderlijke bedieningselementen. */
+.ts-studio-signed .ts-studio-topbar {
+    min-height:0; justify-content:flex-end; padding:2px 3px 11px;
+    gap:12px; background:none; border:0; border-bottom:1px solid var(--ts-studio-edge); box-shadow:none;
+}
+.ts-studio-signed .ts-studio-topbar::before,.ts-studio-signed .ts-studio-topbar::after { content:none; }
+.ts-studio-signed .ts-studio-topbar .ts-studio-controls { width:auto; flex:0 1 auto; margin:0; justify-content:flex-end; gap:12px; }
+.ts-studio-signed .ts-studio-topbar .ts-studio-controls[hidden],.ts-preferences-toggle[hidden] { display:none!important; }
+.ts-studio-signed .ts-preferences-toggle {
+    display:inline-flex; justify-content:center; align-items:center; flex:0 0 38px; width:38px; height:38px;
+    padding:0; border:1px solid #9a7b49; border-radius:50%; cursor:pointer;
+    color:#3e2d17; background:linear-gradient(145deg,#f6e5bb,#c4a36a 55%,#e8cea0);
+    box-shadow:inset 0 0 0 3px #e6ca95,0 2px 5px #0002;
+}
+.ts-studio-signed .ts-preferences-toggle:hover { box-shadow:inset 0 0 0 3px #f4deae,0 3px 7px #0003; }
+.ts-studio-signed .ts-preferences-toggle:focus-visible { outline:2px solid var(--ts-ink);outline-offset:3px; }
+.ts-studio-signed .ts-preferences-toggle[aria-expanded="false"] svg { transform:rotate(180deg); }
+.ts-studio-signed .ts-studio-topbar.ts-preferences-folded { padding:0 3px; border:0; min-height:38px; }
+.ts-studio-signed .ts-studio-workspace:has(.ts-preferences-folded) { gap:8px; }
+/* De meubeldetails blijven behouden; de formulieren krijgen vrije ruimte. */
+.ts-studio-signed .ts-salon--account .ts-account-content { border:0; box-shadow:none; background:none; padding:8px 3px 20px; }
+.ts-studio-signed .ts-salon--account .ts-salon-emblem { display:none; }
+.ts-studio-signed .ts-salon--account .ts-account-vanity-header { margin-bottom:24px; }
+.ts-studio-signed .ts-account-content .ts-redundant-title { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap; padding:0!important; margin:0!important; border:0!important; }
+.ts-studio-signed .ts-account-content .ts-redundant-description { display:none!important; }
+@media(max-width:700px){
+ .ts-studio-signed .ts-studio-topbar { gap:8px; padding:0 0 9px; }
+ .ts-studio-signed .ts-studio-topbar .ts-studio-controls { flex:1 1 220px; width:auto; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+ .ts-studio-signed .ts-preferences-toggle { flex-basis:36px;width:36px;height:36px; }
+}

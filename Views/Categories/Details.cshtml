@@ -4,9 +4,9 @@
     var standardNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     { "Tops", "Broeken", "Jurken", "Rokken", "Jassen", "Truien", "Schoenen", "Tassen", "Accessoires", "Sportkleding", "Formele kleding", "Hoofddeksels" };
 }
-<div class="container mt-4">
-    <h1>@T["CategoryDetails"]</h1>
-    <dl class="row mt-4"><dt class="col-sm-3">@T["Name"]</dt><dd class="col-sm-9">@T.TranslateValue("Category", Model.Name)</dd><dt class="col-sm-3">@T["Description"]</dt><dd class="col-sm-9">@(Model.Description ?? T["NoDescription"].Value)</dd></dl>
+<div class="ts-collection">
+    <header class="ts-collection-header"><div><span class="ts-collection-kicker">@T["CategoryDetails"]</span><h1>@T.TranslateValue("Category", Model.Name)</h1></div><a asp-controller="ClothingItems" asp-action="Index" asp-route-categoryId="@Model.Id" class="btn btn-dark">@T["CollectionOpenCategory"] ↗</a></header>
+    <dl class="ts-detail-ledger ts-detail-sheet"><dt class="col-sm-3">@T["Name"]</dt><dd class="col-sm-9">@T.TranslateValue("Category", Model.Name)</dd><dt class="col-sm-3">@T["Description"]</dt><dd class="col-sm-9">@(Model.Description ?? T["NoDescription"].Value)</dd></dl>
     @if (User.IsInRole("Admin") || User.IsInRole("Moderator")) { <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-dark">@T["Edit"]</a> }
     @if (User.IsInRole("Admin") && !standardNames.Contains(Model.Name)) { <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">@T["Delete"]</a> }
     <a asp-action="Index" class="btn btn-outline-secondary">@T["Back"]</a>

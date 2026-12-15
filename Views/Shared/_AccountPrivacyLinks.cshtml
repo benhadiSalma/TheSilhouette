@@ -1,0 +1,19 @@
+@using System.Globalization
+@{
+    var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var dataLabel = language switch { "fr" => "Données personnelles", "en" => "Personal data", _ => "Persoonlijke gegevens" };
+    var securityLabel = language switch { "fr" => "Sécurité du compte", "en" => "Account security", _ => "Accountbeveiliging" };
+    var dataDescription = language switch { "fr" => "Téléchargement et suppression", "en" => "Download and deletion", _ => "Downloaden en verwijderen" };
+    var securityDescription = language switch { "fr" => "Authentification à deux facteurs", "en" => "Two-factor authentication", _ => "Tweestapsverificatie" };
+}
+<nav class="ts-av-links" aria-label="@securityLabel">
+    <a asp-area="Identity" asp-page="/Account/Manage/PersonalData" class="ts-av-link">
+        <span class="ts-av-link-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+        <span><strong>@dataLabel</strong><small>@dataDescription</small></span><span aria-hidden="true">›</span>
+    </a>
+    <a asp-area="Identity" asp-page="/Account/Manage/TwoFactorAuthentication" class="ts-av-link">
+        <span class="ts-av-link-medal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 4 6v6c0 5 5 8 8 9 3-1 8-4 8-9V6Z"/><path d="m8 12 3 3 5-6"/></svg></span>
+        <span><strong>@securityLabel</strong><small>@securityDescription</small></span><span aria-hidden="true">›</span>
+    </a>
+</nav>
+<div class="ts-av-base" aria-hidden="true"><i></i><i></i><i></i></div>

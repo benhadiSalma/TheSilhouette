@@ -1,0 +1,85 @@
+/* TheSilhouette — maatwerkdetails. Behoud de HTML-semantiek en bestaande formulieren. */
+.ts-studio-page { --ts-join:var(--ts-studio-edge); --ts-rail:linear-gradient(90deg,#80623f,#e7cda2 30%,#b09265 60%,#f0d9ae 82%,#8b6f4a); }
+.ts-studio-main { background:repeating-linear-gradient(90deg,transparent 0 119px,#80674706 119px 120px),var(--ts-bg); }
+.ts-studio-main > .container { max-width:1420px; margin-inline:auto; }
+.ts-studio-main > .container > .d-flex.justify-content-between:first-child { padding:24px clamp(16px,3vw,36px); border:1px solid var(--ts-join); background:var(--ts-studio-paper); box-shadow:inset 0 0 0 5px var(--ts-bg),inset 0 0 0 6px var(--ts-join),0 5px 16px #21170d0b; }
+.ts-studio-main > .container > .d-flex.justify-content-between:first-child h1 { margin:0 0 8px; }
+.ts-studio-main > .container > .d-flex.justify-content-between:first-child p { margin-bottom:0; }
+/* Knoppen als meubelbeslag, met een ingelaten rand en zichtbare focus. */
+.ts-studio-main .btn,.ts-studio-main .ts-plaque-button,.ts-studio-main .ts-outline-button,.ts-sidebar-end button,.ts-menu-toggle,.ts-studio-controls > a { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:11px 20px; border:1px solid var(--ts-join); border-radius:3px; font-size:13px; font-weight:550; line-height:1.35; text-decoration:none; vertical-align:middle; white-space:normal; cursor:pointer; transition:box-shadow .16s,background-color .16s,transform .16s; }
+.ts-studio-main .btn-sm { min-height:36px; padding:7px 12px; font-size:12px; }
+.ts-studio-main :is(.btn-dark,.btn-primary,.btn-success,.ts-plaque-button),.ts-studio-controls > a:last-child { background:linear-gradient(180deg,var(--ts-studio-wood),var(--ts-studio-wood-dark)); color:#fff6e9; border-color:var(--ts-studio-brass); box-shadow:inset 0 0 0 3px var(--ts-studio-wood-dark),inset 0 0 0 4px #e1c59a8a,0 3px 5px #00000022; }
+.ts-studio-main :is(.btn-outline-dark,.btn-outline-primary,.btn-outline-secondary,.btn-secondary,.btn-light,.ts-outline-button),.ts-studio-controls > a:not(:last-child) { background:linear-gradient(180deg,var(--ts-studio-paper),var(--ts-studio-soft)); color:var(--ts-ink); box-shadow:inset 0 0 0 3px var(--ts-studio-paper),inset 0 0 0 4px var(--ts-join),0 2px 3px #00000010; }
+.ts-studio-main :is(.btn-dark,.btn-primary,.btn-success,.ts-plaque-button):hover,.ts-studio-controls > a:last-child:hover { color:#fff6e9; box-shadow:inset 0 0 0 3px var(--ts-studio-wood-dark),inset 0 0 0 4px var(--ts-studio-brass),0 5px 10px #00000032; }
+.ts-studio-main :is(.btn-outline-dark,.btn-outline-primary,.btn-outline-secondary,.btn-secondary,.btn-light,.ts-outline-button):hover { background:var(--ts-studio-soft); color:var(--ts-ink); }
+.ts-studio-main .btn-danger { background:linear-gradient(180deg,#8c3d46,#632832); color:#fff5ee; border-color:#c49588; box-shadow:inset 0 0 0 3px #632832,inset 0 0 0 4px #c49588; }
+.ts-studio-main .btn-outline-danger { color:var(--ts-studio-danger)!important; background:var(--ts-studio-paper); border-color:currentColor; box-shadow:inset 0 0 0 3px var(--ts-studio-paper); }
+.ts-studio-main .btn-outline-danger:hover { background:#762e38; color:#fff!important; }
+.ts-studio-main .btn:active:not(:disabled),.ts-studio-main .ts-plaque-button:active { transform:translateY(1px); }
+.ts-studio-main .btn:disabled,.ts-studio-main .btn.disabled { opacity:.55; cursor:not-allowed; }
+.ts-studio-page :is(a,button,input,select,textarea):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.ts-sidebar-end button { justify-content:space-between; box-shadow:inset 0 0 0 3px var(--ts-studio-wood-dark),inset 0 0 0 4px #e1c59a70; }
+.ts-studio-nav a { border-bottom-color:#e1c59a28; }
+.ts-studio-nav a[aria-current="page"] { background:linear-gradient(90deg,#ffffff22,#ffffff0a); box-shadow:inset 0 0 0 3px var(--ts-studio-wood-dark),inset 0 0 0 4px #e1c59a65; }
+.ts-language-plate { border:1px solid var(--ts-join); box-shadow:inset 0 0 0 1px var(--ts-studio-soft); padding:4px; background:var(--ts-studio-paper); }
+.ts-language-plate button { min-width:33px; border:1px solid transparent; }
+.ts-language-plate button[aria-pressed="true"] { background:var(--ts-studio-wood-dark); border-color:var(--ts-studio-brass); color:#fff6e9; }
+/* Formulieren: schrijfblad in een houten kader, met ingelaten velden. */
+.ts-studio-main :is(.form-control,.form-select) { min-height:48px; border:1px solid var(--ts-join); border-radius:2px; padding:11px 14px; background-color:var(--ts-studio-paper); color:var(--ts-ink); box-shadow:inset 0 2px 5px #21170d14,0 1px 0 var(--ts-studio-soft); }
+.ts-studio-main .form-select { padding-right:42px; appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%23a58b68' stroke-width='1.8'/%3E%3C/svg%3E"); background-position:right 12px center; background-size:20px; background-repeat:no-repeat; }
+.ts-studio-main .form-select option { background:var(--ts-studio-paper); color:var(--ts-ink); }
+.ts-studio-main .form-control:focus,.ts-studio-main .form-select:focus { border-color:var(--ts-ink); box-shadow:inset 0 1px 4px #00000012,0 0 0 3px var(--ts-studio-soft); }
+.ts-studio-main label.form-label,.ts-studio-main .control-label { display:block; font-size:12px; font-weight:600; color:var(--ts-ink); margin:0 0 8px; }
+.ts-studio-main .form-floating > label { color:var(--ts-muted); }
+.ts-studio-main .form-floating > .form-control { height:60px; padding:20px 14px 8px; }
+.ts-studio-main .form-control[type=file] { padding:0; min-height:48px; line-height:46px; }
+.ts-studio-main .form-control::file-selector-button { margin:0 10px 0 0; padding:0 12px; height:46px; border:0; border-right:1px solid var(--ts-join); background:var(--ts-studio-soft); color:var(--ts-ink); font-weight:600; }
+.ts-studio-main .form-check-input { width:18px; height:18px; border:1px solid var(--ts-join); border-radius:2px; background-color:var(--ts-studio-paper); }
+.ts-studio-main .form-check-input[type=radio] { border-radius:50%; }
+.ts-studio-main .form-check-input:checked { background-color:var(--ts-studio-wood); border-color:var(--ts-join); }
+.ts-studio-main .form-check-label { padding-left:3px; }
+.ts-studio-main .field-validation-error { display:block; margin-top:5px; font-size:12px; }
+.ts-studio-main .input-validation-error,.ts-studio-main .is-invalid { border-color:var(--ts-studio-danger); }
+.ts-studio-main .alert { border:1px solid var(--ts-join); border-left:4px solid var(--ts-studio-wood); background:var(--ts-studio-paper); color:var(--ts-ink); border-radius:2px; padding:14px 18px; }
+.ts-studio-main .alert-danger { border-left-color:var(--ts-studio-danger); }
+.ts-studio-main .card { padding:6px; border:1px solid var(--ts-join); border-radius:3px; box-shadow:inset 0 0 0 3px var(--ts-bg),inset 0 0 0 4px var(--ts-join),0 4px 10px #00000012!important; }
+.ts-studio-main .card .card-footer { padding:12px 8px; display:flex; gap:6px; flex-wrap:wrap; border-top:1px solid var(--ts-join); }
+.ts-studio-main .card h5 { font:400 22px/1.2 Georgia,serif; color:var(--ts-ink); }
+.ts-studio-main .card-img-top,.ts-studio-main .card .rounded { border-radius:1px!important; }
+.ts-studio-main form#wardrobeFilter,.ts-studio-main form[method=get].row { margin-inline:0; padding:17px 12px; border:1px solid var(--ts-join); background:var(--ts-studio-soft); box-shadow:inset 0 0 0 4px var(--ts-bg),inset 0 0 0 5px var(--ts-join); align-items:center; }
+.ts-studio-main .table th { background:var(--ts-studio-soft); color:var(--ts-ink); font-weight:600; border-bottom:2px solid var(--ts-join); }
+.ts-studio-main .table td { vertical-align:middle; }
+/* Filterkeuze: behoud de originele select en zijn change-event voor AJAX. */
+.ts-filter-select { position:relative; min-width:0; }
+.ts-filter-trigger { width:100%; min-height:48px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px; text-align:left; color:var(--ts-ink); background:linear-gradient(180deg,var(--ts-studio-paper),var(--ts-studio-soft)); border:1px solid var(--ts-join); box-shadow:inset 0 0 0 3px var(--ts-studio-paper),inset 0 0 0 4px var(--ts-join); cursor:pointer; }
+.ts-filter-trigger span:first-child { overflow-wrap:anywhere; }
+.ts-filter-trigger span:last-child { color:var(--ts-muted); }
+.ts-filter-list { position:absolute; z-index:12; left:0; right:0; top:calc(100% + 6px); max-height:320px; overflow:auto; background:var(--ts-studio-paper); border:1px solid var(--ts-join); padding:6px; box-shadow:inset 0 0 0 3px var(--ts-bg),0 10px 20px #00000025; }
+.ts-filter-list button { display:flex; width:100%; text-align:left; align-items:center; gap:10px; padding:10px; min-height:42px; border:1px solid transparent; background:none; color:var(--ts-ink); cursor:pointer; overflow-wrap:anywhere; }
+.ts-filter-list button::before { content:''; flex:none; width:7px; height:7px; transform:rotate(45deg); border:1px solid var(--ts-join); }
+.ts-filter-list button[aria-selected=true] { border-color:var(--ts-join); background:var(--ts-studio-soft); font-weight:600; }
+.ts-filter-list button[aria-selected=true]::before { background:var(--ts-ink); }
+.ts-filter-list button:hover,.ts-filter-list button:focus-visible { background:var(--ts-studio-soft); }
+/* Account: een eigen ruimte met lambrisering, ingelijste navigatie en een schrijfblad. */
+.ts-account-main { max-width:1460px; width:100%; align-self:center; }
+.ts-account-banner { position:relative; overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr) minmax(100px,28%); min-height:156px; margin-bottom:24px; padding:8px; background:repeating-linear-gradient(90deg,transparent 0 6px,#0000000a 6px 7px),linear-gradient(110deg,var(--ts-studio-wood-dark),var(--ts-studio-wood)); border:1px solid var(--ts-studio-brass); box-shadow:0 5px 16px #00000020; }
+.ts-account-banner-copy { border:1px solid var(--ts-studio-brass); border-right:0; padding:26px clamp(15px,3vw,35px); display:flex; justify-content:center; flex-direction:column; color:#fff6e9; min-width:0; }
+.ts-account-banner-copy > span { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ts-studio-brass); }
+.ts-account-banner-copy > strong { font:400 clamp(29px,4vw,47px)/1.12 Georgia,serif; margin:9px 0 0; overflow-wrap:anywhere; }
+.ts-account-banner-art { display:grid; place-items:center; border:1px solid var(--ts-studio-brass); background:repeating-linear-gradient(90deg,transparent 0 9px,#00000016 9px 10px); box-shadow:inset 0 0 0 5px var(--ts-studio-wood-dark),inset 0 0 0 6px #e1c59a85; }
+.ts-account-banner-art span { display:grid; place-items:center; width:clamp(54px,8vw,83px); aspect-ratio:1; border:1px solid var(--ts-studio-brass); outline:1px solid #e1c59a70; outline-offset:5px; background:var(--ts-studio-wood-dark); color:var(--ts-studio-brass); font:400 clamp(34px,5vw,55px)/1 Georgia,serif; }
+.ts-account-content { padding:clamp(15px,2.7vw,34px); border:1px solid var(--ts-join); background:var(--ts-studio-paper); box-shadow:inset 0 0 0 5px var(--ts-bg),inset 0 0 0 6px var(--ts-join),0 4px 16px #00000010; }
+.ts-account-content h1 { font-size:clamp(29px,3vw,42px); margin-bottom:18px; }
+.ts-account-content h2 { font-size:clamp(24px,2.4vw,32px); }
+.ts-account-content hr { color:var(--ts-join); opacity:.65; }
+.ts-account-content .nav-pills,.ts-account-content .list-group { border:1px solid var(--ts-join); padding:7px; gap:5px; background:var(--ts-studio-soft); box-shadow:inset 0 0 0 3px var(--ts-studio-paper),inset 0 0 0 4px var(--ts-join); }
+.ts-account-content :is(.nav-pills .nav-link,.list-group-item) { position:relative; border:1px solid transparent; border-radius:0; padding:13px 15px; color:var(--ts-ink); background:none; overflow-wrap:anywhere; text-decoration:none; }
+.ts-account-content :is(.nav-pills .nav-link.active,.list-group-item.active) { color:#fff6e9; border-color:var(--ts-studio-brass); background:linear-gradient(180deg,var(--ts-studio-wood),var(--ts-studio-wood-dark)); box-shadow:inset 0 0 0 3px var(--ts-studio-wood-dark),inset 0 0 0 4px #e1c59a70; }
+.ts-account-content :is(.nav-pills .nav-link,.list-group-item):not(.active):hover { border-color:var(--ts-join); background:var(--ts-studio-paper); }
+.ts-account-content .row > [class*="col-md"] { min-width:0; }
+.ts-account-content form:not(.form-inline) { padding:clamp(14px,2vw,24px); background:var(--ts-bg); border:1px solid var(--ts-join); box-shadow:inset 0 0 0 4px var(--ts-studio-paper); }
+.ts-account-content form .mb-3 { margin-bottom:20px!important; }
+.ts-account-content form .btn { max-width:100%; }
+.ts-identity-main:not(.ts-account-main) > .row { margin-inline:auto; max-width:1050px; padding:clamp(15px,3vw,38px); border:1px solid var(--ts-join); background:var(--ts-studio-paper); box-shadow:inset 0 0 0 5px var(--ts-bg),inset 0 0 0 6px var(--ts-join); }
+@media(max-width:767px){.ts-account-content .nav-pills,.ts-account-content .list-group{margin-bottom:20px}.ts-account-content form:not(.form-inline){padding:12px}.ts-studio-main form#wardrobeFilter,.ts-studio-main form[method=get].row{padding:10px 6px}.ts-account-banner-copy{padding:18px 12px}.ts-account-banner{min-height:132px}.ts-studio-main .btn{max-width:100%}.ts-studio-main .card .card-footer{padding:9px 4px}}
+@media(prefers-reduced-motion:reduce){.ts-studio-page *{transition:none!important}}

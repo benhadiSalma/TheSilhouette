@@ -3,26 +3,25 @@
     ViewData["Title"] = T["OutfitDetails"].Value;
     var ownItems = Model.OutfitItems.Where(oi => oi.ClothingItem != null && oi.ClothingItem.UserId == Model.UserId).OrderBy(oi => oi.ClothingItemId).ToList();
 }
-<div class="container mt-4">
-    <h1>@T["OutfitDetails"]</h1>
-    <h2 class="h4">@Model.Name</h2>
-    <dl class="row">
+<div class="ts-collection">
+    <header class="ts-collection-header"><div><span class="ts-collection-kicker">@T["OutfitDetails"]</span><h1>@Model.Name</h1></div><a asp-action="Index" class="btn btn-outline-secondary">@T["Back"]</a></header>
+    <dl class="ts-detail-ledger ts-detail-sheet">
         <dt class="col-sm-3">@T["Description"]</dt><dd class="col-sm-9">@(Model.Description ?? T["NoDescription"].Value)</dd>
         <dt class="col-sm-3">@T["Occasion"]</dt><dd class="col-sm-9">@(Model.Occasion ?? T["NoOccasion"].Value)</dd>
         <dt class="col-sm-3">@T["Favorites"]</dt><dd class="col-sm-9">@(Model.IsFavorite ? T["Yes"] : T["No"])</dd>
         <dt class="col-sm-3">@T["CreatedAt"]</dt><dd class="col-sm-9">@Model.CreatedAt.ToString("d")</dd>
     </dl>
     <p>@T["ClothingCount", ownItems.Count]</p>
-    <div class="row row-cols-2 row-cols-md-3 g-3 mb-4">
+    <div class="ts-editorial-grid ts-detail-pieces">
         @foreach (var link in ownItems)
         {
             var item = link.ClothingItem!;
-            <div class="col"><div class="card h-100">
+            <article class="ts-editorial-look">
                 @if (!string.IsNullOrEmpty(item.ImageUrl))
-                { <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })" class="card-img-top" style="height:200px;object-fit:cover;" alt="@item.Name" /> }
-                else { <div class="bg-light p-4 text-center">@T["NoPhoto"]</div> }
-                <div class="card-body"><h5>@item.Name</h5><p>@item.Color</p><a asp-controller="ClothingItems" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a></div>
-            </div></div>
+                { <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })" class="ts-detail-look-photo" alt="@item.Name" /> }
+                else { <div class="ts-look-placeholder">@T["NoPhoto"]</div> }
+                <div class="ts-look-caption"><h5>@item.Name</h5><p>@item.Color</p><a asp-controller="ClothingItems" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a></div>
+            </article>
         }
     </div>
     <form asp-action="ToggleFavorite" asp-route-id="@Model.Id" method="post" class="d-inline"><button type="submit" class="btn btn-outline-danger">@(Model.IsFavorite ? "♥" : "♡") @T["ToggleFavorite"]</button></form>

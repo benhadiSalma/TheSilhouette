@@ -12,11 +12,11 @@
         Disabled = c.Disabled
     }).ToList();
 }
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div><h1>@T["Wardrobe"]</h1><p class="text-muted">@T["WardrobeDescription"]</p></div>
+<div class="ts-collection" data-ts-wardrobe data-ts-view="cabinet">
+    <header class="ts-collection-header">
+        <div><span class="ts-collection-kicker">TheSilhouette / 01</span><h1>@T["Wardrobe"]</h1><p class="text-muted">@T["WardrobeDescription"]</p></div>
         <a asp-action="Create" class="btn btn-dark">+ @T["AddClothing"]</a>
-    </div>
+    </header>
 @if (TempData["ClothingSuccess"] is string success)
 {
     <div class="alert alert-success" role="status">@success</div>
@@ -25,11 +25,18 @@
 {
     <div class="alert alert-danger" role="alert">@error</div>
 }
-    <form id="wardrobeFilter" asp-action="Index" method="get" class="row g-2 mb-4">
+    <form id="wardrobeFilter" asp-action="Index" method="get" class="ts-collection-filter row g-2">
         <div class="col-md-5"><input type="search" id="wardrobeSearch" name="search" value="@ViewBag.Search" class="form-control" aria-label="@T["Search"]" placeholder="@T["SearchClothing"]" /></div>
         <div class="col-md-4"><select id="wardrobeCategory" name="categoryId" asp-items="localizedCategories" aria-label="@T["Category"]" class="form-select"><option value="">@T["AllCategories"]</option></select></div>
-        <div class="col-md-3"><button type="submit" class="btn btn-dark">@T["Search"]</button> <a id="wardrobeReset" asp-action="Index" class="btn btn-outline-secondary">@T["Reset"]</a></div>
+        <div class="col-md-3 ts-filter-actions"><button type="submit" class="btn btn-dark">@T["Search"]</button> <a id="wardrobeReset" asp-action="Index" class="btn btn-outline-secondary">@T["Reset"]</a></div>
     </form>
+    <div class="ts-collection-tools">
+        <span class="ts-collection-kicker">@T["CollectionDisplay"]</span>
+        <div class="ts-view-switch" role="group" aria-label="@T["CollectionDisplay"]" hidden>
+            <button type="button" data-ts-view-choice="cabinet" aria-pressed="true"><span aria-hidden="true">▥</span> @T["CollectionCabinet"]</button>
+            <button type="button" data-ts-view-choice="catalogue" aria-pressed="false"><span aria-hidden="true">▦</span> @T["CollectionCatalogue"]</button>
+        </div>
+    </div>
     <div id="wardrobeStatus" class="text-muted mb-3" data-loading="@T["Loading"]" data-updated="@T["ResultsUpdated"]" data-error="@T["ResultsError"]" role="status" aria-live="polite"></div>
     <div id="wardrobeResults" aria-busy="false"><partial name="_ClothingResults" model="Model" /></div>
 </div>

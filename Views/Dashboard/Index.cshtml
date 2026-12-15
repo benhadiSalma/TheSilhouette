@@ -1,0 +1,74 @@
+@model TheSilhouette.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = T["StudioOverview"].Value;
+}
+<div class="ts-overview">
+    <section class="ts-overview-intro" aria-labelledby="studio-title">
+        <div class="ts-intro-copy">
+            <div class="ts-overline"><span aria-hidden="true">◇</span> @T["StudioCollection"]</div>
+            <h1 id="studio-title">@T["Hello", Model.FirstName]</h1>
+            <p>@T["StudioOverviewDescription"]</p>
+            <div class="ts-intro-actions">
+                <a class="ts-plaque-button" asp-controller="ClothingItems" asp-action="Create"><span aria-hidden="true">+</span> @T["AddClothing"]</a>
+                <a class="ts-outline-button" asp-controller="Outfits" asp-action="Create">@T["AddOutfit"] <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="ts-intro-doors" aria-hidden="true"><span></span><i></i><b></b><em></em><small></small></div>
+    </section>
+    <section class="ts-collection-ledger" aria-label="@T["StudioCollection"]">
+        <a class="ts-ledger-plate" asp-controller="ClothingItems" asp-action="Index"><span class="ts-ledger-icon" aria-hidden="true">Ⅰ</span><span class="ts-ledger-copy"><strong>@Model.ClothingCount</strong><span>@T["Wardrobe"]</span></span><span aria-hidden="true">↗</span></a>
+        <a class="ts-ledger-plate" asp-controller="Outfits" asp-action="Index"><span class="ts-ledger-icon" aria-hidden="true">Ⅱ</span><span class="ts-ledger-copy"><strong>@Model.OutfitCount</strong><span>@T["Outfits"]</span></span><span aria-hidden="true">↗</span></a>
+        <a class="ts-ledger-plate" asp-controller="Outfits" asp-action="Index" asp-route-favoritesOnly="true"><span class="ts-ledger-icon" aria-hidden="true">Ⅲ</span><span class="ts-ledger-copy"><strong>@Model.FavoriteCount</strong><span>@T["Favorites"]</span></span><span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="ts-showcase" aria-labelledby="recent-title">
+        <div class="ts-showcase-heading"><div><span class="ts-overline">01 / @T["Wardrobe"]</span><h2 id="recent-title">@T["StudioRecent"]</h2></div><a asp-controller="ClothingItems" asp-action="Index">@T["StudioViewAll"] <span aria-hidden="true">↗</span></a></div>
+        @if (Model.RecentClothing.Count == 0)
+        {
+            <div class="ts-empty-niche"><div class="ts-hanger" aria-hidden="true"><svg viewBox="0 0 100 65"><path d="M50 28v-7a8 8 0 1 0-8-8M50 28 8 52q-4 4 2 4h80q6 0 2-4z"/></svg></div><h3>@T["NoClothing"]</h3><p>@T["NoClothingDescription"]</p><a class="ts-plaque-button" asp-controller="ClothingItems" asp-action="Create">@T["AddClothing"]</a></div>
+        }
+        else
+        {
+            <div class="ts-cabinet">
+                @foreach (var item in Model.RecentClothing)
+                {
+                    <a class="ts-cabinet-item" asp-controller="ClothingItems" asp-action="Details" asp-route-id="@item.Id">
+                        <div class="ts-cabinet-niche">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            { <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })" alt="@item.Name" loading="lazy" /> }
+                            else { <span class="ts-no-photo"><svg viewBox="0 0 100 65" aria-hidden="true"><path d="M50 28v-7a8 8 0 1 0-8-8M50 28 8 52q-4 4 2 4h80q6 0 2-4z"/></svg><span>@T["NoPhoto"]</span></span> }
+                        </div>
+                        <div class="ts-cabinet-label"><strong>@item.Name</strong><small>@T.TranslateValue("Category", item.Category?.Name)</small></div>
+                    </a>
+                }
+            </div>
+        }
+    </section>
+    <section class="ts-showcase ts-lookbook" aria-labelledby="favorites-title">
+        <div class="ts-showcase-heading"><div><span class="ts-overline">02 / @T["Outfits"]</span><h2 id="favorites-title">@T["Favorites"]</h2></div><a asp-controller="Outfits" asp-action="Index" asp-route-favoritesOnly="true">@T["StudioViewAll"] <span aria-hidden="true">↗</span></a></div>
+        @if (Model.FavoriteOutfits.Count == 0)
+        {
+            <div class="ts-empty-niche ts-empty-favorites"><span aria-hidden="true" class="ts-heart-outline">♡</span><h3>@T["NoFavorites"]</h3><a class="ts-outline-button" asp-controller="Outfits" asp-action="Index">@T["Outfits"]</a></div>
+        }
+        else
+        {
+            <div class="ts-favorite-grid">
+                @foreach (var outfit in Model.FavoriteOutfits)
+                {
+                    var items = outfit.OutfitItems.Where(link => link.ClothingItem != null && link.ClothingItem.UserId == outfit.UserId).OrderBy(link => link.ClothingItemId).ToList();
+                    <a class="ts-look" asp-controller="Outfits" asp-action="Details" asp-route-id="@outfit.Id">
+                        <div class="ts-look-collage">
+                            @foreach (var link in items.Take(4))
+                            {
+                                var item = link.ClothingItem!;
+                                if (!string.IsNullOrEmpty(item.ImageUrl))
+                                { <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })" alt="@item.Name" loading="lazy" /> }
+                                else { <span>@item.Name</span> }
+                            }
+                        </div>
+                        <div class="ts-look-caption"><div><h3>@outfit.Name</h3><p>@T["ClothingCount", items.Count]</p></div><span class="ts-heart-outline" aria-hidden="true">♥</span></div>
+                    </a>
+                }
+            </div>
+        }
+    </section>
+</div>

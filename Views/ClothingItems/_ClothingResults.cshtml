@@ -1,33 +1,32 @@
 @model IEnumerable<TheSilhouette.Models.ClothingItem>
 @if (!Model.Any())
 {
-    <div class="text-center py-5"><h3>@T["NoClothing"]</h3><p class="text-muted">@T["NoClothingDescription"]</p><a asp-action="Create" class="btn btn-dark">@T["AddClothing"]</a></div>
+    <div class="ts-collection-empty"><div class="ts-empty-rail" aria-hidden="true"><svg viewBox="0 0 100 65"><path d="M50 28v-7a8 8 0 1 0-8-8M50 28 8 52q-4 4 2 4h80q6 0 2-4z"/></svg></div><h2>@T["NoClothing"]</h2><p>@T["NoClothingDescription"]</p><a asp-action="Create" class="btn btn-dark">+ @T["AddClothing"]</a></div>
 }
 else
 {
-    <p class="text-muted">@T["ClothingCount", Model.Count()]</p>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+    <p class="ts-result-count">@T["ClothingCount", Model.Count()]</p>
+    <div class="ts-piece-grid">
     @foreach (var item in Model)
     {
-        <div class="col"><div class="card h-100 shadow-sm">
-            @if (!string.IsNullOrEmpty(item.ImageUrl))
-            {
-                <img src="@Url.Action("Photo", new { id = item.Id })" class="card-img-top" style="height:250px;object-fit:cover;" alt="@item.Name" loading="lazy" />
-            }
-            else
-            {
-                <div class="bg-light d-flex align-items-center justify-content-center" style="height:250px;"><span class="text-muted">@T["NoPhoto"]</span></div>
-            }
-            <div class="card-body"><h5 class="card-title">@item.Name</h5><p class="text-muted mb-2">@T.TranslateValue("Category", item.Category?.Name) · @item.Color</p>
-                @if (!string.IsNullOrWhiteSpace(item.Brand)) { <p class="mb-2">@item.Brand</p> }
-                <span class="badge bg-secondary">@T.TranslateValue("Season", item.Season)</span>
-            </div>
-            <div class="card-footer bg-white">
-                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a>
-                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">@T["Edit"]</a>
-                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a>
-            </div>
-        </div></div>
+        <article class="ts-piece">
+            <a asp-action="Details" asp-route-id="@item.Id" class="ts-piece-window" aria-label="@item.Name">
+                <div class="ts-piece-stage @(!string.IsNullOrEmpty(item.ImageUrl) ? "ts-stage-hung" : "")">
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <svg class="ts-piece-hanger" viewBox="0 0 120 62" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M60 28V18c0-6 7-6 7-12a7 7 0 0 0-14 0M60 28 8 54q-5 5 3 6h98q8-1 3-6Z" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <img src="@Url.Action("Photo", new { id = item.Id })" alt="@item.Name" loading="lazy" />
+                    }
+                    else { <span class="ts-piece-placeholder"><svg viewBox="0 0 100 65" aria-hidden="true"><path d="M50 28v-7a8 8 0 1 0-8-8M50 28 8 52q-4 4 2 4h80q6 0 2-4z"/></svg>@T["NoPhoto"]</span> }
+                </div>
+                
+            </a>
+            <div class="ts-piece-plaque"><h2><a asp-action="Details" asp-route-id="@item.Id">@item.Name</a></h2><span>@T.TranslateValue("Category", item.Category?.Name) · @item.Color</span></div>
+            <div class="ts-piece-info"><span>@(string.IsNullOrWhiteSpace(item.Brand) ? "—" : item.Brand)</span><span class="ts-season-tag">@T.TranslateValue("Season", item.Season)</span></div>
+            <div class="ts-piece-actions"><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">@T["Edit"]</a><a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a></div>
+        </article>
     }
     </div>
 }

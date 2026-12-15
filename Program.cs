@@ -156,6 +156,16 @@ builder.Services.AddScoped<Microsoft.AspNetCore.Identity.IdentityErrorDescriber,
 builder.Services.Configure<Microsoft.AspNetCore.Mvc.MvcOptions>(options =>
     options.Filters.Add<TheSilhouette.Services.LocalizedUiMessagesFilter>());
 
+// Silhouette Lens: externe AI via een getypeerde HTTP-client.
+builder.Services.AddHttpClient<TheSilhouette.Services.LensVisionService>(client => client.Timeout = TimeSpan.FromSeconds(75));
+builder.Services.AddSingleton<TheSilhouette.Services.LensQuota>();
+
+// Visueel zoeken: schakel HTTP-clientloggers uit omdat SerpApi de sleutel in de query gebruikt.
+builder.Services.AddHttpClient<TheSilhouette.Services.LensShoppingService>(client => client.Timeout = TimeSpan.FromSeconds(90))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
+    .RemoveAllLoggers();
+builder.Services.AddSingleton<TheSilhouette.Services.LensShoppingQuota>();
+
 var app = builder.Build();
 // Registreert HTTP-aanvragen en hun uitvoeringstijd.
 app.UseMiddleware<RequestLoggingMiddleware>();

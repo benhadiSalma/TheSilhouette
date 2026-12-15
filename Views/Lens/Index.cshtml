@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Silhouette Lens";
+}
+<section class="lens-studio" aria-labelledby="lens-heading">
+    <header class="lens-heading">
+        <div><p class="lens-eyebrow">THE SILHOUETTE · LENS</p><h1 id="lens-heading">Silhouette Lens</h1><p>@T["LensIntro"]</p></div>
+        <span class="lens-seal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="8"/><path d="M24 3v9m0 24v9M3 24h9m24 0h9"/></svg></span>
+    </header>
+    <div class="lens-room">
+        <div class="lens-cabinet">
+            <div class="lens-cornice" aria-hidden="true"></div>
+            <div class="lens-nameplate">01 · @T["LensImage"]</div>
+            <form asp-controller="Lens" asp-action="Analyze" method="post" enctype="multipart/form-data" id="lens-form" data-invalid="@T["LensInvalidFile"]" data-working="@T["LensWorking"]" data-error="@T["LensProviderError"]" data-empty="@T["LensEmpty"]" data-done="@T["LensDone"]" data-color="@T["Color"]" data-cut="@T["LensCut"]" data-query="@T["LensQuery"]">
+                <div class="lens-light" aria-hidden="true"></div>
+                <div class="lens-image-frame">
+                    <div class="lens-photo" id="lens-photo" hidden><img id="lens-preview" alt="@T["LensImage"]"/><div id="lens-boxes" aria-hidden="true"></div></div>
+                    <div id="lens-placeholder" class="lens-placeholder" aria-hidden="true"><svg viewBox="0 0 150 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M75 26v-5c0-16 21-16 21-3 0 9-21 13-21 22L17 76q-8 7 3 9h110q11-2 3-9L75 40"/><path d="M27 8H8v19m115-19h19v19M8 73v19h19m115-19v19h-19"/></svg><p>@T["LensChoose"]</p></div>
+                </div>
+                <label class="lens-file-label" for="lens-file">@T["LensChoose"]</label>
+                <input class="form-control" id="lens-file" name="image" type="file" accept="image/jpeg,image/png" required />
+                <p class="lens-note">JPEG / PNG · 5 MB</p>
+                <label class="lens-consent"><input type="checkbox" name="consent" value="true" required /><span>@T["LensConsent"]</span></label>
+                <button class="lens-run" type="submit" id="lens-run"><span aria-hidden="true">✦</span> @T["LensAnalyze"]</button>
+                <noscript><p>@T["LensJs"]</p></noscript>
+            </form>
+        </div>
+        <div class="lens-cabinet lens-results">
+            <div class="lens-cornice" aria-hidden="true"></div><div class="lens-nameplate">02 · @T["LensResults"]</div>
+            <p id="lens-status" role="status" aria-live="polite">@T["LensWaiting"]</p>
+            <div class="lens-drawers" id="lens-items"></div>
+            <p class="lens-note">@T["LensDisclaimer"]</p>
+        </div>
+    </div>
+    <partial name="_Shopping" />
+</section>
+@section Scripts {
+    <script src="~/js/lens-shopping.js" asp-append-version="true"></script>
+    <script src="~/js/lens.js" asp-append-version="true"></script>
+}

@@ -1,155 +1,130 @@
-﻿<!DOCTYPE html>
-<html lang="@System.Globalization.CultureInfo.CurrentUICulture.Name">
-
+@using System.Globalization
+@inject Microsoft.Extensions.Localization.IStringLocalizer<TheSilhouette.SharedResource> StudioT
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var title = ViewData["Title"]?.ToString();
+    var identityPage = ViewContext.RouteData.Values["page"]?.ToString() ?? string.Empty;
+    var isIdentity = string.Equals(ViewContext.RouteData.Values["area"]?.ToString(), "Identity", StringComparison.OrdinalIgnoreCase);
+    var isAccount = signedIn && isIdentity && identityPage.StartsWith("/Account/Manage", StringComparison.OrdinalIgnoreCase);
+    var isSalonRegister = !signedIn && isIdentity && string.Equals(identityPage, "/Account/Register", StringComparison.OrdinalIgnoreCase);
+    var isSalonAuth = !signedIn && isIdentity && (isSalonRegister || string.Equals(identityPage, "/Account/Login", StringComparison.OrdinalIgnoreCase));
+    var isSalonAdmin = signedIn && string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Users", StringComparison.OrdinalIgnoreCase);
+    var isSalon = isIdentity || isSalonAdmin;
+    var salonReturnUrl = Context.Request.Query["returnUrl"].ToString();
+}
+<!DOCTYPE html>
+<html lang="@culture" data-ts-theme="champagne">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - TheSilhouette</title>
-
-    <script type="importmap"></script>
-
+    <title>@title — TheSilhouette</title>
+    <script src="~/js/gallery.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TheSilhouette.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/gallery.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/studio.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/atelier-details.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/collection.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/private-studio.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/salon.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/luxury-components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/account-vanity.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/signature-finishes.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/air-structure.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/open-navigation.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/lens.css" asp-append-version="true" />
 </head>
-
-<body>
-
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-
-            <div class="container-fluid">
-
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
-                    TheSilhouette
-                </a>
-
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="@T["Language"] / Menu">
-
-                    <span class="navbar-toggler-icon"></span>
-
-                </button>
-
-                <div id="navbarSupportedContent"
-                     class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-
-                    <ul class="navbar-nav flex-grow-1">
-
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">
-                                @T["Home"]
-                            </a>
-                        </li>
-
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">
-                                @T["Privacy"]
-                            </a>
-                        </li>
-
-                        @* Aangemelde gebruikers kunnen hun outfits beheren. *@
-                        @if (User.IsInRole("Admin") ||
-                             User.IsInRole("Moderator") ||
-                             User.IsInRole("Member"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Outfits" asp-action="Index">
-                                    @T["Outfits"]
-                                </a>
-                            </li>
-                        }
-
-                        @* Elke gebruiker heeft een persoonlijke kledingkast. *@
-                        @if (User.IsInRole("Admin") ||
-                             User.IsInRole("Moderator") ||
-                             User.IsInRole("Member"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="ClothingItems" asp-action="Index">
-                                    @T["Wardrobe"]
-                                </a>
-                            </li>
-                        }
-
-                        @* Aangemelde gebruikers kunnen categorieën bekijken. *@
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">
-                                    @T["Categories"]
-                                </a>
-                            </li>
-                        }
-
-                        @* Enkel bevoegde gebruikers zien het beheermenu. *@
-                        @if (User.IsInRole("Admin") || User.IsInRole("Moderator"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Users" asp-action="Index">
-                                    @T["UserManagement"]
-                                </a>
-                            </li>
-                        }
-
-                    </ul>
-
-                    @* Taalkeuze en gebruikersmenu. *@
-                    <partial name="_LanguagePartial" />
-                    <partial name="_LoginPartial" />
-
-                </div>
-
+<body class="ts-studio-page @(signedIn ? "ts-studio-signed" : "ts-studio-public")">
+    <a class="ts-skip-link" href="#studio-main">@StudioT["StudioSkip"]</a>
+    <div class="ts-studio-shell">
+        @if (signedIn)
+        {
+            <div class="ts-mobile-bar">
+                <a class="ts-wordmark" asp-area="" asp-controller="Dashboard" asp-action="Index">TheSilhouette<span>.</span></a>
+                <button type="button" class="ts-menu-toggle" data-ts-menu-toggle aria-controls="studio-sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg> @StudioT["StudioMenu"]</button>
             </div>
-
-        </nav>
-    </header>
-
-    <div class="container">
-
-        <main role="main" class="pb-3">
-
-            @* Toont een welkomstbericht na het aanmelden. *@
-            @if (TempData["WelcomeMessage"] is string welcomeMessage)
-            {
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-
-                    @welcomeMessage
-
-                    <button type="button" class="btn-close"
-                            data-bs-dismiss="alert" aria-label="Sluiten">
-                    </button>
-
+            <aside class="ts-studio-sidebar" id="studio-sidebar">
+                <div class="ts-sidebar-inner">
+                    <a class="ts-sidebar-brand" asp-area="" asp-controller="Dashboard" asp-action="Index">
+                        <span class="ts-monogram" aria-hidden="true">S</span><span class="ts-wordmark">TheSilhouette<span>.</span></span>
+                    </a>
+                    <partial name="_StudioNavigation" />
+                    <div class="ts-sidebar-end">
+                        
+                        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post" asp-antiforgery="true"><button type="submit">@StudioT["Logout"] <span aria-hidden="true">↗</span></button></form>
+                    </div>
                 </div>
-            }
-
-            @RenderBody()
-
-        </main>
-
-    </div>
-
-    <footer class="border-top footer text-muted">
-
-        <div class="container">
-
-            &copy; 2026 - TheSilhouette -
-
-            <a asp-area="" asp-controller="Home" asp-action="Privacy">
-                @T["Privacy"]
-            </a>
-
+            </aside>
+        }
+        <div class="ts-studio-workspace">
+            <header class="ts-studio-topbar">
+                @if (!signedIn)
+                {
+                    <a class="ts-wordmark" asp-area="" asp-controller="Home" asp-action="Index">TheSilhouette<span>.</span></a>
+                }
+                <div class="ts-studio-controls" id="ts-studio-preferences">
+                    <partial name="_StudioControls" />
+                    @if (!signedIn)
+                    {
+                        <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@Url.Action("Index", "Dashboard", new { area = "" })">@StudioT["Login"]</a>
+                        <a asp-area="Identity" asp-page="/Account/Register">@StudioT["Register"]</a>
+                    }
+                </div>
+                @if (signedIn)
+                {
+                    <partial name="~/Views/Shared/_StudioPreferencesToggle.cshtml" />
+                }
+            </header>
+            <main id="studio-main" class="ts-studio-main @(isAccount ? "ts-account-main" : "") @(isIdentity ? "ts-identity-main" : "") @(isSalon ? "ts-salon-main" : "")" tabindex="-1">
+                @if (TempData["WelcomeMessage"] is string welcome)
+                { <div class="alert alert-success" role="status">@welcome</div> }
+                @if (isSalon)
+                {
+                    <div class="ts-salon @(isSalonAuth ? "ts-salon--auth" : "ts-salon--wide") @(isSalonRegister ? "ts-salon--register" : "") @(isAccount ? "ts-salon--account" : "")">
+                        <partial name="~/Views/Shared/_SalonRoom.cshtml" />
+                        <div class="ts-salon-vanity">
+                            <div class="ts-salon-mirror">
+                                <div class="ts-salon-emblem" aria-hidden="true">S</div>
+                                @if (isSalonAuth)
+                                {
+                                    <nav class="ts-salon-tabs" aria-label="@StudioT["GalleryAccount"]">
+                                        <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="@salonReturnUrl" aria-current="@(isSalonRegister ? null : "page")">@StudioT["Login"]</a>
+                                        <a asp-area="Identity" asp-page="/Account/Register" asp-route-returnUrl="@salonReturnUrl" aria-current="@(isSalonRegister ? "page" : null)">@StudioT["Register"]</a>
+                                    </nav>
+                                }
+                                @if (isAccount)
+                                {
+                                    <partial name="~/Views/Shared/_AccountVanity.cshtml" />
+                                    <section class="ts-account-content" aria-label="@StudioT["GalleryAccount"]">@RenderBody()</section>
+                                    <partial name="~/Views/Shared/_AccountPrivacyLinks.cshtml" />
+                                }
+                                else
+                                {
+                                    @RenderBody()
+                                }
+                            </div>
+                            <div class="ts-salon-plinth" aria-hidden="true"><span class="ts-salon-handle"></span></div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @RenderBody()
+                }
+            </main>
+            <footer class="ts-studio-footer"><span>© @DateTime.UtcNow.Year TheSilhouette</span><a asp-area="" asp-controller="Home" asp-action="Privacy">@StudioT["Privacy"]</a></footer>
         </div>
-
-    </footer>
-
+    </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-
+    <script src="~/js/studio.js" asp-append-version="true"></script>
+    <script src="~/js/atelier-details.js" asp-append-version="true"></script>
+    <script src="~/js/collection.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
-
+    <script src="~/js/luxury-components.js" asp-append-version="true"></script>
+    <script src="~/js/open-navigation.js" asp-append-version="true"></script>
 </body>
-
 </html>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -599,5 +599,236 @@
   </data>
   <data name="WelcomeBack" xml:space="preserve">
     <value>Welkom, {0}!</value>
+  </data>
+  <data name="GalleryNavigation" xml:space="preserve">
+        <value>Hoofdnavigatie</value>
+    </data>
+  <data name="GalleryAppearance" xml:space="preserve">
+        <value>Thema</value>
+    </data>
+  <data name="GalleryAccount" xml:space="preserve">
+        <value>Mijn account</value>
+    </data>
+  <data name="GalleryTagline" xml:space="preserve">
+        <value>Jouw persoonlijke dressing.</value>
+    </data>
+  <data name="GalleryEnter" xml:space="preserve">
+        <value>Binnenkomen</value>
+    </data>
+  <data name="GalleryThemeTitle" xml:space="preserve">
+        <value>Sferen voor je dressing</value>
+    </data>
+  <data name="GalleryThemeSubtitle" xml:space="preserve">
+        <value>Kies je materialen en kleuren.</value>
+    </data>
+  <data name="GalleryThemeClose" xml:space="preserve">
+        <value>Sluiten</value>
+    </data>
+  <data name="GalleryMaterialChampagne" xml:space="preserve">
+        <value>Licht eiken · messing</value>
+    </data>
+  <data name="GalleryMaterialOnyx" xml:space="preserve">
+        <value>Donker hout · brons</value>
+    </data>
+  <data name="GalleryMaterialBordeaux" xml:space="preserve">
+        <value>Wijnrood · walnoot</value>
+    </data>
+  <data name="GalleryMaterialOlive" xml:space="preserve">
+        <value>Olijfgroen · verweerd hout</value>
+    </data>
+  <data name="GalleryMaterialRose" xml:space="preserve">
+        <value>Poederroze · champagne</value>
+    </data>
+  <data name="StudioOverview" xml:space="preserve">
+        <value>Overzicht</value>
+    </data>
+  <data name="StudioSpace" xml:space="preserve">
+        <value>Mijn dressing</value>
+    </data>
+  <data name="StudioAccount" xml:space="preserve">
+        <value>Account</value>
+    </data>
+  <data name="StudioEntrance" xml:space="preserve">
+        <value>Naar de entree</value>
+    </data>
+  <data name="StudioSkip" xml:space="preserve">
+        <value>Naar de inhoud</value>
+    </data>
+  <data name="StudioMenu" xml:space="preserve">
+        <value>Menu</value>
+    </data>
+  <data name="StudioCollection" xml:space="preserve">
+        <value>Mijn collectie</value>
+    </data>
+  <data name="StudioOverviewDescription" xml:space="preserve">
+        <value>Je kleding en favoriete outfits, op één plek.</value>
+    </data>
+  <data name="StudioRecent" xml:space="preserve">
+        <value>Laatst toegevoegd</value>
+    </data>
+  <data name="StudioViewAll" xml:space="preserve">
+        <value>Alles bekijken</value>
+    </data>
+  <data name="CollectionDisplay" xml:space="preserve">
+        <value>Weergave</value>
+    </data>
+  <data name="CollectionCabinet" xml:space="preserve">
+        <value>Kledingkast</value>
+    </data>
+  <data name="CollectionCatalogue" xml:space="preserve">
+        <value>Catalogus</value>
+    </data>
+  <data name="CollectionOpenCategory" xml:space="preserve">
+        <value>Open kledingkast</value>
+    </data>
+  <data name="LensIntro" xml:space="preserve">
+    <value>Ontdek kledingstukken uit een inspiratiebeeld.</value>
+  </data>
+  <data name="LensImage" xml:space="preserve">
+    <value>Inspiratiebeeld</value>
+  </data>
+  <data name="LensChoose" xml:space="preserve">
+    <value>Kies een foto</value>
+  </data>
+  <data name="LensConsent" xml:space="preserve">
+    <value>Ik ga akkoord met het verzenden van deze foto naar Google Gemini. Gebruik geen persoonlijke of gevoelige beelden; de gratis dienst kan inhoud gebruiken voor productverbetering.</value>
+  </data>
+  <data name="LensAnalyze" xml:space="preserve">
+    <value>Analyseer de foto</value>
+  </data>
+  <data name="LensResults" xml:space="preserve">
+    <value>Herkende kledingstukken</value>
+  </data>
+  <data name="LensWaiting" xml:space="preserve">
+    <value>Kies een foto om de analyse te starten.</value>
+  </data>
+  <data name="LensDisclaimer" xml:space="preserve">
+    <value>AI kan fouten maken. De kaders zijn indicatief. De zoektermen zijn suggesties, geen bevestigde winkelartikelen.</value>
+  </data>
+  <data name="LensInvalidFile" xml:space="preserve">
+    <value>Kies een geldig JPEG- of PNG-bestand van maximaal 5 MB.</value>
+  </data>
+  <data name="LensWorking" xml:space="preserve">
+    <value>De foto wordt geanalyseerd…</value>
+  </data>
+  <data name="LensProviderError" xml:space="preserve">
+    <value>De AI-dienst is niet beschikbaar. Controleer de configuratie of probeer later opnieuw.</value>
+  </data>
+  <data name="LensEmpty" xml:space="preserve">
+    <value>Geen duidelijk herkenbare kledingstukken gevonden.</value>
+  </data>
+  <data name="LensDone" xml:space="preserve">
+    <value>Analyse voltooid. Controleer de voorgestelde items.</value>
+  </data>
+  <data name="LensCut" xml:space="preserve">
+    <value>Model / snit</value>
+  </data>
+  <data name="LensQuery" xml:space="preserve">
+    <value>Zoekterm</value>
+  </data>
+  <data name="LensNotConfigured" xml:space="preserve">
+    <value>Lens is nog niet geactiveerd of geconfigureerd.</value>
+  </data>
+  <data name="LensConsentRequired" xml:space="preserve">
+    <value>Geef eerst toestemming voor het verzenden van de foto.</value>
+  </data>
+  <data name="LensQuota" xml:space="preserve">
+    <value>De aanvraaglimiet is bereikt. Probeer later opnieuw.</value>
+  </data>
+  <data name="LensTimeout" xml:space="preserve">
+    <value>De analyse duurt te lang. Probeer een andere foto of probeer later opnieuw.</value>
+  </data>
+  <data name="LensJs" xml:space="preserve">
+    <value>JavaScript is nodig voor de interactieve analyse.</value>
+  </data>
+  <data name="ShopTitle" xml:space="preserve">
+    <value>Vind vergelijkbare stukken</value>
+  </data>
+  <data name="ShopIntro" xml:space="preserve">
+    <value>Kies een kledingstuk of de volledige foto en zoek visueel op het web.</value>
+  </data>
+  <data name="ShopSelection" xml:space="preserve">
+    <value>Geselecteerd beeld</value>
+  </data>
+  <data name="ShopType" xml:space="preserve">
+    <value>Zoekmodus</value>
+  </data>
+  <data name="ShopVisual" xml:space="preserve">
+    <value>Visuele overeenkomsten</value>
+  </data>
+  <data name="ShopExact" xml:space="preserve">
+    <value>Overeenkomende afbeeldingen</value>
+  </data>
+  <data name="ShopConsent" xml:space="preserve">
+    <value>Ik ga akkoord dat dit beeld naar SerpApi en Google wordt gestuurd voor visueel zoeken. De aanbieder kan zoekgegevens bewaren.</value>
+  </data>
+  <data name="ShopSearch" xml:space="preserve">
+    <value>Zoeken op het web</value>
+  </data>
+  <data name="ShopDisclaimer" xml:space="preserve">
+    <value>Een overeenkomst bewijst niet dat het om exact hetzelfde artikel gaat. Controleer prijs, voorraad en de website zelf. Gebruik geen persoonlijke foto's.</value>
+  </data>
+  <data name="ShopWorking" xml:space="preserve">
+    <value>Visuele zoekopdracht bezig…</value>
+  </data>
+  <data name="ShopError" xml:space="preserve">
+    <value>De visuele zoekopdracht is mislukt. Probeer later opnieuw.</value>
+  </data>
+  <data name="ShopEmpty" xml:space="preserve">
+    <value>Geen overeenkomsten voor deze selectie of filters.</value>
+  </data>
+  <data name="ShopConsentRequired" xml:space="preserve">
+    <value>Geef eerst toestemming voor het delen van dit beeld.</value>
+  </data>
+  <data name="ShopInvalid" xml:space="preserve">
+    <value>Ongeldige afbeelding of selectie.</value>
+  </data>
+  <data name="ShopOpen" xml:space="preserve">
+    <value>Bekijk de website</value>
+  </data>
+  <data name="ShopUnknown" xml:space="preserve">
+    <value>Prijs niet vermeld</value>
+  </data>
+  <data name="ShopInStock" xml:space="preserve">
+    <value>Op voorraad volgens de bron</value>
+  </data>
+  <data name="ShopOutStock" xml:space="preserve">
+    <value>Niet op voorraad volgens de bron</value>
+  </data>
+  <data name="ShopSearchPiece" xml:space="preserve">
+    <value>Zoek dit kledingstuk</value>
+  </data>
+  <data name="ShopCount" xml:space="preserve">
+    <value>{0} resultaten</value>
+  </data>
+  <data name="ShopAllSites" xml:space="preserve">
+    <value>Alle websites</value>
+  </data>
+  <data name="ShopFull" xml:space="preserve">
+    <value>Volledige afbeelding</value>
+  </data>
+  <data name="ShopSite" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="ShopBudget" xml:space="preserve">
+    <value>Maximumbudget in euro</value>
+  </data>
+  <data name="ShopSort" xml:space="preserve">
+    <value>Sorteren</value>
+  </data>
+  <data name="ShopRelevance" xml:space="preserve">
+    <value>Relevantie</value>
+  </data>
+  <data name="ShopPriceAsc" xml:space="preserve">
+    <value>Europrijs oplopend</value>
+  </data>
+  <data name="ShopNotConfigured" xml:space="preserve">
+    <value>Visueel zoeken is nog niet geconfigureerd.</value>
+  </data>
+  <data name="ShopKeyError" xml:space="preserve">
+    <value>De zoekdienst weigert de sleutel. Controleer de configuratie.</value>
+  </data>
+  <data name="ShopQuota" xml:space="preserve">
+    <value>De zoeklimiet is bereikt. Probeer later opnieuw.</value>
   </data>
 </root>

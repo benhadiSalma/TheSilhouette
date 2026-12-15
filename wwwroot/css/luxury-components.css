@@ -1,0 +1,69 @@
+/* TheSilhouette — ferrures et plaques de mobilier. Dernière couche visuelle. */
+.ts-studio-page{
+ --lc-brass-light:#f5dfb4;--lc-brass-mid:#c5a16b;--lc-brass-dark:#765435;
+ --lc-metal:linear-gradient(145deg,#fff1ce 0%,#d1af78 28%,#a27c48 49%,#e8c99a 65%,#8c683e 100%);
+ --lc-wood:linear-gradient(112deg,#00000016,transparent 23%,#ffffff0d 48%,#00000012 80%),repeating-linear-gradient(90deg,transparent 0 7px,#0000000a 8px 9px),linear-gradient(180deg,var(--ts-studio-wood),var(--ts-studio-wood-dark));
+ --lc-ivory:linear-gradient(170deg,var(--ts-studio-paper) 5%,var(--ts-studio-soft) 100%);
+ --lc-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-5-5 5 5-5 5'/%3E%3C/svg%3E");
+}
+.ts-studio-page [data-lc-action=details],.ts-studio-page .ts-piece-actions .btn-outline-dark{--lc-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E")}
+.ts-studio-page [data-lc-action=edit],.ts-studio-page .ts-piece-actions .btn-outline-primary{--lc-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='m4 20 1-5L16 4l4 4L9 19zM13 7l4 4M3 22h18'/%3E%3C/svg%3E")}
+.ts-studio-page [data-lc-action=delete],.ts-studio-page .ts-piece-actions .btn-outline-danger{--lc-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6m4-6v6'/%3E%3C/svg%3E")}
+.ts-studio-page [data-lc-action=create]{--lc-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+.ts-studio-page [data-lc-action=save]{--lc-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12 5 5L20 6'/%3E%3C/svg%3E")}
+.ts-studio-page [data-lc-action=back]{--lc-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5m7-7-7 7 7 7'/%3E%3C/svg%3E")}
+.ts-studio-page [data-lc-action=lock]{--lc-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3M12 14v3'/%3E%3C/svg%3E")}
+/* Native links and submit buttons are never replaced. */
+.ts-studio-page .ts-studio-main :is(.btn,.ts-plaque-button,.ts-outline-button):not(.btn-close):not([aria-pressed]):not([data-demo-page]){
+ --lc-face:var(--lc-ivory);--lc-ink:var(--ts-ink);--lc-rim:var(--ts-studio-edge);--lc-shade:#00000025;
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;position:relative;isolation:isolate;
+ min-height:52px;padding:8px 17px;border:1px solid var(--lc-rim);border-radius:3px;color:var(--lc-ink);background:var(--lc-face);
+ font:600 13px/1.3 Inter,Arial,sans-serif;letter-spacing:.015em;text-decoration:none;white-space:normal;overflow-wrap:anywhere;vertical-align:middle;
+ box-shadow:inset 0 1px 0 #ffffff60,inset 0 0 0 3px #00000014,inset 0 0 0 4px var(--lc-rim),0 2px 0 var(--lc-rim),0 5px 8px var(--lc-shade);
+ transition:transform .15s,box-shadow .15s,filter .15s;
+}
+.ts-studio-page .ts-studio-main :is(.btn-primary,.btn-dark,.btn-success,.ts-plaque-button,.btn-outline-primary):not(.btn-close):not([aria-pressed]):not([data-demo-page]){--lc-face:var(--lc-wood);--lc-ink:#fff5e5;--lc-rim:var(--ts-studio-brass)}
+.ts-studio-page .ts-studio-main :is(.btn-danger,.btn-outline-danger):not(.btn-close):not([aria-pressed]):not([data-demo-page]){--lc-face:linear-gradient(165deg,#80404a,#4d2029);--lc-ink:#fff1e8;--lc-rim:#caa08b}
+.ts-studio-page .ts-studio-main :is(.btn,.ts-plaque-button,.ts-outline-button):not(.btn-close):not([aria-pressed]):not([data-demo-page]):hover:not(:disabled):not(.disabled){color:var(--lc-ink);background:var(--lc-face);filter:brightness(1.09);transform:translateY(-2px);box-shadow:inset 0 1px 0 #ffffff70,inset 0 0 0 3px #00000014,inset 0 0 0 4px var(--lc-rim),0 3px 0 var(--lc-rim),0 8px 13px #0003}
+.ts-studio-page .ts-studio-main :is(.btn,.ts-plaque-button,.ts-outline-button):not(.btn-close):not([aria-pressed]):not([data-demo-page]):active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 5px #0003,inset 0 0 0 4px var(--lc-rim)}
+/* Brass rosette: icon etched into a metal disk. Pseudo-elements only, no label changes. */
+.ts-studio-page .ts-studio-main :is(.btn,.ts-plaque-button,.ts-outline-button)[data-lc-action]:not(.btn-close):not([aria-pressed]):not([data-demo-page]),.ts-studio-page .ts-studio-main .ts-piece-actions .btn:not(.btn-close):not([aria-pressed]):not([data-demo-page]){padding-left:49px}
+.ts-studio-page .ts-studio-main :is(.btn,.ts-plaque-button,.ts-outline-button)[data-lc-action]:not(.btn-close):not([aria-pressed]):not([data-demo-page])::before,.ts-studio-page .ts-studio-main .ts-piece-actions .btn:not(.btn-close):not([aria-pressed]):not([data-demo-page])::before{
+ content:'';position:absolute;left:11px;top:50%;transform:translateY(-50%);width:29px;height:29px;border-radius:50%;background:var(--lc-metal);border:1px solid #795b36;box-shadow:inset 0 0 0 2px #f4d9a8,inset 0 0 0 3px #936d43,0 2px 3px #0004;pointer-events:none;
+}
+.ts-studio-page .ts-studio-main :is(.btn,.ts-plaque-button,.ts-outline-button)[data-lc-action]:not(.btn-close):not([aria-pressed]):not([data-demo-page])::after,.ts-studio-page .ts-studio-main .ts-piece-actions .btn:not(.btn-close):not([aria-pressed]):not([data-demo-page])::after{
+ content:'';position:absolute;left:17px;right:auto;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:0;background:#49321b;box-shadow:none;-webkit-mask:var(--lc-icon) center/contain no-repeat;mask:var(--lc-icon) center/contain no-repeat;pointer-events:none;
+}
+/* Drawer action rail: the fittings are part of the furniture, not floating controls. */
+.ts-studio-page .ts-studio-main .ts-piece-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,60px),1fr));gap:7px;padding:13px 9px 11px;background:var(--lc-wood);border:1px solid var(--ts-studio-brass);box-shadow:inset 0 0 0 3px var(--ts-studio-wood-dark),inset 0 0 0 4px #d4b48155;position:relative}
+.ts-studio-page .ts-studio-main .ts-piece-actions::before{content:'';position:absolute;left:13px;right:13px;top:5px;height:1px;background:var(--lc-metal)}
+.ts-studio-page .ts-studio-main .ts-piece-actions .btn:not(.btn-close):not([aria-pressed]):not([data-demo-page]){min-width:0;min-height:77px;padding:42px 3px 9px;font-size:10.5px;align-items:flex-end;text-align:center;line-height:1.15;box-shadow:inset 0 0 0 3px #00000014,inset 0 0 0 4px var(--lc-rim),0 2px 0 var(--lc-rim),0 4px 5px #0004}
+.ts-studio-page .ts-studio-main .ts-piece-actions .btn:not(.btn-close):not([aria-pressed]):not([data-demo-page])::before{left:50%;top:9px;transform:translateX(-50%);width:29px;height:29px}
+.ts-studio-page .ts-studio-main .ts-piece-actions .btn:not(.btn-close):not([aria-pressed]):not([data-demo-page])::after{left:50%;top:15px;transform:translateX(-50%);width:17px;height:17px}
+.ts-studio-page .ts-studio-main .ts-piece-plaque{padding:16px 10px 12px;border:1px solid var(--ts-studio-brass);background:var(--lc-ivory);box-shadow:inset 0 0 0 4px var(--ts-studio-paper),inset 0 0 0 5px var(--ts-studio-edge),0 3px 5px #0003;position:relative}
+.ts-studio-page .ts-studio-main .ts-piece-plaque::before,.ts-studio-page .ts-studio-main .ts-piece-plaque::after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:var(--lc-metal);border:1px solid #927349;top:9px}
+.ts-studio-page .ts-studio-main .ts-piece-plaque::before{left:9px}.ts-studio-page .ts-studio-main .ts-piece-plaque::after{right:9px}
+.ts-studio-page .ts-studio-main .ts-piece-info{border-inline:1px solid var(--ts-studio-edge);padding:11px;background:var(--lc-ivory)}
+.ts-studio-page .ts-studio-main .ts-season-tag{border-radius:2px;box-shadow:inset 0 0 0 2px var(--ts-studio-paper);background:var(--ts-studio-soft);padding:5px 8px}
+.ts-studio-page .ts-studio-main .ts-piece{box-shadow:inset 0 0 0 3px var(--ts-studio-wood-dark),inset 0 0 0 4px var(--ts-studio-brass),0 8px 15px #0003}
+/* Favorite control keeps its real AJAX aria-pressed state. */
+.ts-studio-page .ts-studio-main [data-ajax-favorite] .btn,.ts-studio-page .ts-studio-main [data-demo-heart]{width:46px;min-width:46px;height:46px;padding:0!important;display:inline-grid;place-items:center;border-radius:50%;background:var(--lc-metal);border:1px solid #87623d;color:#572630!important;box-shadow:inset 0 0 0 4px #e2c38f,inset 0 0 0 5px #9f7d50,0 3px 5px #0003;font-size:23px!important}
+.ts-studio-page .ts-studio-main [data-ajax-favorite] .btn[aria-pressed=true],.ts-studio-page .ts-studio-main [data-demo-heart][aria-pressed=true]{background:linear-gradient(145deg,#924451,#4d1f2b);color:#ffe7c0!important}
+/* Profile: individual drawer faces, accessible text links. */
+.ts-studio-page .ts-studio-main .ts-account-content :is(.nav-pills,.list-group){display:grid;gap:10px;background:var(--lc-wood);border:1px solid var(--ts-studio-brass);padding:12px;box-shadow:inset 0 0 0 4px var(--ts-studio-wood-dark),0 5px 9px #0003}
+.ts-studio-page .ts-studio-main .ts-account-content :is(.nav-pills .nav-link,.list-group-item){display:block;position:relative;min-height:48px;padding:14px 36px 14px 15px;border:1px solid var(--ts-studio-brass);border-radius:2px;color:#fff4e5;background:var(--lc-wood);box-shadow:inset 0 0 0 3px var(--ts-studio-wood-dark),inset 0 0 0 4px #d4b48185,0 3px 4px #0005;text-decoration:none}
+.ts-studio-page .ts-studio-main .ts-account-content :is(.nav-pills .nav-link,.list-group-item)::after{content:'';position:absolute;right:12px;top:50%;width:14px;height:14px;transform:translateY(-50%);border-radius:50%;background:var(--lc-metal);border:1px solid #80603d;box-shadow:0 2px 3px #0005}
+.ts-studio-page .ts-studio-main .ts-account-content :is(.nav-pills .nav-link.active,.list-group-item.active){background:var(--lc-ivory);color:var(--ts-ink);box-shadow:inset 0 0 0 3px var(--ts-studio-paper),inset 0 0 0 4px var(--ts-studio-edge),0 3px 4px #0005}
+.ts-studio-page .ts-studio-main .ts-account-content :is(.nav-pills .nav-link,.list-group-item):hover{filter:brightness(1.12)}
+.ts-studio-page .ts-studio-main .ts-filter-trigger{background:var(--lc-ivory);border:1px solid var(--ts-studio-edge);box-shadow:inset 0 0 0 4px var(--ts-studio-paper),inset 0 0 0 5px var(--ts-studio-edge),0 3px 4px #0002;min-height:52px;padding:11px 14px}
+.ts-studio-page .ts-studio-main .ts-filter-list{border:6px solid var(--ts-studio-wood-dark);outline:1px solid var(--ts-studio-brass);box-shadow:0 10px 20px #0004}
+.ts-studio-page .ts-studio-main .ts-filter-list button[aria-selected=true]{font-weight:700;background:var(--lc-wood);color:#fff3e5}
+.ts-studio-page .ts-studio-main :is(.form-control,.form-select){border:1px solid var(--ts-studio-edge);box-shadow:inset 0 2px 5px #0002,inset 0 0 0 3px var(--ts-studio-soft);border-radius:3px}
+.ts-studio-page .ts-studio-main :is(.form-control,.form-select):focus{outline:2px solid var(--ts-studio-edge);outline-offset:2px}
+.ts-studio-page .ts-studio-main .btn:disabled,.ts-studio-page .ts-studio-main .btn.disabled{opacity:.55;cursor:not-allowed;transform:none}
+.ts-studio-page .ts-studio-main :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--ts-ink);outline-offset:4px}
+@media(max-width:480px){.ts-studio-page .ts-studio-main .ts-piece-actions{gap:6px;padding-inline:7px}.ts-studio-page .ts-studio-main .ts-piece-actions .btn{font-size:11px}.ts-studio-page .ts-studio-main .ts-account-content .nav-pills{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ts-studio-page .ts-studio-main .btn{transition:none!important;transform:none!important}}
+
+/* Keep destructive labels legible against oxblood, including the previous outline-danger override. */
+.ts-studio-page .ts-studio-main :is(.btn-danger,.btn-outline-danger):not([aria-pressed]):not([data-demo-page]){color:#fff1e8!important}

@@ -1,0 +1,61 @@
+/* TheSilhouette — lucht en structuur. Enkel de aangemelde werkruimte. */
+.ts-studio-signed { --air-gap:clamp(16px,1.8vw,28px); }
+.ts-studio-signed .ts-studio-shell { grid-template-columns:clamp(210px,17vw,248px) minmax(0,1fr); gap:var(--air-gap); padding:var(--air-gap); align-items:start; }
+/* Een vrijstaand navigatiemeubel, geen doorlopende muur. */
+.ts-studio-signed .ts-studio-sidebar { top:var(--air-gap); height:auto; max-height:calc(100dvh - 2 * var(--air-gap)); padding:8px; border:1px solid var(--ts-studio-edge); border-radius:5px; background:repeating-linear-gradient(90deg,transparent 0 11px,#00000008 12px 13px),linear-gradient(110deg,var(--ts-studio-wood-dark),var(--ts-studio-wood) 40%,var(--ts-studio-wood-dark)); box-shadow:0 6px 16px #00000020; }
+.ts-studio-signed .ts-sidebar-inner { min-height:0; padding:16px 8px 10px; border:1px solid #e1c59a70; box-shadow:none; }
+.ts-studio-signed .ts-sidebar-brand { padding:8px 0 27px; gap:11px; }
+.ts-studio-signed .ts-sidebar-brand .ts-wordmark { font-size:clamp(21px,1.8vw,27px); }
+.ts-studio-signed .ts-studio-nav { gap:3px; }
+.ts-studio-signed .ts-studio-nav a { min-height:44px; padding:9px 10px; border:1px solid transparent; box-shadow:none; }
+.ts-studio-signed .ts-studio-nav a:hover,.ts-studio-signed .ts-studio-nav a[aria-current=page] { border-color:#e1c59a88; background:#ffffff15; box-shadow:none; }
+.ts-studio-signed .ts-nav-heading { margin:7px 10px 5px; }
+.ts-studio-signed .ts-nav-divider { margin-top:20px; padding-top:20px; border-top:1px solid #e1c59a55; }
+.ts-studio-signed .ts-sidebar-end { margin-top:20px; padding:15px 8px 7px; border-top:1px solid #e1c59a55; }
+.ts-studio-signed .ts-studio-workspace { min-height:calc(100vh - 2 * var(--air-gap)); gap:var(--air-gap); }
+/* Open bovenzone met een messing lijn en afzonderlijke bedieningsplaten. */
+.ts-studio-signed .ts-studio-topbar { min-height:80px; padding:6px 5px 16px; gap:18px; background:transparent; color:var(--ts-ink); border:0; border-bottom:1px solid var(--ts-studio-edge); box-shadow:none; }
+.ts-studio-signed .ts-studio-topbar::before { content:none; }
+.ts-studio-signed .ts-studio-topbar .ts-location { flex:1 1 190px; min-height:64px; padding:6px 8px 6px 53px; gap:4px 8px; background:none; border:0; border-radius:0; box-shadow:none; color:var(--ts-muted); }
+.ts-studio-signed .ts-location strong { color:var(--ts-ink); font-size:clamp(25px,2.4vw,36px); }
+.ts-studio-signed .ts-location .ts-location-ornament { left:3px; width:34px; height:34px; }
+.ts-studio-signed .ts-studio-topbar .ts-studio-controls { gap:12px; align-items:center; }
+.ts-studio-signed .ts-studio-topbar .ts-theme-trigger { min-height:54px; min-width:155px; padding:7px 11px; box-shadow:inset 0 0 0 2px var(--ts-studio-wood-dark),inset 0 0 0 3px #d4b481,0 3px 6px #0003; }
+.ts-studio-signed .ts-studio-topbar .ts-trigger-sample { width:32px; height:37px; }
+.ts-studio-signed .ts-studio-topbar .ts-trigger-sample::after { top:12px; left:12px; height:12px; }
+.ts-studio-signed .ts-studio-topbar .ts-language-plate { min-height:54px; padding:5px 0 5px 10px; background:none; border:0; border-left:1px solid var(--ts-studio-edge); border-radius:0; box-shadow:none; }
+.ts-studio-signed .ts-studio-topbar .ts-language-plate button { min-width:40px; min-height:40px; }
+.ts-studio-signed .ts-studio-topbar :is(button,summary,a):focus-visible { outline:2px solid var(--ts-ink); outline-offset:3px; }
+.ts-studio-signed .ts-studio-topbar .ts-theme-panel { right:0; top:calc(100% + 6px); }
+/* De kamer zelf blijft rijk gedetailleerd. Geef de inhoud voorrang. */
+.ts-studio-signed .ts-studio-main:not(.ts-salon-main) { padding:10px 4px 28px; }
+.ts-studio-signed .ts-studio-main.ts-salon-main { border-radius:5px; }
+.ts-studio-signed .ts-salon--wide { border-radius:5px; }
+.ts-studio-signed .ts-salon.ts-salon--account { padding:clamp(16px,2.3vw,34px) clamp(10px,2.4vw,36px) 36px; }
+.ts-studio-signed .ts-salon--account .ts-salon-vanity { width:min(1250px,100%); padding:6px; box-shadow:0 8px 20px #25190e35,inset 0 0 0 2px var(--salon-line); }
+.ts-studio-signed .ts-salon--account .ts-salon-mirror { padding:12px clamp(10px,1.5vw,20px) 18px; }
+.ts-studio-signed .ts-salon--account .ts-account-vanity-header { margin-bottom:26px; }
+.ts-studio-signed .ts-salon--account .ts-account-content { padding:clamp(10px,1.6vw,24px) 3px; border:0; background:none; box-shadow:none; }
+.ts-studio-signed .ts-studio-footer { padding:14px 4px; }
+@media (max-width:860px){
+ .ts-studio-signed .ts-studio-shell { padding:12px; gap:14px; }
+ .ts-studio-signed .ts-studio-sidebar { position:static; max-height:none; margin:0 0 14px; }
+ .ts-studio-signed .ts-studio-workspace { gap:14px; }
+ .ts-studio-signed .ts-mobile-bar { margin-bottom:12px; border:1px solid var(--ts-studio-edge); border-radius:4px; }
+ .ts-studio-signed .ts-studio-topbar { padding:4px 2px 12px; }
+}
+@media (max-width:700px){
+ .ts-studio-signed .ts-studio-topbar .ts-location { flex:1 1 100%; }
+ .ts-studio-signed .ts-studio-topbar .ts-studio-controls { justify-content:space-between; width:100%; gap:8px; }
+ .ts-studio-signed .ts-studio-topbar .ts-theme-trigger { min-width:0; min-height:52px; }
+ .ts-studio-signed .ts-studio-topbar .ts-language-plate { min-height:52px; gap:5px; padding-left:7px; }
+ .ts-studio-signed .ts-studio-topbar .ts-language-plate button { min-width:36px; min-height:36px; }
+ .ts-studio-signed .ts-studio-topbar .ts-theme-panel { right:0; width:min(410px,calc(100vw - 26px)); }
+ .ts-studio-signed .ts-salon.ts-salon--account { padding:15px 7px 22px; }
+ .ts-studio-signed .ts-salon--account .ts-salon-mirror { padding:8px 8px 13px; }
+}
+@media(max-width:390px){
+ .ts-studio-signed .ts-studio-shell { padding:9px; }
+ .ts-studio-signed .ts-studio-topbar .ts-studio-controls { flex-wrap:wrap; }
+ .ts-studio-signed .ts-studio-topbar .ts-language-plate { padding-left:0; border-left:0; }
+}
