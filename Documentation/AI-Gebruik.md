@@ -3,7 +3,7 @@
 **Student:** Salma Benhadi  
 **Opleiding:** Graduaat Programmeren — .NET Advanced  
 **Project:** TheSilhouette — ASP.NET Core MVC (.NET 11)  
-**Stand:** 15 december 2026, tot en met fase 19.2  
+**Stand:** 15 december 2026, tot en met fase 19.3 (teststatus nog aan te vullen)  
 **Repository:** https://github.com/benhadiSalma/TheSilhouette
 
 [Bronnen en technische referenties](Bronnen.md)
@@ -201,9 +201,31 @@ Nog te doen voor de definitieve oplevering:
 - Alle drie talen en vijf thema's op de echte pagina's controleren.
 - De publieke repository en publiek bereikbare SQL Server/MySQL-databank configureren en testen; productiegeheimen, Data Protection, quota en privacybeleid regelen.
 - De MAUI-client bouwen en de koppeling met de API testen.
-- Eventuele uitbreiding Match My Wardrobe ontwerpen en implementeren; deze functie is nog niet voltooid.
+- Match My Wardrobe lokaal compileren, testen en valideren (fase 19.3).
 - De documentatie en de demonstratie aan het definitieve beoordelingsschema toetsen.
 
 ## 12. Reflectie
 
 Mijn belangrijkste bijdrage aan de ontwikkeling is de keuze voor een digitale dressing met een duidelijke eigen visuele identiteit en een praktische AI-functie. De vele ontwerpiteraties tonen dat ik de eerste voorstellen niet zomaar heb overgenomen. Ik gaf feedback op concrete onderdelen, zoals de kleuren, hangers, knoppen, spiegels en navigatie. Bij technische fouten heb ik terminaluitvoer gedeeld en de voorgestelde correcties lokaal toegepast. AI heeft een aanzienlijk deel van de code en documentatie opgesteld; daarom moet ik zelf de werking, de gemaakte keuzes en de beperkingen kunnen uitleggen. Voor de mondelinge verdediging bereid ik onder meer MVC, dependency injection, de EF-relaties, Identity, eigenaarscontrole, AJAX, JSON en de twee externe AI-/zoekdiensten voor.
+
+## 13. Fase 19.3 — Match My Wardrobe
+
+**Prompt / opdracht:** Verbind de bestaande beeldherkenning met mijn eigen dressing, toon gelijkaardige kledingstukken, alternatieven en ontbrekende stukken, en behoud Visual Shopping, de vijf thema’s en drie talen. De uitbreiding is in het gesprek voorgesteld en ik heb met “go” ingestemd.
+
+**AI-bijdrage:** `LensWardrobeController`, `LensWardrobeMatcher`, `_WardrobeMatch.cshtml`, `lens-wardrobe.js`, `lens-wardrobe.css` en resourcevertalingen. Na het bestaande `lens:detected`-event vraagt JavaScript de vergelijking asynchroon aan. De controller projecteert uitsluitend de kledingstukken van de ingelogde gebruiker via EF Core (`AsNoTracking`, eigenaarsfilter en `ToListAsync`). De matcher normaliseert woorden en accenten en vergelijkt kledingtype, categorie en geregistreerde kleuren via een woordenlijst in Nederlands, Frans en Engels. Een overeenkomst van type en kleur krijgt voorrang; een item uit dezelfde kledinggroep kan een alternatief zijn. Onbekende types worden apart aangeduid. Maximaal vier suggesties per referentie, acht referenties en 2.000 eigen items. Er wordt geen willekeurig betrouwbaarheidspercentage getoond. De bestaande, afgeschermde fotolinks en detailpagina’s worden hergebruikt. Voor ontbrekende of alternatieve stukken kan de bestaande Visual Shopping-knop worden gebruikt.
+
+**Eigen keuzes:** Ik had eerder gevraagd om een echte visuele kledingzoekfunctie in plaats van een chatbot. Ik keurde de richting goed om inspiratiebeelden met mijn eigen dressing te verbinden. De eerder gekozen Salon Privé-vormgeving en drie talen blijven behouden. De technische keuze voor een lokale regelgebaseerde vergelijking is door AI voorgesteld; de implementatie werd door AI voorbereid en moet door mij worden nagekeken en getest.
+
+**Beveiliging en beperkingen:** De vergelijking maakt geen nieuwe externe API-aanvraag. De controller vereist een geldige rol, antiforgery-token en een begrensde JSON-aanvraag. De foto's van de eigen dressing worden niet naar Gemini of SerpApi verzonden. De vergelijking gebruikt de opgeslagen kenmerken, niet de pixels van de foto's. De woordenlijst is niet volledig en kan items missen; meerdere kleuren kunnen gedeeltelijk overeenkomen. Een alternatief is geen bewijs van dezelfde snit, stijl of referentie. Een item kan bij meerdere referenties verschijnen. Er wordt geen outfit automatisch opgeslagen. Er is geen migratie nodig.
+
+**Teststatus bij voorbereiding:** JavaScript-syntaxis, vertalingen en pakketstructuur worden statisch gecontroleerd. De .NET-compilatie en de echte gebruikersflow moeten nog lokaal worden uitgevoerd. Controleer eenzelfde type en kleur, andere kleur, ontbrekende categorie, onbekend type, leeg account, scheiding tussen gebruikers, nieuwe foto tijdens een vergelijking, eigen fotolinks, Visual Shopping, drie talen en vijf thema’s. Noteer de feitelijke resultaten pas nadat ze bevestigd zijn.
+
+## Fase 20.1 — Beveiliging en lokale controle
+
+**Aanleiding en prompt (samengevat):** verder werken aan beveiliging, optimalisatie en controle van de evaluatiecriteria terwijl de website tijdelijk niet kon worden getest via de huidige verbinding. Behoud het bestaande ontwerp, de Lens-functies en de drie talen; lever een compleet installatiepakket zonder nieuwe afhankelijkheden.
+
+**AI-bijdrage:** ChatGPT inspecteerde de eerder gegenereerde Lens-pakketten. De SerpApi-client had al uitgeschakelde automatische redirects en HTTP-clientloggers. De AI stelde dezelfde maatregelen voor Gemini voor, plus centrale responseheaders, een lokale statische controle en een afzonderlijk controleplan. De headers beperken MIME-sniffing, framing en verwijzerinformatie. De beperkte CSP beschermt alleen tegen embedding; het is geen volledige XSS-bescherming.
+
+**Eigen inbreng:** ik koos ervoor de beveiligingsfase voort te zetten zonder op een stabiele internetverbinding te wachten, met behoud van de reeds goedgekeurde vormgeving. De lokale installatie, controle van de diff, build en functionele regressietests moet ik nog uitvoeren en registreren. Ik deel geen sleutels of privébeelden in de documentatie.
+
+**Controle en beperkingen:** de audit zoekt naar code-indicaties, resourceverschillen en enkele mogelijke sleutelpatronen; dit bewijst geen correcte werking of afwezigheid van geheimen. De volledige lokale projectversie kon niet door AI worden gecompileerd. De nieuwe HTTP-headers en de Gemini-aanroep zonder redirects moeten nog lokaal worden gecontroleerd. Geen nieuwe databasewijzigingen of NuGet-pakketten voorzien.

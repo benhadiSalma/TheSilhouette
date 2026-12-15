@@ -2,7 +2,7 @@
 
 **Student:** Salma Benhadi  
 **Project:** TheSilhouette — ASP.NET Core MVC (.NET 11)  
-**Stand:** 15 december 2026, tot en met fase 19.2
+**Stand:** 15 december 2026, tot en met fase 19.3 (teststatus nog aan te vullen)
 
 [AI-gebruik en ontwikkellogboek](AI-Gebruik.md)
 
@@ -155,3 +155,28 @@ SerpApi is een externe aanbieder die Google Lens-resultaten toegankelijk maakt. 
 Gebruikt voor projectplanning, codegeneratie, debugondersteuning, Razor/CSS/SVG/JavaScript-ontwerp, installatiepakketten, technische bronselectie en documentatie. De prompts, AI-bijdragen, eigen keuzes en teststatus per fase staan in [AI-Gebruik.md](AI-Gebruik.md).
 
 ChatGPT is geen vervanging voor de officiële technische documentatie, de feitelijke lokale testresultaten of de beoordelingscriteria. De twee AI-/zoekdiensten in de werkende applicatie zijn afzonderlijke diensten: Gemini voor beeldherkenning en SerpApi voor Google Lens-zoekresultaten.
+
+## 12. Match My Wardrobe — fase 19.3
+
+Aanvullende technische naslag voor de gebruikte implementatie (referentielinks; niet allemaal opnieuw live geraadpleegd):
+
+- [Microsoft Learn — EF Core tracking vs. no-tracking](https://learn.microsoft.com/ef/core/querying/tracking): projectie en alleen-lezen query.
+- [Microsoft Learn — Antiforgery](https://learn.microsoft.com/aspnet/core/security/anti-request-forgery): beveiliging van de JSON-POST met het bestaande token.
+- [Microsoft Learn — String.Normalize](https://learn.microsoft.com/dotnet/api/system.string.normalize): Unicode-normalisatie voor meertalige woorden.
+- [Microsoft Learn — LINQ](https://learn.microsoft.com/dotnet/csharp/linq/): filteren en rangschikken van lokale suggesties.
+- [MDN — AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController): annuleren van verouderde AJAX-aanvragen.
+- [MDN — CustomEvent](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent): hergebruik van de bestaande beeldherkenningsgebeurtenis.
+- Eigen projectbestanden van fase 19.1 en 19.2: het bestaande Lens-event, de Razor-view, de winkelzoekactie en de afgeschermde kledingfoto’s.
+
+De woordenlijst en rangschikking zijn een eigen projectimplementatie met AI-ondersteuning, geen externe kledingdatabase of wetenschappelijk gevalideerd beeldvergelijkingsmodel. Deze fase verbruikt geen bijkomende Gemini- of SerpApi-aanvragen.
+
+## Fase 20.1 — Beveiliging en lokale controle
+
+- [OWASP HTTP Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html) — MIME-sniffing, framing en referrerbeleid; basis voor de middleware.
+- [Microsoft Learn — ASP.NET Core middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware) — plaatsing in de requestpipeline.
+- [Microsoft Learn — IHttpClientFactory](https://learn.microsoft.com/en-us/dotnet/core/extensions/httpclient-factory) — getypeerde clients en handlerconfiguratie.
+- [Microsoft Learn — HttpClientBuilderExtensions](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.httpclientbuilderextensions) — RemoveAllLoggers en ConfigurePrimaryHttpMessageHandler.
+- [Microsoft Learn — Safe storage of app secrets](https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets) — onderscheid tussen lokale User Secrets en productiegeheimen.
+- Eigen bestaande TheSilhouette-code uit fase 19.1–19.3 — referentie voor de configuratie en het controleplan.
+
+Geraadpleegd op 15 december 2026. ChatGPT hielp bij de implementatie en documentatie; zie AI-Gebruik.md.

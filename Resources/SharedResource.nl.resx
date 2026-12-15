@@ -831,4 +831,46 @@
   <data name="ShopQuota" xml:space="preserve">
     <value>De zoeklimiet is bereikt. Probeer later opnieuw.</value>
   </data>
+  <data name="MatchWorking" xml:space="preserve">
+    <value>Je dressing wordt vergeleken…</value>
+  </data>
+  <data name="MatchError" xml:space="preserve">
+    <value>Vergelijken lukt niet. Probeer opnieuw.</value>
+  </data>
+  <data name="MatchLimit" xml:space="preserve">
+    <value>Je dressing bevat meer dan 2.000 items. Deze versie ondersteunt maximaal 2.000.</value>
+  </data>
+  <data name="MatchEmpty" xml:space="preserve">
+    <value>Je dressing is nog leeg.</value>
+  </data>
+  <data name="MatchSimilar" xml:space="preserve">
+    <value>Type en kleur komen overeen</value>
+  </data>
+  <data name="MatchAlternative" xml:space="preserve">
+    <value>Alternatief in je dressing</value>
+  </data>
+  <data name="MatchMissing" xml:space="preserve">
+    <value>Geen alternatief gevonden</value>
+  </data>
+  <data name="MatchUnknown" xml:space="preserve">
+    <value>Type niet herkend</value>
+  </data>
+  <data name="MatchSummary" xml:space="preserve">
+    <value>{0} vergelijkbaar · {1} alternatieven · {2} ontbrekend · {3} onbekend</value>
+  </data>
+  <data name="MatchRetry" xml:space="preserve">
+    <value>Opnieuw vergelijken</value>
+  </data>
+  <data name="MatchTitle" xml:space="preserve">
+    <value>Recreëer de look met je eigen dressing</value>
+  </data>
+  <data name="MatchIntro" xml:space="preserve">
+    <value>Ontdek welke stukken je al hebt en zoek alleen naar wat je nog mist.</value>
+  </data>
+  <data name="MatchDisclaimer" xml:space="preserve">
+    <value>Suggesties op basis van kledingtype, categorie en kleurgegevens. Geen vergelijking van je kledingfoto’s, geen exacte matchgarantie. Eén eigen item kan bij meerdere referenties verschijnen.</value>
+  </data>
+  <data name="MatchOpenWardrobe" xml:space="preserve">
+    <value>Open mijn dressing</value>
+  </data>
 </root>

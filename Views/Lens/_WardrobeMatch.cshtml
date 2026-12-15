@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="~/css/lens-wardrobe.css" asp-append-version="true" />
+<section class="lens-cabinet lens-wardrobe" id="lens-wardrobe" hidden aria-labelledby="match-heading"
+         data-url="@Url.Action("Compare", "LensWardrobe")" data-working="@T["MatchWorking"]" data-error="@T["MatchError"]"
+         data-limit="@T["MatchLimit"]" data-empty="@T["MatchEmpty"]" data-similar="@T["MatchSimilar"]"
+         data-alternative="@T["MatchAlternative"]" data-missing="@T["MatchMissing"]" data-unknown="@T["MatchUnknown"]"
+         data-details="@T["Details"]" data-nophoto="@T["NoPhoto"]" data-summary="@T["MatchSummary"]" data-retry="@T["MatchRetry"]">
+    <div class="lens-cornice" aria-hidden="true"></div>
+    <div class="lens-nameplate">04 · Match My Wardrobe</div>
+    <div class="shop-paper">
+        <h2 id="match-heading">@T["MatchTitle"]</h2>
+        <p>@T["MatchIntro"]</p>
+        <p class="shop-disclaimer">@T["MatchDisclaimer"]</p>
+        <p id="match-status" role="status" aria-live="polite"></p>
+        <button type="button" class="shop-piece-btn match-retry" id="match-retry" hidden>@T["MatchRetry"]</button>
+        <div id="match-results" class="match-results"></div>
+        <a class="match-wardrobe-link" asp-controller="ClothingItems" asp-action="Index">@T["MatchOpenWardrobe"]</a>
+    </div>
+</section>

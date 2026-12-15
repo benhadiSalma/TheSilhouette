@@ -831,4 +831,46 @@
   <data name="ShopQuota" xml:space="preserve">
     <value>Limite de recherches atteinte. Réessaie plus tard.</value>
   </data>
+  <data name="MatchWorking" xml:space="preserve">
+    <value>Comparaison avec ton dressing…</value>
+  </data>
+  <data name="MatchError" xml:space="preserve">
+    <value>La comparaison a échoué. Réessaie.</value>
+  </data>
+  <data name="MatchLimit" xml:space="preserve">
+    <value>Ton dressing dépasse 2 000 articles. Cette version est limitée à 2 000.</value>
+  </data>
+  <data name="MatchEmpty" xml:space="preserve">
+    <value>Ton dressing est encore vide.</value>
+  </data>
+  <data name="MatchSimilar" xml:space="preserve">
+    <value>Type et couleur similaires</value>
+  </data>
+  <data name="MatchAlternative" xml:space="preserve">
+    <value>Alternative dans ton dressing</value>
+  </data>
+  <data name="MatchMissing" xml:space="preserve">
+    <value>Aucune alternative trouvée</value>
+  </data>
+  <data name="MatchUnknown" xml:space="preserve">
+    <value>Type non reconnu</value>
+  </data>
+  <data name="MatchSummary" xml:space="preserve">
+    <value>{0} similaires · {1} alternatives · {2} manquants · {3} inconnus</value>
+  </data>
+  <data name="MatchRetry" xml:space="preserve">
+    <value>Relancer la comparaison</value>
+  </data>
+  <data name="MatchTitle" xml:space="preserve">
+    <value>Recrée le look avec ton dressing</value>
+  </data>
+  <data name="MatchIntro" xml:space="preserve">
+    <value>Retrouve les pièces que tu possèdes déjà et cherche uniquement celles qui te manquent.</value>
+  </data>
+  <data name="MatchDisclaimer" xml:space="preserve">
+    <value>Suggestions selon le type, la catégorie et la couleur enregistrés. Pas de comparaison des photos du dressing ni de correspondance exacte garantie. Un même article peut apparaître plusieurs fois.</value>
+  </data>
+  <data name="MatchOpenWardrobe" xml:space="preserve">
+    <value>Ouvrir mon dressing</value>
+  </data>
 </root>

@@ -831,4 +831,46 @@
   <data name="ShopQuota" xml:space="preserve">
     <value>Search limit reached. Try again later.</value>
   </data>
+  <data name="MatchWorking" xml:space="preserve">
+    <value>Comparing your wardrobe…</value>
+  </data>
+  <data name="MatchError" xml:space="preserve">
+    <value>Comparison failed. Try again.</value>
+  </data>
+  <data name="MatchLimit" xml:space="preserve">
+    <value>Your wardrobe exceeds 2,000 items. This version supports up to 2,000.</value>
+  </data>
+  <data name="MatchEmpty" xml:space="preserve">
+    <value>Your wardrobe is still empty.</value>
+  </data>
+  <data name="MatchSimilar" xml:space="preserve">
+    <value>Similar type and colour</value>
+  </data>
+  <data name="MatchAlternative" xml:space="preserve">
+    <value>Alternative in your wardrobe</value>
+  </data>
+  <data name="MatchMissing" xml:space="preserve">
+    <value>No alternative found</value>
+  </data>
+  <data name="MatchUnknown" xml:space="preserve">
+    <value>Unrecognised garment type</value>
+  </data>
+  <data name="MatchSummary" xml:space="preserve">
+    <value>{0} similar · {1} alternatives · {2} missing · {3} unknown</value>
+  </data>
+  <data name="MatchRetry" xml:space="preserve">
+    <value>Compare again</value>
+  </data>
+  <data name="MatchTitle" xml:space="preserve">
+    <value>Recreate the look with your wardrobe</value>
+  </data>
+  <data name="MatchIntro" xml:space="preserve">
+    <value>Find pieces you already own and search only for what you still need.</value>
+  </data>
+  <data name="MatchDisclaimer" xml:space="preserve">
+    <value>Suggestions based on recorded garment type, category and colour. No wardrobe photo comparison or exact-match guarantee. An owned item may appear for multiple references.</value>
+  </data>
+  <data name="MatchOpenWardrobe" xml:space="preserve">
+    <value>Open my wardrobe</value>
+  </data>
 </root>
