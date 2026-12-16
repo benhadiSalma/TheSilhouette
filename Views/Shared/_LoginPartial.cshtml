@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @using TheSilhouette.Models
 
 @inject SignInManager<ApplicationUser> SignInManager
@@ -15,7 +15,7 @@
            asp-area="Identity"
            asp-page="/Account/Manage/Index">
 
-            Hallo, @(currentUser?.FirstName ?? User.Identity?.Name)!
+            @T["HelloUser", currentUser?.FirstName ?? User.Identity?.Name ?? string.Empty]
 
         </a>
     </li>
@@ -30,7 +30,7 @@
 
             <button type="submit"
                     class="nav-link btn btn-link text-dark">
-                Afmelden
+                @T["Logout"]
             </button>
 
         </form>
@@ -43,7 +43,7 @@ else
         <a class="nav-link text-dark"
            asp-area="Identity"
            asp-page="/Account/Register">
-            Registreren
+            @T["Register"]
         </a>
     </li>
 
@@ -51,7 +51,7 @@ else
         <a class="nav-link text-dark"
            asp-area="Identity"
            asp-page="/Account/Login">
-            Aanmelden
+            @T["Login"]
         </a>
     </li>
 }

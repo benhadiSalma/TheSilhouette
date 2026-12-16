@@ -13,6 +13,23 @@ public sealed class LocalizedUiMessagesFilter(
 {
     private static readonly Dictionary<string, string> MessageKeys = new(StringComparer.Ordinal)
     {
+            ["Aanmelden mislukt. Controleer je gegevens, bevestig je e-mailadres of probeer later opnieuw."] = "LoginFailed",
+            ["Registratie mislukt. Probeer opnieuw."] = "RegistrationFailed",
+            ["De bevestigingsmail kon niet worden verzonden. Vraag een nieuwe bevestigingsmail aan."] = "ConfirmationMailFailed",
+            ["De naam van een standaardcategorie kan niet worden gewijzigd."] = "StandardCategoryNameLocked",
+            ["De wijzigingen konden niet worden opgeslagen."] = "ChangesSaveError",
+            ["Een standaardcategorie kan niet worden verwijderd."] = "StandardCategoryDeleteLocked",
+            ["Deze categorie bevat nog kledingstukken."] = "CategoryContainsClothing",
+            ["De afbeelding mag maximaal 5 MB groot zijn."] = "ImageMaxSize",
+            ["Enkel JPG, JPEG en PNG zijn toegestaan."] = "ImageFormat",
+            ["De afbeelding is te groot."] = "ImageTooLarge",
+            ["Het bestand is geen geldige afbeelding."] = "InvalidImage",
+            ["Je kan je eigen rechten niet aanpassen."] = "OwnRightsLocked",
+            ["De wijziging kon niet worden opgeslagen."] = "UserChangeFailed",
+            ["De beveiligingsgegevens konden niet worden bijgewerkt."] = "SecurityUpdateFailed",
+            ["Er is een fout opgetreden. Probeer opnieuw."] = "UserManagementError",
+            ["De gebruikersrol werd aangepast."] = "RoleUpdated",
+            ["Deze categorie bestaat niet."] = "CategoryUnavailable",
             ["Ongeldige inloggegevens."] = "InvalidLogin",
             ["Ongeldige aanmeldgegevens."] = "InvalidLogin",
             ["Ongeldige loginpoging."] = "InvalidLogin",
@@ -79,7 +96,7 @@ public sealed class LocalizedUiMessagesFilter(
                 }
             }
             var tempData = tempDataFactory.GetTempData(context.HttpContext);
-            foreach (var key in new[] { "ClothingSuccess", "ClothingError", "OutfitSuccess", "OutfitError", "CategorySuccess", "CategoryError", "UserSuccess", "UserError", "StatusMessage", "EmailError", "WelcomeMessage" })
+            foreach (var key in new[] { "ClothingSuccess", "ClothingError", "OutfitSuccess", "OutfitError", "CategorySuccess", "CategoryError", "UserSuccess", "UserError", "SuccessMessage", "ErrorMessage", "StatusMessage", "EmailError", "WelcomeMessage" })
             {
                 if (tempData.Peek(key) is string message)
                 {

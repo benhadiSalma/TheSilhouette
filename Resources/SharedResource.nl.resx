@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -873,4 +873,79 @@
   <data name="MatchOpenWardrobe" xml:space="preserve">
     <value>Open mijn dressing</value>
   </data>
+  <data name="SaveChanges" xml:space="preserve">
+        <value>Wijzigingen opslaan</value>
+    </data>
+  <data name="ProfileIntro" xml:space="preserve">
+        <value>Beheer je persoonlijke gegevens en instellingen.</value>
+    </data>
+  <data name="Verification" xml:space="preserve">
+        <value>Verificatie</value>
+    </data>
+  <data name="ChooseRole" xml:space="preserve">
+        <value>Kies een rol</value>
+    </data>
+  <data name="ConfirmBlockUser" xml:space="preserve">
+        <value>Ben je zeker dat je deze gebruiker wilt blokkeren?</value>
+    </data>
+  <data name="UnexpectedError" xml:space="preserve">
+        <value>Er is een onverwachte fout opgetreden.</value>
+    </data>
+  <data name="ErrorApology" xml:space="preserve">
+        <value>Onze excuses voor het ongemak.</value>
+    </data>
+  <data name="BackHome" xml:space="preserve">
+        <value>Terug naar home</value>
+    </data>
+  <data name="VisualShopping" xml:space="preserve">
+        <value>Visueel winkelen</value>
+    </data>
+  <data name="LoginFailed" xml:space="preserve">
+        <value>Aanmelden mislukt. Controleer je gegevens, bevestig je e-mailadres of probeer later opnieuw.</value>
+    </data>
+  <data name="RegistrationFailed" xml:space="preserve">
+        <value>Registratie mislukt. Probeer opnieuw.</value>
+    </data>
+  <data name="ConfirmationMailFailed" xml:space="preserve">
+        <value>De bevestigingsmail kon niet worden verzonden. Vraag een nieuwe bevestigingsmail aan.</value>
+    </data>
+  <data name="StandardCategoryNameLocked" xml:space="preserve">
+        <value>De naam van een standaardcategorie kan niet worden gewijzigd.</value>
+    </data>
+  <data name="ChangesSaveError" xml:space="preserve">
+        <value>De wijzigingen konden niet worden opgeslagen.</value>
+    </data>
+  <data name="StandardCategoryDeleteLocked" xml:space="preserve">
+        <value>Een standaardcategorie kan niet worden verwijderd.</value>
+    </data>
+  <data name="CategoryContainsClothing" xml:space="preserve">
+        <value>Deze categorie bevat nog kledingstukken.</value>
+    </data>
+  <data name="ImageMaxSize" xml:space="preserve">
+        <value>De afbeelding mag maximaal 5 MB groot zijn.</value>
+    </data>
+  <data name="ImageFormat" xml:space="preserve">
+        <value>Enkel JPG, JPEG en PNG zijn toegestaan.</value>
+    </data>
+  <data name="ImageTooLarge" xml:space="preserve">
+        <value>De afbeelding is te groot.</value>
+    </data>
+  <data name="InvalidImage" xml:space="preserve">
+        <value>Het bestand is geen geldige afbeelding.</value>
+    </data>
+  <data name="OwnRightsLocked" xml:space="preserve">
+        <value>Je kan je eigen rechten niet aanpassen.</value>
+    </data>
+  <data name="UserChangeFailed" xml:space="preserve">
+        <value>De wijziging kon niet worden opgeslagen.</value>
+    </data>
+  <data name="SecurityUpdateFailed" xml:space="preserve">
+        <value>De beveiligingsgegevens konden niet worden bijgewerkt.</value>
+    </data>
+  <data name="UserManagementError" xml:space="preserve">
+        <value>Er is een fout opgetreden. Probeer opnieuw.</value>
+    </data>
+  <data name="HelloUser" xml:space="preserve">
+        <value>Hallo, {0}!</value>
+    </data>
 </root>

@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -873,4 +873,79 @@
   <data name="MatchOpenWardrobe" xml:space="preserve">
     <value>Open my wardrobe</value>
   </data>
+  <data name="SaveChanges" xml:space="preserve">
+        <value>Save changes</value>
+    </data>
+  <data name="ProfileIntro" xml:space="preserve">
+        <value>Manage your personal information and settings.</value>
+    </data>
+  <data name="Verification" xml:space="preserve">
+        <value>Verification</value>
+    </data>
+  <data name="ChooseRole" xml:space="preserve">
+        <value>Choose a role</value>
+    </data>
+  <data name="ConfirmBlockUser" xml:space="preserve">
+        <value>Are you sure you want to block this user?</value>
+    </data>
+  <data name="UnexpectedError" xml:space="preserve">
+        <value>An unexpected error occurred.</value>
+    </data>
+  <data name="ErrorApology" xml:space="preserve">
+        <value>We apologize for the inconvenience.</value>
+    </data>
+  <data name="BackHome" xml:space="preserve">
+        <value>Back to home</value>
+    </data>
+  <data name="VisualShopping" xml:space="preserve">
+        <value>Visual shopping</value>
+    </data>
+  <data name="LoginFailed" xml:space="preserve">
+        <value>Sign-in failed. Check your credentials, confirm your email address or try again later.</value>
+    </data>
+  <data name="RegistrationFailed" xml:space="preserve">
+        <value>Registration failed. Please try again.</value>
+    </data>
+  <data name="ConfirmationMailFailed" xml:space="preserve">
+        <value>The confirmation email could not be sent. Request a new confirmation email.</value>
+    </data>
+  <data name="StandardCategoryNameLocked" xml:space="preserve">
+        <value>The name of a default category cannot be changed.</value>
+    </data>
+  <data name="ChangesSaveError" xml:space="preserve">
+        <value>The changes could not be saved.</value>
+    </data>
+  <data name="StandardCategoryDeleteLocked" xml:space="preserve">
+        <value>A default category cannot be deleted.</value>
+    </data>
+  <data name="CategoryContainsClothing" xml:space="preserve">
+        <value>This category still contains clothing items.</value>
+    </data>
+  <data name="ImageMaxSize" xml:space="preserve">
+        <value>The image must not exceed 5 MB.</value>
+    </data>
+  <data name="ImageFormat" xml:space="preserve">
+        <value>Only JPG, JPEG and PNG are allowed.</value>
+    </data>
+  <data name="ImageTooLarge" xml:space="preserve">
+        <value>The image is too large.</value>
+    </data>
+  <data name="InvalidImage" xml:space="preserve">
+        <value>The file is not a valid image.</value>
+    </data>
+  <data name="OwnRightsLocked" xml:space="preserve">
+        <value>You cannot change your own permissions.</value>
+    </data>
+  <data name="UserChangeFailed" xml:space="preserve">
+        <value>The change could not be saved.</value>
+    </data>
+  <data name="SecurityUpdateFailed" xml:space="preserve">
+        <value>The security information could not be updated.</value>
+    </data>
+  <data name="UserManagementError" xml:space="preserve">
+        <value>An error occurred. Please try again.</value>
+    </data>
+  <data name="HelloUser" xml:space="preserve">
+        <value>Hello, {0}!</value>
+    </data>
 </root>

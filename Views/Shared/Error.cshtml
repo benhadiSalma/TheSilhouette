@@ -1,18 +1,18 @@
-﻿@model TheSilhouette.Models.ErrorViewModel
+@model TheSilhouette.Models.ErrorViewModel
 
 @{
     Layout = null;
 }
 
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0" />
 
-    <title>Er is iets misgegaan - TheSilhouette</title>
+    <title>@T["ErrorTitle"] - TheSilhouette</title>
 
     <style>
         body {
@@ -78,26 +78,26 @@
 
         <div class="error-code">500</div>
 
-        <h1>Er is iets misgegaan</h1>
+        <h1>@T["ErrorTitle"]</h1>
 
         <p>
-            Er is een onverwachte fout opgetreden.
-            Probeer het later opnieuw.
+            @T["UnexpectedError"]
+            @T["ErrorHelp"]
         </p>
 
         <p>
-            Onze excuses voor het ongemak.
+            @T["ErrorApology"]
         </p>
 
         <a href="@Url.Action("Index", "Home", new { area = "" })"
            class="home-button">
-            Terug naar home
+            @T["BackHome"]
         </a>
 
         @if (Model.ShowRequestId)
         {
             <div class="reference">
-                Referentienummer: @Model.RequestId
+                @T["RequestId"]: @Model.RequestId
             </div>
         }
 

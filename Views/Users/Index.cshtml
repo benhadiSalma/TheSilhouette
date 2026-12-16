@@ -11,7 +11,7 @@
     <h1>@T["UserManagement"]</h1>
 
     <p class="text-muted">
-        Beheer de gebruikers en hun toegangsrechten.
+        @T["UsersIntro"]
     </p>
 
     @if (TempData["SuccessMessage"] != null)
@@ -37,7 +37,7 @@
                     <th>@T["Name"]</th>
                     <th>@T["Email"]</th>
                     <th>@T["Role"]</th>
-                    <th>Verificatie</th>
+                    <th>@T["Verification"]</th>
                     <th>@T["Status"]</th>
 
                     @if (isAdmin)
@@ -62,7 +62,7 @@
                             @foreach (var role in user.Roles)
                             {
                                 <span class="badge bg-secondary">
-                                    @role
+                                    @T[role + "Label"]
                                 </span>
                             }
                         </td>
@@ -122,19 +122,19 @@
                                                 required>
 
                                             <option value="">
-                                                Kies een rol
+                                                @T["ChooseRole"]
                                             </option>
 
                                             <option value="Admin">
-                                                Admin
+                                                @T["AdminLabel"]
                                             </option>
 
                                             <option value="Moderator">
-                                                Moderator
+                                                @T["ModeratorLabel"]
                                             </option>
 
                                             <option value="Member">
-                                                Member
+                                                @T["MemberLabel"]
                                             </option>
 
                                         </select>
@@ -165,7 +165,8 @@
                                     {
                                         <form asp-action="Block"
                                               method="post"
-                                              onsubmit="return confirm('Ben je zeker dat je deze gebruiker wilt blokkeren?');">
+                                              data-confirm-message="@T["ConfirmBlockUser"]"
+                                              onsubmit="return confirm(this.dataset.confirmMessage);">
 
                                             <input type="hidden"
                                                    name="id"

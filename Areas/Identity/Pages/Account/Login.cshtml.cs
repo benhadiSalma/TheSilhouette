@@ -36,15 +36,15 @@ namespace TheSilhouette.Areas.Identity.Pages.Account
         {
             [Required(ErrorMessage = "ValidationRequired")]
             [EmailAddress(ErrorMessage = "ValidationEmail")]
-            [Display(Name = "E-mailadres")]
+            [Display(Name = "Email")]
             public string Email { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "ValidationRequired")]
             [DataType(DataType.Password)]
-            [Display(Name = "Wachtwoord")]
+            [Display(Name = "Password")]
             public string Password { get; set; } = string.Empty;
 
-            [Display(Name = "Onthoud mij")]
+            [Display(Name = "RememberMe")]
             public bool RememberMe { get; set; }
         }
 

@@ -19,20 +19,19 @@
     }
 
     <p>
-        Je account werd aangemaakt.
-        Bevestig eerst je e-mailadres voordat je je aanmeldt.
+        <p>@T["ConfirmEmailHelp"]</p>
     </p>
 
     <a asp-area="Identity"
        asp-page="/Account/ResendEmailConfirmation"
        class="btn btn-outline-dark">
-        Bevestigingsmail opnieuw aanvragen
+        @T["ResendConfirmation"]
     </a>
 
     <a asp-area="Identity"
        asp-page="/Account/Login"
        class="btn btn-dark">
-        Naar aanmelden
+        @T["Login"]
     </a>
 
 </div>

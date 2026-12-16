@@ -9,21 +9,21 @@ namespace TheSilhouette.Models.ViewModels
 
         [Required(ErrorMessage = "ValidationRequired")]
         [StringLength(100, ErrorMessage = "ValidationLength")]
-        [Display(Name = "Naam")]
+        [Display(Name = "Name")]
         public string Name { get; set; } = string.Empty;
 
         [StringLength(500, ErrorMessage = "ValidationLength")]
-        [Display(Name = "Beschrijving")]
+        [Display(Name = "Description")]
         public string? Description { get; set; }
 
         [StringLength(100, ErrorMessage = "ValidationLength")]
-        [Display(Name = "Gelegenheid")]
+        [Display(Name = "Occasion")]
         public string? Occasion { get; set; }
 
-        [Display(Name = "Favoriet")]
+        [Display(Name = "FavoriteLabel")]
         public bool IsFavorite { get; set; }
 
-        [Display(Name = "Kledingstukken")]
+        [Display(Name = "SelectClothing")]
         public List<int> ClothingItemIds { get; set; } = new();
     }
 }

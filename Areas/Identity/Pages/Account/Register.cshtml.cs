@@ -41,35 +41,35 @@ namespace TheSilhouette.Areas.Identity.Pages.Account
         {
             [Required(ErrorMessage = "ValidationRequired")]
             [StringLength(50, ErrorMessage = "ValidationLength")]
-            [Display(Name = "Voornaam")]
+            [Display(Name = "FirstName")]
             public string FirstName { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "ValidationRequired")]
             [StringLength(50, ErrorMessage = "ValidationLength")]
-            [Display(Name = "Achternaam")]
+            [Display(Name = "LastName")]
             public string LastName { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "ValidationRequired")]
             [EmailAddress(ErrorMessage = "ValidationEmail")]
-            [Display(Name = "E-mailadres")]
+            [Display(Name = "Email")]
             public string Email { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "ValidationRequired")]
             [RegularExpression("^(nl|fr|en)$", ErrorMessage = "ValidationPattern")]
-            [Display(Name = "Voorkeurstaal")]
+            [Display(Name = "PreferredLanguage")]
             public string PreferredLanguage { get; set; } = "nl";
 
             [Required(ErrorMessage = "ValidationRequired")]
             [StringLength(100, MinimumLength = 8, ErrorMessage = "ValidationLength")]
             [DataType(DataType.Password)]
-            [Display(Name = "Wachtwoord")]
+            [Display(Name = "Password")]
             public string Password { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "ValidationRequired")]
             [DataType(DataType.Password)]
-            [Display(Name = "Bevestig wachtwoord")]
+            [Display(Name = "ConfirmPassword")]
             [Compare(nameof(Password),
-                ErrorMessage = "De wachtwoorden komen niet overeen.")]
+                ErrorMessage = "ValidationCompare")]
             public string ConfirmPassword { get; set; } = string.Empty;
         }
 

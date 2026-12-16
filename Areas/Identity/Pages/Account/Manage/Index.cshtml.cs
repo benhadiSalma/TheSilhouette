@@ -40,17 +40,17 @@ namespace TheSilhouette.Areas.Identity.Pages.Account.Manage
         {
             [Required(ErrorMessage = "ValidationRequired")]
             [StringLength(50, ErrorMessage = "ValidationLength")]
-            [Display(Name = "Voornaam")]
+            [Display(Name = "FirstName")]
             public string FirstName { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "ValidationRequired")]
             [StringLength(50, ErrorMessage = "ValidationLength")]
-            [Display(Name = "Achternaam")]
+            [Display(Name = "LastName")]
             public string LastName { get; set; } = string.Empty;
 
             [Required(ErrorMessage = "ValidationRequired")]
             [RegularExpression("^(nl|fr|en)$", ErrorMessage = "ValidationPattern")]
-            [Display(Name = "Voorkeurstaal")]
+            [Display(Name = "PreferredLanguage")]
             public string PreferredLanguage { get; set; } = "nl";
         }
 
@@ -133,7 +133,7 @@ namespace TheSilhouette.Areas.Identity.Pages.Account.Manage
                 "Een gebruikersprofiel werd bijgewerkt.");
 
             StatusMessage =
-                "Je profiel werd succesvol bijgewerkt.";
+                "ProfileSaved";
 
             return RedirectToPage();
         }
