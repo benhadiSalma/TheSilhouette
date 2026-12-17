@@ -1050,4 +1050,18 @@
   <data name="CategoryDescription.Sportkleding" xml:space="preserve"><value>Kleding voor sportactiviteiten.</value></data>
   <data name="CategoryDescription.Formele kleding" xml:space="preserve"><value>Kleding voor formele gelegenheden.</value></data>
   <data name="CategoryDescription.Hoofddeksels" xml:space="preserve"><value>Hoeden, petten en andere hoofddeksels.</value></data>
+  <data name="Style" xml:space="preserve"><value>Stijl</value></data>
+  <data name="SelectStyle" xml:space="preserve"><value>Geen stijl</value></data>
+  <data name="Style.Casual" xml:space="preserve"><value>Casual</value></data>
+  <data name="Style.Elegant" xml:space="preserve"><value>Elegant</value></data>
+  <data name="Style.Sportief" xml:space="preserve"><value>Sportief</value></data>
+  <data name="Style.Zakelijk" xml:space="preserve"><value>Zakelijk</value></data>
+  <data name="Style.Klassiek" xml:space="preserve"><value>Klassiek</value></data>
+  <data name="Style.Streetwear" xml:space="preserve"><value>Streetwear</value></data>
+  <data name="ClothingFavoriteAdded" xml:space="preserve"><value>Kledingstuk toegevoegd aan favorieten.</value></data>
+  <data name="ClothingFavoriteRemoved" xml:space="preserve"><value>Kledingstuk verwijderd uit favorieten.</value></data>
+  <data name="AccountDeleteConfirm" xml:space="preserve"><value>Account definitief verwijderen</value></data>
+  <data name="AccountDeleteWrongPassword" xml:space="preserve"><value>Het wachtwoord is onjuist.</value></data>
+  <data name="AccountDeleteFailed" xml:space="preserve"><value>Het account kon niet worden verwijderd. Probeer opnieuw.</value></data>
+  <data name="AccountDeleteWardrobeInfo" xml:space="preserve"><value>Ook al je kledingstukken, foto's en outfits worden verwijderd.</value></data>
 </root>

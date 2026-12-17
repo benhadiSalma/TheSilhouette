@@ -4,16 +4,33 @@ using System.Text.RegularExpressions;
 
 namespace TheSilhouette.Services;
 
+// Een kledingstuk uit de eigen kledingkast (enkel de nodige velden).
 public sealed record WardrobePiece(int Id, string Name, string Color, string Category, bool HasPhoto);
+
+// Een kledingstuk dat de AI op de inspiratiefoto herkende.
 public sealed record WardrobeReference(string? Name, string? Color, string? SearchQuery);
+
+// Een kandidaat uit de kledingkast; Similar = zelfde type én zelfde kleur.
 public sealed record WardrobeCandidate(WardrobePiece Piece, bool Similar);
+
+// Resultaat per herkend kledingstuk: status ("similar", "alternative",
+// "missing" of "unknown") en maximaal vier kandidaten.
 public sealed record WardrobeComparison(int Index, string Status, IReadOnlyList<WardrobeCandidate> Candidates);
 
-// Lokale, uitlegbare vergelijking. Geen externe API, beeldanalyse of kanspercentage.
+// Zelfontwikkeld matchingalgoritme (zie projectvoorstel 5.3).
+// Lokale, uitlegbare vergelijking op basis van kledingtype en kleur.
+// Geen externe API, beeldanalyse of kanspercentage.
 public static class LensWardrobeMatcher
 {
+    // Een kledingtype (bv. "jeans") met zijn groep (bv. "trousers")
+    // en de woorden in NL, FR en EN waaraan het herkend wordt.
     private sealed record Kind(string Id, string Group, string[] Words);
-    private static Kind K(string id, string group, string words) => new(id, group, words.Split('|'));
+
+    // Hulpfunctie om de tabel hieronder compact te noteren ("woord1|woord2|...").
+    private static Kind K(string id, string group, string words) =>
+        new(id, group, words.Split('|'));
+
+    // Woordenlijst van kledingtypes. Volgorde: specifiekere types eerst.
     private static readonly Kind[] Kinds = [
         K("tshirt", "tops", "t shirt|tshirt|tee shirt|tee|t-shirts|t shirts"),
         K("blouse", "tops", "blouse|blouses|chemise|chemises|shirt|shirts|hemd|hemden|overhemd|overhemden"),
@@ -44,6 +61,7 @@ public static class LensWardrobeMatcher
         K("suit", "formal", "suit|costume|kostuum|pak"),
         K("sportswear", "sports", "sportswear|activewear|sportkleding|vetement de sport")
     ];
+    // Woordenlijst van kleuren in NL, FR en EN.
     private static readonly (string Id, string[] Words)[] Colors = [
         ("black", "black|noir|noire|zwart|zwarte".Split('|')),
         ("white", "white|blanc|blanche|wit|witte".Split('|')),
@@ -64,26 +82,53 @@ public static class LensWardrobeMatcher
         ("gold", "gold|goud|dore|doree".Split('|')),
         ("silver", "silver|zilver|argente|argentee".Split('|'))
     ];
+    // Maakt een tekst vergelijkbaar: accenten weg, kleine letters,
+    // leestekens vervangen door spaties en een spatie vooraan en achteraan.
+    // Voorbeeld: "Blazer Beige-Crème" wordt " blazer beige creme ".
     private static string Normalize(string? value)
     {
         var text = (value ?? "").Normalize(NormalizationForm.FormD);
-        var plain = new string(text.Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark).ToArray()).ToLowerInvariant();
+
+        var plain = new string(text
+                .Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
+                .ToArray())
+            .ToLowerInvariant();
+
         return " " + Regex.Replace(plain, @"[^\p{L}\p{N}]+", " ").Trim() + " ";
     }
-    private static bool Has(string normalized, string word) => normalized.Contains(" " + word + " ", StringComparison.Ordinal);
+
+    // Controleert of een volledig woord in de genormaliseerde tekst voorkomt.
+    private static bool Has(string normalized, string word) =>
+        normalized.Contains(" " + word + " ", StringComparison.Ordinal);
+
+    // Zoekt het kledingtype dat in een tekst vermeld wordt.
     private static Kind? FindKind(string? value)
     {
         var s = Normalize(value);
+
         // Langere termen eerst, zodat bijvoorbeeld 'suit jacket' niet als pak telt.
-        return Kinds.SelectMany(k => k.Words.Select(w => (Kind: k, Word: w)))
-            .Where(x => Has(s, x.Word)).OrderByDescending(x => x.Word.Length).Select(x => x.Kind).FirstOrDefault();
+        return Kinds
+            .SelectMany(k => k.Words.Select(w => (Kind: k, Word: w)))
+            .Where(x => Has(s, x.Word))
+            .OrderByDescending(x => x.Word.Length)
+            .Select(x => x.Kind)
+            .FirstOrDefault();
     }
+
+    // Zoekt alle kleuren die in een tekst vermeld worden.
     private static HashSet<string> FindColors(string? value)
     {
         var s = Normalize(value);
         var result = new HashSet<string>();
+
         foreach (var (id, words) in Colors)
-            if (words.Any(w => Has(s, w))) result.Add(id);
+        {
+            if (words.Any(w => Has(s, w)))
+            {
+                result.Add(id);
+            }
+        }
+
         // Een specifieke tint heeft voorrang op het algemenere kleurwoord.
         if (result.Contains("navy")) result.Remove("blue");
         if (result.Contains("burgundy")) result.Remove("red");
@@ -91,6 +136,7 @@ public static class LensWardrobeMatcher
         if (result.Contains("cream")) result.Remove("white");
         return result;
     }
+    // Koppelt een categorie uit de databank aan een groep van kledingtypes.
     private static string? CategoryGroup(string? value) => Normalize(value).Trim() switch
     {
         "tops" => "tops", "broeken" => "trousers", "jurken" => "dresses", "rokken" => "skirts",
@@ -98,27 +144,60 @@ public static class LensWardrobeMatcher
         "accessoires" => "accessories", "sportkleding" => "sports", "formele kleding" => "formal", "hoofddeksels" => "headwear",
         _ => FindKind(value)?.Group
     };
-    public static WardrobeComparison Compare(int index, WardrobeReference reference, IReadOnlyList<WardrobePiece> wardrobe)
+    // Vergelijkt één herkend kledingstuk met de volledige kledingkast.
+    // Score (rank): 3 = zelfde type en kleur, 2 = zelfde type,
+    // 1 = zelfde groep (bv. een andere broek).
+    public static WardrobeComparison Compare(
+        int index,
+        WardrobeReference reference,
+        IReadOnlyList<WardrobePiece> wardrobe)
     {
         // De Engelse zoekterm van Gemini helpt ook wanneer de naam in een andere taal staat.
         var kind = FindKind(reference.SearchQuery) ?? FindKind(reference.Name);
         var colors = FindColors(reference.Color);
-        if (kind is null) return new(index, "unknown", []);
+
+        // Onbekend type: geen vergelijking mogelijk.
+        if (kind is null)
+        {
+            return new(index, "unknown", []);
+        }
+
         var matches = new List<(WardrobeCandidate Candidate, int Rank)>();
+
         foreach (var item in wardrobe)
         {
+            // Type van het eigen kledingstuk, anders de groep van de categorie.
             var ownKind = FindKind(item.Name);
             var group = ownKind?.Group ?? CategoryGroup(item.Category);
-            if (group != kind.Group) continue;
+
+            // Enkel kledingstukken uit dezelfde groep komen in aanmerking.
+            if (group != kind.Group)
+            {
+                continue;
+            }
+
             var ownColors = FindColors(item.Color);
             var sameColor = colors.Count > 0 && colors.Overlaps(ownColors);
             var sameType = ownKind?.Id == kind.Id;
             var similar = sameType && sameColor;
             var rank = similar ? 3 : sameType ? 2 : 1;
+
             matches.Add((new(item, similar), rank));
         }
-        var candidates = matches.OrderByDescending(x => x.Rank).ThenBy(x => x.Candidate.Piece.Id)
-            .Take(4).Select(x => x.Candidate).ToArray();
-        return new(index, candidates.Any(c => c.Similar) ? "similar" : candidates.Length > 0 ? "alternative" : "missing", candidates);
+
+        // De vier beste kandidaten, gesorteerd op score.
+        var candidates = matches
+            .OrderByDescending(x => x.Rank)
+            .ThenBy(x => x.Candidate.Piece.Id)
+            .Take(4)
+            .Select(x => x.Candidate)
+            .ToArray();
+
+        // Status: gelijkaardig stuk gevonden, enkel alternatieven, of ontbrekend.
+        string status = candidates.Any(c => c.Similar)
+            ? "similar"
+            : candidates.Length > 0 ? "alternative" : "missing";
+
+        return new(index, status, candidates);
     }
 }

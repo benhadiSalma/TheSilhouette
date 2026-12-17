@@ -181,57 +181,57 @@ namespace TheSilhouette.Data
                 return;
             }
 
-            var admin = await userManager.FindByEmailAsync(email);
-
-            // Maakt de beheerder enkel aan als hij nog niet bestaat.
-            if (admin == null)
+            // Bestaat het account al, dan blijven de huidige rechten behouden.
+            // Zo krijgt een gedegradeerde of geblokkeerde gebruiker bij een
+            // herstart niet automatisch opnieuw de rol Admin.
+            if (await userManager.FindByEmailAsync(email) != null)
             {
-                admin = new ApplicationUser
-                {
-                    UserName = email,
-                    Email = email,
-                    FirstName = "Admin",
-                    LastName = "TheSilhouette",
-                    PreferredLanguage = "nl",
-                    EmailConfirmed = true,
-                    LockoutEnabled = true
-                };
-
-                var result = await userManager.CreateAsync(admin, password);
-
-                if (!result.Succeeded)
-                {
-                    var errors = string.Join(", ",
-                        result.Errors.Select(e => e.Description));
-
-                    logger.LogError(
-                        "Beheerder kon niet worden aangemaakt: {Errors}",
-                        errors);
-
-                    throw new InvalidOperationException(errors);
-                }
-
-                logger.LogInformation("Beheerdersaccount aangemaakt.");
+                logger.LogInformation(
+                    "Het beheerdersaccount bestaat al; de rollen blijven ongewijzigd.");
+                return;
             }
 
-            // Kent de rol Admin toe indien die nog ontbreekt.
-            if (!await userManager.IsInRoleAsync(admin, "Admin"))
+            var admin = new ApplicationUser
             {
-                var roleResult = await userManager
-                    .AddToRoleAsync(admin, "Admin");
+                UserName = email,
+                Email = email,
+                FirstName = "Admin",
+                LastName = "TheSilhouette",
+                PreferredLanguage = "nl",
+                EmailConfirmed = true,
+                LockoutEnabled = true
+            };
 
-                if (!roleResult.Succeeded)
-                {
-                    var errors = string.Join(", ",
-                        roleResult.Errors.Select(e => e.Description));
+            var result = await userManager.CreateAsync(admin, password);
 
-                    logger.LogError(
-                        "Rol Admin kon niet worden toegekend: {Errors}",
-                        errors);
+            if (!result.Succeeded)
+            {
+                var errors = string.Join(", ",
+                    result.Errors.Select(e => e.Description));
 
-                    throw new InvalidOperationException(errors);
-                }
+                logger.LogError(
+                    "Beheerder kon niet worden aangemaakt: {Errors}",
+                    errors);
+
+                throw new InvalidOperationException(errors);
             }
+
+            // De rol Admin wordt enkel toegekend aan het zonet aangemaakte account.
+            var roleResult = await userManager.AddToRoleAsync(admin, "Admin");
+
+            if (!roleResult.Succeeded)
+            {
+                var errors = string.Join(", ",
+                    roleResult.Errors.Select(e => e.Description));
+
+                logger.LogError(
+                    "Rol Admin kon niet worden toegekend: {Errors}",
+                    errors);
+
+                throw new InvalidOperationException(errors);
+            }
+
+            logger.LogInformation("Beheerdersaccount aangemaakt.");
         }
     }
 }

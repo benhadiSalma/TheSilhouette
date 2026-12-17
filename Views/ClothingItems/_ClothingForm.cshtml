@@ -26,6 +26,16 @@
         <option value="Herfst">@T["Season.Herfst"]</option>
         <option value="Winter">@T["Season.Winter"]</option>
     </select><span asp-validation-for="Season" class="text-danger"></span></div>
+    <div class="col-md-6 mb-3"><label asp-for="Style" class="form-label">@T["Style"]</label><select asp-for="Style" class="form-select">
+        <option value="">@T["SelectStyle"]</option>
+        <option value="Casual">@T["Style.Casual"]</option>
+        <option value="Elegant">@T["Style.Elegant"]</option>
+        <option value="Sportief">@T["Style.Sportief"]</option>
+        <option value="Zakelijk">@T["Style.Zakelijk"]</option>
+        <option value="Klassiek">@T["Style.Klassiek"]</option>
+        <option value="Streetwear">@T["Style.Streetwear"]</option>
+    </select><span asp-validation-for="Style" class="text-danger"></span></div>
+    <div class="col-md-6 mb-3 d-flex align-items-end"><div class="form-check"><input asp-for="IsFavorite" class="form-check-input" /><label asp-for="IsFavorite" class="form-check-label">@T["FavoriteLabel"]</label></div></div>
 </div>
 <div class="mb-3"><label asp-for="Image" class="form-label">@T["Photo"]</label><input asp-for="Image" type="file" accept=".jpg,.jpeg,.png" class="form-control" /><small class="text-muted">@T["PhotoUploadHelp"]</small><span asp-validation-for="Image" class="text-danger"></span>
     @if (Model.Id != 0) { <div class="form-text">@T["PhotoKeepHelp"]</div> }

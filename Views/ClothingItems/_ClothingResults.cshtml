@@ -25,7 +25,7 @@ else
             </a>
             <div class="ts-piece-plaque"><h2><a asp-action="Details" asp-route-id="@item.Id">@item.Name</a></h2><span>@T.TranslateValue("Category", item.Category?.Name) · @item.Color</span></div>
             <div class="ts-piece-info"><span>@(string.IsNullOrWhiteSpace(item.Brand) ? "—" : item.Brand)</span><span class="ts-season-tag">@T.TranslateValue("Season", item.Season)</span></div>
-            <div class="ts-piece-actions"><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">@T["Edit"]</a><a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a></div>
+            <div class="ts-piece-actions"><form asp-action="ToggleFavorite" asp-route-id="@item.Id" method="post" data-ajax-favorite="true" class="d-inline"><button type="submit" class="btn btn-sm @(item.IsFavorite ? "btn-danger" : "btn-outline-danger")" aria-label="@T["ToggleFavorite"]" aria-pressed="@(item.IsFavorite ? "true" : "false")">@(item.IsFavorite ? "♥" : "♡")</button></form><a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">@T["Edit"]</a><a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a></div>
         </article>
     }
     </div>

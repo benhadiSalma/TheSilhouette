@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const results = document.getElementById("wardrobeResults");
     const status = document.getElementById("wardrobeStatus");
     const reset = document.getElementById("wardrobeReset");
+    const favorites = document.getElementById("wardrobeFavorites");
     if (!form || !search || !category || !results || !status || !reset) return;
     // Verberg de zoekknop alleen wanneer JavaScript actief is.
     form.querySelector("button[type=submit]")?.classList.add("d-none");
@@ -17,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const parameters = new URLSearchParams();
         if (search.value.trim()) parameters.set("search", search.value.trim());
         if (category.value) parameters.set("categoryId", category.value);
+        if (favorites?.checked) parameters.set("favoritesOnly", "true");
         url.search = parameters.toString();
         try {
             const response = await fetch(url, { method: "GET", headers: { "X-Requested-With": "XMLHttpRequest" }, credentials: "same-origin", cache: "no-store", signal: controller.signal });
@@ -46,6 +48,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     search.addEventListener("input", () => scheduleSearch(350));
     category.addEventListener("change", () => scheduleSearch());
+    favorites?.addEventListener("change", () => scheduleSearch());
     form.addEventListener("submit", event => { event.preventDefault(); scheduleSearch(); });
-    reset.addEventListener("click", event => { event.preventDefault(); search.value = ""; category.value = ""; scheduleSearch(); });
+    reset.addEventListener("click", event => { event.preventDefault(); search.value = ""; category.value = ""; if (favorites) favorites.checked = false; scheduleSearch(); });
+    // Wijzigt de favorietenstatus via AJAX; het antiforgery-token zit in FormData.
+    document.addEventListener("submit", async event => {
+        const favoriteForm = event.target;
+        if (!(favoriteForm instanceof HTMLFormElement) || !favoriteForm.matches("[data-ajax-favorite]")) return;
+        event.preventDefault();
+        const button = favoriteForm.querySelector("button[type='submit']");
+        if (!button || button.disabled) return;
+        button.disabled = true;
+        try {
+            const response = await fetch(favoriteForm.action, { method: "POST", headers: { "X-Requested-With": "XMLHttpRequest", "Accept": "application/json" }, credentials: "same-origin", body: new FormData(favoriteForm) });
+            if (response.redirected) { window.location.assign(response.url); return; }
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
+            button.textContent = data.isFavorite ? "♥" : "♡";
+            button.classList.toggle("btn-danger", data.isFavorite);
+            button.classList.toggle("btn-outline-danger", !data.isFavorite);
+            button.setAttribute("aria-pressed", String(data.isFavorite));
+            status.textContent = data.message;
+            // Herlaadt de lijst wanneer enkel favorieten getoond worden.
+            if (favorites?.checked && !data.isFavorite) scheduleSearch();
+        } catch (error) {
+            status.textContent = status.dataset.error;
+            console.error("Fout bij favorieten:", error);
+        } finally {
+            button.disabled = false;
+        }
+    });
 });

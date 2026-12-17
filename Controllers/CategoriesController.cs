@@ -13,7 +13,8 @@ namespace TheSilhouette.Controllers
         private readonly ILogger<CategoriesController> _logger;
 
         // Beschermt de standaardcategorieën uit de databankseeding.
-        private static readonly HashSet<string> DefaultCategories =
+        // Internal zodat de API dezelfde regels kan gebruiken.
+        internal static readonly HashSet<string> DefaultCategories =
             new(StringComparer.OrdinalIgnoreCase)
             {
                 "Tops",

@@ -1,0 +1,36 @@
+@page
+@model TheSilhouette.Areas.Identity.Pages.Account.Manage.DeletePersonalDataModel
+@{
+    ViewData["Title"] = T["AccountDataDelete"].Value;
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+@* Vertaalde bevestigingspagina om het eigen account te verwijderen. *@
+<div class="container mt-4">
+    <h1>@T["AccountDataDelete"]</h1>
+
+    <div class="alert alert-danger" role="alert">
+        <p class="mb-1">@T["AccountDataDeleteWarning"]</p>
+        <p class="mb-0">@T["AccountDeleteWardrobeInfo"]</p>
+    </div>
+
+    <form method="post" class="col-md-6">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        @if (Model.RequirePassword)
+        {
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label">@T["Password"]</label>
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+        }
+
+        <button type="submit" class="btn btn-danger">@T["AccountDeleteConfirm"]</button>
+        <a asp-page="./PersonalData" class="btn btn-outline-secondary">@T["Cancel"]</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

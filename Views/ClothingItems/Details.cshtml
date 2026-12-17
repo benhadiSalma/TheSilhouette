@@ -17,6 +17,8 @@
                 <dt class="col-sm-4">@T["Brand"]</dt><dd class="col-sm-8">@Model.Brand</dd>
                 <dt class="col-sm-4">@T["Size"]</dt><dd class="col-sm-8">@Model.Size</dd>
                 <dt class="col-sm-4">@T["Season"]</dt><dd class="col-sm-8">@T.TranslateValue("Season", Model.Season)</dd>
+                <dt class="col-sm-4">@T["Style"]</dt><dd class="col-sm-8">@(string.IsNullOrEmpty(Model.Style) ? "—" : T.TranslateValue("Style", Model.Style))</dd>
+                <dt class="col-sm-4">@T["Favorites"]</dt><dd class="col-sm-8">@(Model.IsFavorite ? "♥" : "—")</dd>
                 <dt class="col-sm-4">@T["CreatedAt"]</dt><dd class="col-sm-8">@Model.CreatedAt.ToString("d")</dd>
             </dl>
             <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-dark">@T["Edit"]</a>

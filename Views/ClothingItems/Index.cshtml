@@ -26,8 +26,9 @@
     <div class="alert alert-danger" role="alert">@error</div>
 }
     <form id="wardrobeFilter" asp-action="Index" method="get" class="ts-collection-filter row g-2">
-        <div class="col-md-5"><input type="search" id="wardrobeSearch" name="search" value="@ViewBag.Search" class="form-control" aria-label="@T["Search"]" placeholder="@T["SearchClothing"]" /></div>
-        <div class="col-md-4"><select id="wardrobeCategory" name="categoryId" asp-items="localizedCategories" aria-label="@T["Category"]" class="form-select"><option value="">@T["AllCategories"]</option></select></div>
+        <div class="col-md-4"><input type="search" id="wardrobeSearch" name="search" value="@ViewBag.Search" class="form-control" aria-label="@T["Search"]" placeholder="@T["SearchClothing"]" /></div>
+        <div class="col-md-3"><select id="wardrobeCategory" name="categoryId" asp-items="localizedCategories" aria-label="@T["Category"]" class="form-select"><option value="">@T["AllCategories"]</option></select></div>
+        <div class="col-md-2 d-flex align-items-center"><div class="form-check"><input type="checkbox" id="wardrobeFavorites" name="favoritesOnly" value="true" class="form-check-input" checked="@((ViewBag.FavoritesOnly as bool?) == true)" /><label for="wardrobeFavorites" class="form-check-label">@T["FavoritesOnly"]</label></div></div>
         <div class="col-md-3 ts-filter-actions"><button type="submit" class="btn btn-dark">@T["Search"]</button> <a id="wardrobeReset" asp-action="Index" class="btn btn-outline-secondary">@T["Reset"]</a></div>
     </form>
     <div class="ts-collection-tools">
