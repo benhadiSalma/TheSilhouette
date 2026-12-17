@@ -1,53 +1,85 @@
-# TheSilhouette — Controleplan en oplevering
+# Controleplan — TheSilhouette
 
-Stand: 15 december 2026. Dit is een werkdocument voor de resterende controles, geen certificaat of officieel beoordelingsresultaat. De oorspronkelijke opdracht en rubric blijven leidend.
+**Stand:** 17 december 2026
+Werkdocument voor de tests vóór de oplevering. Vink een test pas aan nadat hij echt is uitgevoerd. Noteer geen wachtwoorden, tokens of privéfoto's.
 
-## Reeds gerapporteerd
+Zie ook: [AI-gebruik](AI-Gebruik.md) · [Bronnen](Bronnen.md) · [README](../README.md)
 
-- Eerdere builds, migraties, Identity-, CRUD- en API-tests: geslaagd volgens de ontwikkelaar; na de laatste wijzigingen is een regressietest nodig.
-- Fase 17.3: build en lokale start geslaagd.
-- Fase 18: ontwerp door de ontwikkelaar goedgekeurd; volledige regressiecheck niet afzonderlijk bevestigd.
-- Fase 19.1: werkelijke Gemini-analyse functioneerde volgens de ontwikkelaar.
-- Fase 19.2: positieve eerste functionele terugkoppeling; afzonderlijke filter-, fout- en taaltests nog niet allemaal geregistreerd.
-- Fase 19.3: installatie/build en functionele validatie nog te bevestigen.
-- Fase 20.1: wijzigingen voorbereid; lokale build en runtime-tests nog uit te voeren.
+---
 
-## Lokale controle (geen internet nodig bij geïnstalleerde dependencies)
+## 1. Build en databank
 
-- [ ] `dotnet build --no-restore` slaagt.
-- [ ] SQL Server Express draait; lokale databank bereikbaar.
-- [ ] `dotnet run --no-build --no-restore --launch-profile https --urls "https://localhost:7002"` start.
-- [ ] `curl.exe -k -s -D - -o NUL https://localhost:7002/` toont `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer` en CSP `frame-ancestors 'none'` (testoptie -k uitsluitend voor lokale ontwikkelcertificaten).
-- [ ] Normale pagina's en foutpagina's blijven werken; CSS, JavaScript en afbeeldingen laden.
-- [ ] Register/login/logout, profiel, rollen, lockout en e-mailbevestiging opnieuw controleren (e-mail vereist internet).
-- [ ] Categorieën, kleding en outfits: CRUD, validatie, filters, foto's en favorieten.
-- [ ] Gebruik twee eigen testaccounts: A mag kleding, foto's en outfits van B niet lezen/wijzigen/verwijderen; ook via API.
-- [ ] Member kan gebruikersbeheer of beheerdersacties niet uitvoeren; Moderator kan niet escaleren; Admin kan rollen en blokkeringen beheren volgens de regels.
-- [ ] POST zonder antiforgerytoken wordt geweigerd op MVC-acties die cookie-authenticatie gebruiken.
-- [ ] API zonder token geeft 401, onvoldoende rol 403 waar van toepassing; refresh, verlopen en geblokkeerde accounts testen.
-- [ ] AJAX op kledingoverzicht en outfitfavorieten, ook bij fouten.
-- [ ] NL/FR/EN op alle vereiste pagina's en validaties; vijf thema's; mobiel formaat.
-- [ ] Eigen middleware, foutafhandeling, asynchrone methodes, LINQ method/query syntax en DI kunnen toelichten.
-- [ ] Seeding op een afzonderlijke testdatabank: leeg, gedeeltelijk gevuld en herhaald. Verwijder hiervoor nooit de werkdatabank.
+- [x] `dotnet build` slaagt op de laatste commit.
+- [x] Migratie `AddClothingStyleAndFavorite` aangemaakt en toegepast.
+- [x] Azure SQL-databank aangemaakt; verbindingsgegevens enkel in User Secrets.
+- [x] `dotnet run` met Azure: migraties en seeding automatisch uitgevoerd.
+- [ ] Opnieuw starten: de seeding voegt geen dubbele rollen, categorieën of gebruikers toe.
+- [ ] Foutmelding met duidelijke log wanneer de databank niet bereikbaar is.
 
-## Lens (internet nodig voor Gemini en SerpApi)
+## 2. Identity en rollen
 
-- [ ] Analyse van kledingfoto; ongeldige bestanden, geweigerde toestemming, quota en providerfout.
-- [ ] Visueel zoeken en exacte beeldmatches; links, prijzen indien beschikbaar, sortering en filters.
-- [ ] Match My Wardrobe: eigen kleding, alternatieven, ontbrekende stukken; andere gebruikers niet zichtbaar.
-- [ ] Geen API-sleutels in browser, GitHub, loguitvoer of foutmelding; geen foto-inhoud in applicatielogs.
-- [ ] Na uitschakelen van redirects blijft de echte Gemini-aanroep werken.
+- [ ] Registratie → bevestigingsmail ontvangen → account bevestigd → login.
+- [ ] Login zonder bevestigd e-mailadres wordt geweigerd.
+- [ ] Nieuwe gebruiker krijgt automatisch de rol Member.
+- [ ] Profiel: voornaam, achternaam en voorkeurstaal wijzigen.
+- [ ] Download van persoonsgegevens bevat voornaam, achternaam, taal en registratiedatum.
+- [ ] Account met kleding en outfits verwijderen: geen fout, gegevens en foto's verwijderd.
+- [ ] Beheerder uit `AdminSeed` kan aanmelden en ziet Gebruikersbeheer.
+- [ ] Member ziet het gebruikersbeheer niet in het menu en krijgt geen toegang via de URL.
+- [ ] Moderator ziet de gebruikerslijst maar kan geen rollen wijzigen.
+- [ ] Admin kent een rol toe en neemt een rol af.
+- [ ] Admin blokkeert een gebruiker → die kan niet meer aanmelden; deblokkeren → wel.
 
-## Oplevering
+## 3. Kledingkast, outfits en categorieën
 
-- [ ] Publiek bereikbare SQL Server/MySQL conform opdracht; productieverbindingsgegevens buiten Git; TLS en beperkte DB-rechten.
-- [ ] Hosting, HTTPS/HSTS, persistentie van Data Protection-sleutels en uploadbestanden, productiegeheimen en demo-seeding uit.
-- [ ] Productiequotum, monitoring en privacyvoorwaarden van de externe AI-diensten controleren.
-- [ ] Volledige CSP (scripts/styles/afbeeldingen) afzonderlijk testen; huidige CSP beperkt alleen framing.
-- [ ] MAUI-client met authenticatie, veilige tokenopslag, refresh en REST-API; testen op doelplatform.
-- [ ] Git-status en staged diff lokaal nakijken; geheimen ook in de bestaande Git-geschiedenis controleren. Een patrooncontrole is niet volledig.
-- [ ] README, AI-Gebruik.md, Bronnen.md, demo en mondelinge verdediging afronden.
+- [ ] Kledingstuk toevoegen met foto, categorie, kleur, seizoen en stijl.
+- [ ] Alleen de naam van een favoriet kledingstuk wijzigen: stijl en favoriet blijven behouden.
+- [ ] Hartjesknop (AJAX) wijzigt de favorietenstatus zonder herladen.
+- [ ] Filter “alleen favorieten”, zoeken en categoriefilter (AJAX).
+- [ ] Kledingstuk wijzigen en verwijderen; foto wordt mee verwijderd.
+- [ ] Outfit samenstellen, wijzigen, als favoriet markeren (AJAX) en verwijderen.
+- [ ] Categorie aanmaken en wijzigen als Moderator; verwijderen enkel als Admin.
+- [ ] Standaardcategorie: naam niet wijzigbaar en niet verwijderbaar.
+- [ ] Validatiefouten verschijnen bij lege of te lange velden.
+- [ ] Twee testgebruikers: A ziet de kleding, foto's en outfits van B niet (ook niet via de URL).
 
-## Bewijsregistratie
+## 4. REST API
 
-Noteer per uitgevoerde test datum, omgeving, invoer, verwacht resultaat, werkelijk resultaat en status. Geen tokens, echte wachtwoorden of privéfoto's opnemen. Markeer alleen tests die werkelijk uitgevoerd zijn.
+- [ ] `POST /api/auth/register` en `POST /api/auth/login` geven het verwachte resultaat.
+- [ ] Zonder token: 401.
+- [ ] `POST /api/auth/refresh` geeft nieuwe tokens.
+- [ ] Kleding-CRUD, filter `favoritesOnly` en `PATCH /api/clothing/{id}/favorite`.
+- [ ] Outfit-CRUD en favorieten.
+- [ ] Categorieën: Member krijgt 403 bij POST; Moderator 201; Moderator 403 bij DELETE; Admin 204.
+- [ ] Geblokkeerde gebruiker: geen toegang meer met een bestaande token na refresh.
+
+## 5. Meertaligheid en interface
+
+- [ ] Taalwissel NL / FR / EN op elke pagina, inclusief account, privacy en verwijderen van een account.
+- [ ] Categorienamen, categoriebeschrijvingen, seizoenen en stijlen vertaald.
+- [ ] Validatiemeldingen en Identity-foutmeldingen vertaald.
+- [ ] Vijf thema's en mobiele weergave.
+
+## 6. Silhouette Lens (internet nodig)
+
+- [ ] Analyse van een kledingfoto; ongeldig bestand en geweigerde toestemming geven een melding.
+- [ ] Visual Shopping: visuele en exacte overeenkomsten met echte links.
+- [ ] Match My Wardrobe toont enkel eigen kleding.
+- [ ] Zonder API-sleutel toont Lens een melding en blijft de rest werken.
+
+## 7. Oplevering
+
+- [x] GitHub-repository publiek.
+- [x] README ingevuld.
+- [x] AI-gebruik bijgewerkt tot en met fase 21.
+- [ ] Geen geheimen in de repository (`git grep` op wachtwoorden en sleutels).
+- [ ] Demo van 5 minuten ingeoefend.
+- [ ] Op de dag van de verdediging: IP-adres van de school toegevoegd aan de Azure-firewall en `dotnet run` vooraf getest.
+
+## 8. Testregistratie
+
+| Datum | Test | Verwacht | Resultaat | Status |
+| --- | --- | --- | --- | --- |
+| 17/12/2026 | `dotnet build` na fase 21 | Build slaagt | Build succeeded | ✅ |
+| 17/12/2026 | `dotnet run` met Azure SQL | Tabellen en seeding aangemaakt | Applicatie gestart | ✅ |
+| | | | | |

@@ -2,9 +2,9 @@
 
 **Student:** Salma Benhadi  
 **Project:** TheSilhouette — ASP.NET Core MVC (.NET 11)  
-**Stand:** 15 december 2026, tot en met fase 19.3 (teststatus nog aan te vullen)
+**Stand:** 17 december 2026, tot en met fase 21
 
-[AI-gebruik en ontwikkellogboek](AI-Gebruik.md)
+[AI-gebruik en ontwikkellogboek](AI-Gebruik.md) · [Controleplan](Controleplan.md) · [README](../README.md)
 
 ## 1. Bronverantwoording
 
@@ -148,13 +148,17 @@ SerpApi is een externe aanbieder die Google Lens-resultaten toegankelijk maakt. 
 | [Microsoft Learn — Expand-Archive](https://learn.microsoft.com/powershell/module/microsoft.powershell.archive/expand-archive) | Uitpakken van installatiepakketten buiten de projectmap. |
 | [Microsoft Learn — .NET MAUI](https://learn.microsoft.com/dotnet/maui/) | Naslag voor de nog te ontwikkelen mobiele client. |
 
-## 11. AI-bron
+## 11. AI-bronnen
 
-**ChatGPT — OpenAI:** https://chatgpt.com/
+**ChatGPT — OpenAI:** https://chatgpt.com/ (fasen 1 – 20.3)
 
 Gebruikt voor projectplanning, codegeneratie, debugondersteuning, Razor/CSS/SVG/JavaScript-ontwerp, installatiepakketten, technische bronselectie en documentatie. De prompts, AI-bijdragen, eigen keuzes en teststatus per fase staan in [AI-Gebruik.md](AI-Gebruik.md).
 
-ChatGPT is geen vervanging voor de officiële technische documentatie, de feitelijke lokale testresultaten of de beoordelingscriteria. De twee AI-/zoekdiensten in de werkende applicatie zijn afzonderlijke diensten: Gemini voor beeldherkenning en SerpApi voor Google Lens-zoekresultaten.
+ChatGPT is geen vervanging voor de officiële technische documentatie, de feitelijke lokale testresultaten of de beoordelingscriteria. **Claude — Anthropic:** https://claude.ai/ (fase 21)
+
+Gebruikt voor de controle van het project tegen de opdracht en de rubric, foutcorrecties, de ontbrekende functionaliteit uit het projectvoorstel, Nederlandstalig commentaar in de Lens-code, de documentatie en de begeleiding bij de Azure SQL-databank. Details in [AI-Gebruik.md](AI-Gebruik.md), hoofdstuk 13.
+
+De twee AI-/zoekdiensten in de werkende applicatie zijn afzonderlijke diensten: Gemini voor beeldherkenning en SerpApi voor Google Lens-zoekresultaten.
 
 ## 12. Match My Wardrobe — fase 19.3
 
@@ -170,7 +174,7 @@ Aanvullende technische naslag voor de gebruikte implementatie (referentielinks; 
 
 De woordenlijst en rangschikking zijn een eigen projectimplementatie met AI-ondersteuning, geen externe kledingdatabase of wetenschappelijk gevalideerd beeldvergelijkingsmodel. Deze fase verbruikt geen bijkomende Gemini- of SerpApi-aanvragen.
 
-## Fase 20.1 — Beveiliging en lokale controle
+## 13. Fase 20.1 — Beveiliging en lokale controle
 
 - [OWASP HTTP Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html) — MIME-sniffing, framing en referrerbeleid; basis voor de middleware.
 - [Microsoft Learn — ASP.NET Core middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware) — plaatsing in de requestpipeline.
@@ -180,3 +184,16 @@ De woordenlijst en rangschikking zijn een eigen projectimplementatie met AI-onde
 - Eigen bestaande TheSilhouette-code uit fase 19.1–19.3 — referentie voor de configuratie en het controleplan.
 
 Geraadpleegd op 15 december 2026. ChatGPT hielp bij de implementatie en documentatie; zie AI-Gebruik.md.
+
+## 14. Fase 21 — Audit, correcties en publieke databank
+
+- [Microsoft Learn — Apply migrations at runtime](https://learn.microsoft.com/ef/core/managing-schemas/migrations/applying#apply-migrations-at-runtime) — `Database.MigrateAsync()` bij het opstarten.
+- [Microsoft Learn — Data seeding](https://learn.microsoft.com/ef/core/modeling/data-seeding) — seeding van rollen, categorieën en de beheerder.
+- [Microsoft Learn — Role-based authorization](https://learn.microsoft.com/aspnet/core/security/authorization/roles) — combinatie van `[Authorize(Policy)]` op de klasse en `[Authorize(Roles)]` op de methode.
+- [Microsoft Learn — Add, download and delete user data](https://learn.microsoft.com/aspnet/core/security/authentication/add-user-data) — `[PersonalData]` en de pagina's voor persoonsgegevens.
+- [Microsoft Learn — Cascade delete](https://learn.microsoft.com/ef/core/saving/cascade-delete) — `DeleteBehavior.Restrict` en het verwijderen van afhankelijke gegevens.
+- [Microsoft Learn — Azure SQL Database: single database quickstart](https://learn.microsoft.com/azure/azure-sql/database/single-database-create-quickstart) — aanmaken van de databank.
+- [Microsoft Learn — Azure SQL firewall rules](https://learn.microsoft.com/azure/azure-sql/database/firewall-configure) — toegang vanaf het IP-adres van de client.
+- [Microsoft Learn — Azure SQL Database free offer](https://learn.microsoft.com/azure/azure-sql/database/free-offer) — beperkingen van het gratis aanbod.
+
+Geraadpleegd op 17 december 2026. Claude hielp bij de implementatie en documentatie; zie AI-Gebruik.md.
