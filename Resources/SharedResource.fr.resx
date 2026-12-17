@@ -1038,4 +1038,16 @@
   <data name="Account2faResetApp" xml:space="preserve"><value>Réinitialiser l’application d’authentification</value></data>
   <data name="Account2faConsent" xml:space="preserve"><value>Acceptez d’abord la politique de cookies avant de configurer la double authentification.</value></data>
   <data name="Account2faMobileNotice" xml:space="preserve"><value>L’API mobile ne prend actuellement pas en charge la connexion avec la double authentification.</value></data>
+  <data name="CategoryDescription.Tops" xml:space="preserve"><value>T-shirts, chemisiers et autres hauts.</value></data>
+  <data name="CategoryDescription.Broeken" xml:space="preserve"><value>Jeans et autres pantalons.</value></data>
+  <data name="CategoryDescription.Jurken" xml:space="preserve"><value>Robes décontractées et élégantes.</value></data>
+  <data name="CategoryDescription.Rokken" xml:space="preserve"><value>Jupes courtes et longues.</value></data>
+  <data name="CategoryDescription.Jassen" xml:space="preserve"><value>Vestes et manteaux.</value></data>
+  <data name="CategoryDescription.Truien" xml:space="preserve"><value>Pulls et gilets.</value></data>
+  <data name="CategoryDescription.Schoenen" xml:space="preserve"><value>Baskets, bottes et autres chaussures.</value></data>
+  <data name="CategoryDescription.Tassen" xml:space="preserve"><value>Sacs à main et autres sacs.</value></data>
+  <data name="CategoryDescription.Accessoires" xml:space="preserve"><value>Bijoux, ceintures et écharpes.</value></data>
+  <data name="CategoryDescription.Sportkleding" xml:space="preserve"><value>Vêtements pour les activités sportives.</value></data>
+  <data name="CategoryDescription.Formele kleding" xml:space="preserve"><value>Vêtements pour les occasions formelles.</value></data>
+  <data name="CategoryDescription.Hoofddeksels" xml:space="preserve"><value>Chapeaux, casquettes et autres couvre-chefs.</value></data>
 </root>

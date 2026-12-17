@@ -24,7 +24,7 @@
         <div class="ts-drawer-grid">
         @foreach (var category in Model)
         {
-            <article class="ts-drawer"><a class="ts-drawer-front" asp-controller="ClothingItems" asp-action="Index" asp-route-categoryId="@category.Id"><span class="ts-drawer-handle" aria-hidden="true"></span><h2>@T.TranslateValue("Category", category.Name)</h2><span>@T["CollectionOpenCategory"] ↗</span></a><div class="ts-drawer-info"><p>@category.Description</p><div class="ts-piece-actions">
+            <article class="ts-drawer"><a class="ts-drawer-front" asp-controller="ClothingItems" asp-action="Index" asp-route-categoryId="@category.Id"><span class="ts-drawer-handle" aria-hidden="true"></span><h2>@T.TranslateValue("Category", category.Name)</h2><span>@T["CollectionOpenCategory"] ↗</span></a><div class="ts-drawer-info"><p>@T.TranslateDescription("CategoryDescription", category.Name, category.Description)</p><div class="ts-piece-actions">
                 <a asp-action="Details" asp-route-id="@category.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a>
                 @if (canEdit) { <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-outline-primary">@T["Edit"]</a> }
                 @if (canDelete && !standardNames.Contains(category.Name)) { <a asp-action="Delete" asp-route-id="@category.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a> }

@@ -1038,4 +1038,16 @@
   <data name="Account2faResetApp" xml:space="preserve"><value>Authenticator-app opnieuw instellen</value></data>
   <data name="Account2faConsent" xml:space="preserve"><value>Accepteer eerst het cookiebeleid voordat je tweestapsverificatie instelt.</value></data>
   <data name="Account2faMobileNotice" xml:space="preserve"><value>De mobiele API ondersteunt momenteel geen aanmelding met tweestapsverificatie.</value></data>
+  <data name="CategoryDescription.Tops" xml:space="preserve"><value>T-shirts, blouses en andere tops.</value></data>
+  <data name="CategoryDescription.Broeken" xml:space="preserve"><value>Jeans en andere broeken.</value></data>
+  <data name="CategoryDescription.Jurken" xml:space="preserve"><value>Casual en elegante jurken.</value></data>
+  <data name="CategoryDescription.Rokken" xml:space="preserve"><value>Korte en lange rokken.</value></data>
+  <data name="CategoryDescription.Jassen" xml:space="preserve"><value>Jassen en mantels.</value></data>
+  <data name="CategoryDescription.Truien" xml:space="preserve"><value>Truien en vesten.</value></data>
+  <data name="CategoryDescription.Schoenen" xml:space="preserve"><value>Sneakers, laarzen en andere schoenen.</value></data>
+  <data name="CategoryDescription.Tassen" xml:space="preserve"><value>Handtassen en andere tassen.</value></data>
+  <data name="CategoryDescription.Accessoires" xml:space="preserve"><value>Juwelen, riemen en sjaals.</value></data>
+  <data name="CategoryDescription.Sportkleding" xml:space="preserve"><value>Kleding voor sportactiviteiten.</value></data>
+  <data name="CategoryDescription.Formele kleding" xml:space="preserve"><value>Kleding voor formele gelegenheden.</value></data>
+  <data name="CategoryDescription.Hoofddeksels" xml:space="preserve"><value>Hoeden, petten en andere hoofddeksels.</value></data>
 </root>

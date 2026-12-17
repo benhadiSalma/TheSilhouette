@@ -21,5 +21,26 @@ namespace TheSilhouette
                 ? value
                 : translation.Value;
         }
+
+        // Vertaalt de beschrijving van een standaardwaarde (bv. een
+        // standaardcategorie) op basis van haar naam. Zonder vertaling
+        // wordt de beschrijving uit de databank getoond.
+        public static string? TranslateDescription(
+            this IStringLocalizer localizer,
+            string prefix,
+            string? name,
+            string? description)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return description;
+            }
+
+            var translation = localizer[$"{prefix}.{name}"];
+
+            return translation.ResourceNotFound
+                ? description
+                : translation.Value;
+        }
     }
 }

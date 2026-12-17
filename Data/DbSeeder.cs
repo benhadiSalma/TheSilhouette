@@ -9,11 +9,18 @@ namespace TheSilhouette.Data
     {
         public static async Task SeedAsync(IServiceProvider services)
         {
+            // Haalt de nodige services op via dependency injection.
             var context = services
                 .GetRequiredService<ApplicationDbContext>();
 
             var roleManager = services
                 .GetRequiredService<RoleManager<IdentityRole>>();
+
+            var userManager = services
+                .GetRequiredService<UserManager<ApplicationUser>>();
+
+            var configuration = services
+                .GetRequiredService<IConfiguration>();
 
             var logger = services
                 .GetRequiredService<ILoggerFactory>()
@@ -21,8 +28,13 @@ namespace TheSilhouette.Data
 
             logger.LogInformation("Databankseeding gestart.");
 
+            // Past ontbrekende migraties toe, zodat de applicatie
+            // ook op een lege databank correct opstart.
+            await context.Database.MigrateAsync();
+
             await SeedRolesAsync(roleManager, logger);
             await SeedCategoriesAsync(context, logger);
+            await SeedAdminAsync(userManager, configuration, logger);
 
             // Voegt optionele demogegevens toe in de ontwikkelomgeving.
             await DemoDataSeeder.SeedAsync(services);
@@ -147,6 +159,79 @@ namespace TheSilhouette.Data
             }
 
             await context.SaveChangesAsync();
+        }
+
+        // Maakt een beheerdersaccount aan op basis van de configuratie.
+        // E-mail en wachtwoord staan in User Secrets, nooit in GitHub.
+        private static async Task SeedAdminAsync(
+            UserManager<ApplicationUser> userManager,
+            IConfiguration configuration,
+            ILogger logger)
+        {
+            string? email = configuration["AdminSeed:Email"];
+            string? password = configuration["AdminSeed:Password"];
+
+            // Zonder configuratie wordt er geen beheerder aangemaakt.
+            if (string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(password))
+            {
+                logger.LogWarning(
+                    "Geen AdminSeed-gegevens gevonden. " +
+                    "Er wordt geen beheerder aangemaakt.");
+                return;
+            }
+
+            var admin = await userManager.FindByEmailAsync(email);
+
+            // Maakt de beheerder enkel aan als hij nog niet bestaat.
+            if (admin == null)
+            {
+                admin = new ApplicationUser
+                {
+                    UserName = email,
+                    Email = email,
+                    FirstName = "Admin",
+                    LastName = "TheSilhouette",
+                    PreferredLanguage = "nl",
+                    EmailConfirmed = true,
+                    LockoutEnabled = true
+                };
+
+                var result = await userManager.CreateAsync(admin, password);
+
+                if (!result.Succeeded)
+                {
+                    var errors = string.Join(", ",
+                        result.Errors.Select(e => e.Description));
+
+                    logger.LogError(
+                        "Beheerder kon niet worden aangemaakt: {Errors}",
+                        errors);
+
+                    throw new InvalidOperationException(errors);
+                }
+
+                logger.LogInformation("Beheerdersaccount aangemaakt.");
+            }
+
+            // Kent de rol Admin toe indien die nog ontbreekt.
+            if (!await userManager.IsInRoleAsync(admin, "Admin"))
+            {
+                var roleResult = await userManager
+                    .AddToRoleAsync(admin, "Admin");
+
+                if (!roleResult.Succeeded)
+                {
+                    var errors = string.Join(", ",
+                        roleResult.Errors.Select(e => e.Description));
+
+                    logger.LogError(
+                        "Rol Admin kon niet worden toegekend: {Errors}",
+                        errors);
+
+                    throw new InvalidOperationException(errors);
+                }
+            }
         }
     }
 }
