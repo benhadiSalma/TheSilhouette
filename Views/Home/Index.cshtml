@@ -17,54 +17,7 @@
     <header class="ts-gallery-header">
         <a class="ts-wordmark" asp-area="" asp-controller="Home" asp-action="Index">TheSilhouette<span>.</span></a>
         <nav class="ts-header-actions" aria-label="@T["GalleryNavigation"]">
-            <details class="ts-theme-control" hidden>
-                <summary class="ts-theme-trigger">
-                    <span class="ts-trigger-sample" aria-hidden="true"></span>
-                    <span class="ts-trigger-copy"><small>@T["GalleryAppearance"]</small><span data-ts-current-theme>Champagne</span></span>
-                    <svg class="ts-trigger-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-                </summary>
-                <div class="ts-theme-panel">
-                    <div class="ts-theme-panel-heading">
-                        <div><h2>@T["GalleryThemeTitle"]</h2><p>@T["GalleryThemeSubtitle"]</p></div>
-                        <button type="button" class="ts-theme-close" data-ts-theme-close aria-label="@T["GalleryThemeClose"]">×</button>
-                    </div>
-                    <div class="ts-theme-options" role="group" aria-label="@T["GalleryAppearance"]">
-                        <button type="button" class="ts-theme-option" data-ts-theme-value="champagne" aria-pressed="true">
-                            <span class="ts-material-sample" aria-hidden="true"><i></i><b></b><em></em><span></span></span>
-                            <span class="ts-material-copy"><strong data-ts-theme-name>Champagne</strong><small>@T["GalleryMaterialChampagne"]</small><span class="ts-material-colors" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-                            <span class="ts-option-mark" aria-hidden="true">✓</span>
-                        </button>
-                        <button type="button" class="ts-theme-option" data-ts-theme-value="onyx" aria-pressed="false">
-                            <span class="ts-material-sample" aria-hidden="true"><i></i><b></b><em></em><span></span></span>
-                            <span class="ts-material-copy"><strong data-ts-theme-name>Onyx</strong><small>@T["GalleryMaterialOnyx"]</small><span class="ts-material-colors" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-                            <span class="ts-option-mark" aria-hidden="true">✓</span>
-                        </button>
-                        <button type="button" class="ts-theme-option" data-ts-theme-value="bordeaux" aria-pressed="false">
-                            <span class="ts-material-sample" aria-hidden="true"><i></i><b></b><em></em><span></span></span>
-                            <span class="ts-material-copy"><strong data-ts-theme-name>Bordeaux</strong><small>@T["GalleryMaterialBordeaux"]</small><span class="ts-material-colors" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-                            <span class="ts-option-mark" aria-hidden="true">✓</span>
-                        </button>
-                        <button type="button" class="ts-theme-option" data-ts-theme-value="olive" aria-pressed="false">
-                            <span class="ts-material-sample" aria-hidden="true"><i></i><b></b><em></em><span></span></span>
-                            <span class="ts-material-copy"><strong data-ts-theme-name>Olive</strong><small>@T["GalleryMaterialOlive"]</small><span class="ts-material-colors" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-                            <span class="ts-option-mark" aria-hidden="true">✓</span>
-                        </button>
-                        <button type="button" class="ts-theme-option" data-ts-theme-value="rose" aria-pressed="false">
-                            <span class="ts-material-sample" aria-hidden="true"><i></i><b></b><em></em><span></span></span>
-                            <span class="ts-material-copy"><strong data-ts-theme-name>Rosé</strong><small>@T["GalleryMaterialRose"]</small><span class="ts-material-colors" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
-                            <span class="ts-option-mark" aria-hidden="true">✓</span>
-                        </button>
-                    </div>
-                </div>
-            </details>
-            <form class="ts-language" asp-area="" asp-controller="Language" asp-action="SetLanguage" method="post" asp-antiforgery="true">
-                <input type="hidden" name="returnUrl" value="@Url.Action("Index", "Home", new { area = "" })" />
-                <div class="ts-language-plate" role="group" aria-label="@T["Language"]">
-                    <button type="submit" name="culture" value="nl" aria-pressed="@(culture == "nl" ? "true" : "false")">NL</button>
-                    <button type="submit" name="culture" value="fr" aria-pressed="@(culture == "fr" ? "true" : "false")">FR</button>
-                    <button type="submit" name="culture" value="en" aria-pressed="@(culture == "en" ? "true" : "false")">EN</button>
-                </div>
-            </form>
+            <partial name="~/Views/Shared/_StudioControls.cshtml" />
             @if (signedIn)
             {
                 <a asp-area="Identity" asp-page="/Account/Manage/Index">@T["GalleryAccount"]</a>

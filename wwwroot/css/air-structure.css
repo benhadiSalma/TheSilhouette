@@ -20,11 +20,6 @@
 .ts-studio-signed .ts-location strong { color:var(--ts-ink); font-size:clamp(25px,2.4vw,36px); }
 .ts-studio-signed .ts-location .ts-location-ornament { left:3px; width:34px; height:34px; }
 .ts-studio-signed .ts-studio-topbar .ts-studio-controls { gap:12px; align-items:center; }
-.ts-studio-signed .ts-studio-topbar .ts-theme-trigger { min-height:54px; min-width:155px; padding:7px 11px; box-shadow:inset 0 0 0 2px var(--ts-studio-wood-dark),inset 0 0 0 3px #d4b481,0 3px 6px #0003; }
-.ts-studio-signed .ts-studio-topbar .ts-trigger-sample { width:32px; height:37px; }
-.ts-studio-signed .ts-studio-topbar .ts-trigger-sample::after { top:12px; left:12px; height:12px; }
-.ts-studio-signed .ts-studio-topbar .ts-language-plate { min-height:54px; padding:5px 0 5px 10px; background:none; border:0; border-left:1px solid var(--ts-studio-edge); border-radius:0; box-shadow:none; }
-.ts-studio-signed .ts-studio-topbar .ts-language-plate button { min-width:40px; min-height:40px; }
 .ts-studio-signed .ts-studio-topbar :is(button,summary,a):focus-visible { outline:2px solid var(--ts-ink); outline-offset:3px; }
 .ts-studio-signed .ts-studio-topbar .ts-theme-panel { right:0; top:calc(100% + 6px); }
 /* De kamer zelf blijft rijk gedetailleerd. Geef de inhoud voorrang. */
@@ -47,9 +42,6 @@
 @media (max-width:700px){
  .ts-studio-signed .ts-studio-topbar .ts-location { flex:1 1 100%; }
  .ts-studio-signed .ts-studio-topbar .ts-studio-controls { justify-content:space-between; width:100%; gap:8px; }
- .ts-studio-signed .ts-studio-topbar .ts-theme-trigger { min-width:0; min-height:52px; }
- .ts-studio-signed .ts-studio-topbar .ts-language-plate { min-height:52px; gap:5px; padding-left:7px; }
- .ts-studio-signed .ts-studio-topbar .ts-language-plate button { min-width:36px; min-height:36px; }
  .ts-studio-signed .ts-studio-topbar .ts-theme-panel { right:0; width:min(410px,calc(100vw - 26px)); }
  .ts-studio-signed .ts-salon.ts-salon--account { padding:15px 7px 22px; }
  .ts-studio-signed .ts-salon--account .ts-salon-mirror { padding:8px 8px 13px; }
@@ -57,5 +49,4 @@
 @media(max-width:390px){
  .ts-studio-signed .ts-studio-shell { padding:9px; }
  .ts-studio-signed .ts-studio-topbar .ts-studio-controls { flex-wrap:wrap; }
- .ts-studio-signed .ts-studio-topbar .ts-language-plate { padding-left:0; border-left:0; }
 }

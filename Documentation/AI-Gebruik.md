@@ -250,3 +250,9 @@ Ik heb Claude gevraagd mijn project te vergelijken met de opdracht, de rubric en
 Mijn belangrijkste bijdrage is het concept: een digitale dressing met een eigen visuele identiteit en praktische AI-functies. De vele ontwerpiteraties tonen dat ik voorstellen niet zomaar heb overgenomen. Bij technische fouten heb ik de terminaluitvoer gedeeld en de correcties lokaal toegepast.
 
 Omdat AI een groot deel van de code heeft opgesteld, bereid ik voor de mondelinge verdediging de volgende onderwerpen grondig voor: MVC, dependency injection, de EF-relaties en de seeding, Identity en de rollen, de eigenaarscontrole, de middleware, AJAX, de REST API met Bearer-tokens, de meertaligheid en de externe diensten.
+
+### Gedeelde taal- en themakiezer (ChatGPT)
+
+**Vraag (samengevat):** Maak de balk met de talen op de verschillende pagina’s visueel consistent.
+
+**Bijdrage:** ChatGPT hergebruikte de bestaande Razor-partial `_StudioControls` op de startpagina en bracht de knopstijlen samen in `gallery.css`. De gekozen taal wordt nog steeds via hetzelfde formulier opgeslagen. De kleuren volgen het actieve thema.
