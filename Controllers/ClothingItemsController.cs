@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Localization;
 using TheSilhouette.Data;
 using TheSilhouette.Models;
 using TheSilhouette.Models.ViewModels;
@@ -46,7 +47,7 @@ namespace TheSilhouette.Controllers
     NoStore = true,
     Location = ResponseCacheLocation.None)]
 public async Task<IActionResult> Index(
-    string? search, int? categoryId)
+    string? search, int? categoryId, bool favoritesOnly = false)
 {
     var query = OwnItems()
         .AsNoTracking()
@@ -70,6 +71,12 @@ public async Task<IActionResult> Index(
             c.CategoryId == categoryId.Value);
     }
 
+    // Toont enkel favoriete kledingstukken indien gevraagd.
+    if (favoritesOnly)
+    {
+        query = query.Where(c => c.IsFavorite);
+    }
+
     var items = await query
         .OrderByDescending(c => c.CreatedAt)
         .ToListAsync();
@@ -83,6 +90,7 @@ public async Task<IActionResult> Index(
     await LoadCategoriesAsync(categoryId);
 
     ViewBag.Search = search;
+    ViewBag.FavoritesOnly = favoritesOnly;
 
     return View(items);
 }
@@ -186,6 +194,8 @@ public async Task<IActionResult> Index(
                 Brand = item.Brand,
                 Size = item.Size,
                 Season = item.Season,
+                Style = item.Style,
+                IsFavorite = item.IsFavorite,
                 CategoryId = item.CategoryId
             };
 
@@ -269,6 +279,69 @@ public async Task<IActionResult> Index(
             return RedirectToAction(nameof(Index));
         }
 
+        // Wijzigt de favorietenstatus via AJAX of een gewone POST-aanvraag.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleFavorite(
+            int id,
+            [FromServices] IStringLocalizer<SharedResource> localizer)
+        {
+            bool isAjax =
+                Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+
+            // Enkel kleding van de aangemelde gebruiker.
+            var item = await OwnItems()
+                .FirstOrDefaultAsync(c => c.Id == id);
+
+            if (item == null)
+            {
+                return NotFound();
+            }
+
+            item.IsFavorite = !item.IsFavorite;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+
+                string message = item.IsFavorite
+                    ? localizer["ClothingFavoriteAdded"].Value
+                    : localizer["ClothingFavoriteRemoved"].Value;
+
+                _logger.LogInformation(
+                    "Favorietenstatus van kledingstuk {ItemId} gewijzigd.",
+                    item.Id);
+
+                if (isAjax)
+                {
+                    return Json(new
+                    {
+                        id = item.Id,
+                        isFavorite = item.IsFavorite,
+                        message
+                    });
+                }
+
+                TempData["ClothingSuccess"] = message;
+            }
+            catch (DbUpdateException ex)
+            {
+                _logger.LogError(
+                    ex, "De favorietenstatus kon niet worden aangepast.");
+
+                string message = localizer["FavoriteError"].Value;
+
+                if (isAjax)
+                {
+                    return StatusCode(500, new { message });
+                }
+
+                TempData["ClothingError"] = message;
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
         // Gedeelde logica voor het aanmaken en wijzigen.
         private async Task<IActionResult> SaveItemAsync(
             ClothingItemFormViewModel input,
@@ -319,6 +392,10 @@ public async Task<IActionResult> Index(
                 item.Brand = input.Brand?.Trim();
                 item.Size = input.Size?.Trim();
                 item.Season = input.Season;
+                item.Style = string.IsNullOrWhiteSpace(input.Style)
+                    ? null
+                    : input.Style;
+                item.IsFavorite = input.IsFavorite;
                 item.CategoryId = input.CategoryId;
 
                 if (newImage != null)

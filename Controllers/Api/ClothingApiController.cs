@@ -58,6 +58,8 @@ namespace TheSilhouette.Controllers.Api
                 Brand = item.Brand,
                 Size = item.Size,
                 Season = item.Season,
+                Style = item.Style,
+                IsFavorite = item.IsFavorite,
                 CategoryId = item.CategoryId,
                 CategoryName = categoryName,
                 CreatedAt = item.CreatedAt,
@@ -73,7 +75,7 @@ namespace TheSilhouette.Controllers.Api
         // GET: api/clothing
         [HttpGet]
         public async Task<IActionResult> GetAll(
-            string? search, int? categoryId)
+            string? search, int? categoryId, bool favoritesOnly = false)
         {
             var query = OwnItems()
                 .AsNoTracking()
@@ -95,6 +97,12 @@ namespace TheSilhouette.Controllers.Api
             {
                 query = query.Where(c =>
                     c.CategoryId == categoryId.Value);
+            }
+
+            // Filtert optioneel op favoriete kledingstukken.
+            if (favoritesOnly)
+            {
+                query = query.Where(c => c.IsFavorite);
             }
 
             var items = await query
@@ -228,6 +236,51 @@ namespace TheSilhouette.Controllers.Api
 
                 return Problem(
                     title: "De wijzigingen konden niet worden opgeslagen.",
+                    statusCode: 500);
+            }
+        }
+
+        // PATCH: api/clothing/1/favorite
+        // Wijzigt enkel de favorietenstatus van een eigen kledingstuk.
+        [HttpPatch("{id:int}/favorite")]
+        public async Task<IActionResult> SetFavorite(
+            int id, FavoriteInputDto input)
+        {
+            var item = await OwnItems()
+                .FirstOrDefaultAsync(c => c.Id == id);
+
+            if (item == null)
+            {
+                return NotFound();
+            }
+
+            if (!input.IsFavorite.HasValue)
+            {
+                return BadRequest(new
+                {
+                    message = "Geef een geldige favorietenstatus op."
+                });
+            }
+
+            item.IsFavorite = input.IsFavorite.Value;
+
+            try
+            {
+                await _context.SaveChangesAsync();
+
+                return Ok(new
+                {
+                    id = item.Id,
+                    isFavorite = item.IsFavorite
+                });
+            }
+            catch (DbUpdateException ex)
+            {
+                _logger.LogError(
+                    ex, "Fout bij het wijzigen van de favorietenstatus via API.");
+
+                return Problem(
+                    title: "De favorietenstatus kon niet worden opgeslagen.",
                     statusCode: 500);
             }
         }
@@ -415,6 +468,10 @@ namespace TheSilhouette.Controllers.Api
             item.Brand = input.Brand?.Trim();
             item.Size = input.Size?.Trim();
             item.Season = input.Season;
+            item.Style = string.IsNullOrWhiteSpace(input.Style)
+                ? null
+                : input.Style;
+            item.IsFavorite = input.IsFavorite;
             item.CategoryId = input.CategoryId;
         }
     }

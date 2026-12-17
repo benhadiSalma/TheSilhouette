@@ -37,6 +37,17 @@ namespace TheSilhouette.Models.ViewModels
         [Display(Name = "Season")]
         public string Season { get; set; } = "Alle seizoenen";
 
+        // Optionele stijl uit een vaste lijst.
+        [StringLength(30, ErrorMessage = "ValidationLength")]
+        [RegularExpression("^(Casual|Elegant|Sportief|Zakelijk|Klassiek|Streetwear)$",
+            ErrorMessage = "ValidationPattern")]
+        [Display(Name = "Style")]
+        public string? Style { get; set; }
+
+        // Markeert het kledingstuk als favoriet.
+        [Display(Name = "FavoriteLabel")]
+        public bool IsFavorite { get; set; }
+
         [Range(1, int.MaxValue,
             ErrorMessage = "SelectCategory")]
         [Display(Name = "Category")]

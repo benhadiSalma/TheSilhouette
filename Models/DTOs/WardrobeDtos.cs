@@ -38,6 +38,12 @@ namespace TheSilhouette.Models.DTOs
             "^(Lente|Zomer|Herfst|Winter|Alle seizoenen)$")]
         public string Season { get; set; } = "Alle seizoenen";
 
+        [StringLength(30)]
+        [RegularExpression("^(Casual|Elegant|Sportief|Zakelijk|Klassiek|Streetwear)$")]
+        public string? Style { get; set; }
+
+        public bool IsFavorite { get; set; }
+
         [Range(1, int.MaxValue)]
         public int CategoryId { get; set; }
     }
@@ -58,6 +64,10 @@ namespace TheSilhouette.Models.DTOs
         public string? Size { get; set; }
 
         public string Season { get; set; } = string.Empty;
+
+        public string? Style { get; set; }
+
+        public bool IsFavorite { get; set; }
 
         public int CategoryId { get; set; }
 

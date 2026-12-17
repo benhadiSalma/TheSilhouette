@@ -32,6 +32,15 @@ namespace TheSilhouette.Models
         [StringLength(500, ErrorMessage = "ValidationLength")]
         public string? ImageUrl { get; set; }
 
+        // Stijl van het kledingstuk (optioneel, vaste keuzelijst).
+        [StringLength(30, ErrorMessage = "ValidationLength")]
+        [RegularExpression("^(Casual|Elegant|Sportief|Zakelijk|Klassiek|Streetwear)$",
+            ErrorMessage = "ValidationPattern")]
+        public string? Style { get; set; }
+
+        // Geeft aan of het kledingstuk een favoriet is.
+        public bool IsFavorite { get; set; } = false;
+
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         // Verwijzing naar de kledingcategorie.
