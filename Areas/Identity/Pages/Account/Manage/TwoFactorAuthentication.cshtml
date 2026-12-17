@@ -1,0 +1,49 @@
+@page
+@model TheSilhouette.Areas.Identity.Pages.Account.Manage.AccountSecurityModel
+@using Microsoft.AspNetCore.Http.Features
+@{
+    ViewData["Title"] = T["AccountSecurityHeading"].Value;
+    Layout = "/Areas/Identity/Pages/Account/Manage/_Layout.cshtml";
+    var canTrack = HttpContext.Features.Get<ITrackingConsentFeature>()?.CanTrack ?? true;
+}
+<h3>@T["Account2faHeading"]</h3>
+<p class="text-muted">@T["Account2faIntro"]</p>
+@if (Model.BrowserForgotten)
+{
+    <div class="alert alert-success" role="status">@T["Account2faBrowserForgotten"]</div>
+}
+@if (!canTrack)
+{
+    <div class="alert alert-warning">@T["Account2faConsent"]</div>
+}
+else
+{
+    <p class="alert @(Model.IsEnabled ? "alert-success" : "alert-secondary")">@T[Model.IsEnabled ? "Account2faEnabled" : "Account2faDisabled"]</p>
+    @if (Model.IsEnabled)
+    {
+        <p>@T["Account2faRecoveryCount", Model.RecoveryCodesLeft]</p>
+        @if (Model.RecoveryCodesLeft <= 3)
+        {
+            <p class="alert alert-warning">@T["Account2faRecoveryWarning"]</p>
+        }
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            @if (Model.IsBrowserRemembered)
+            {
+                <form method="post" asp-page="./TwoFactorAuthentication" asp-antiforgery="true">
+                    <button class="btn btn-outline-dark" type="submit">@T["Account2faForgetBrowser"]</button>
+                </form>
+            }
+            <a asp-page="./Disable2fa" class="btn btn-outline-danger">@T["Account2faDisable"]</a>
+            <a asp-page="./GenerateRecoveryCodes" class="btn btn-outline-dark">@T["Account2faResetCodes"]</a>
+        </div>
+    }
+    <h4>@T["Account2faApp"]</h4>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a asp-page="./EnableAuthenticator" class="btn btn-dark">@T[Model.HasAuthenticator ? "Account2faSetupApp" : "Account2faAddApp"]</a>
+        @if (Model.HasAuthenticator)
+        {
+            <a asp-page="./ResetAuthenticator" class="btn btn-outline-danger">@T["Account2faResetApp"]</a>
+        }
+    </div>
+    <p class="text-muted small">@T["Account2faMobileNotice"]</p>
+}

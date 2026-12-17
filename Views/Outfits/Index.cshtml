@@ -14,42 +14,13 @@
     <div class="alert alert-danger" role="alert">@error</div>
 }
     <div id="outfitAjaxStatus" class="mb-3" data-favorites-only="@(favoritesOnly ? "true" : "false")" data-error="@T["FavoriteError"]" data-empty="@T["NoFavorites"]" role="status" aria-live="polite"></div>
-    <form asp-action="Index" method="get" class="ts-collection-filter row g-2 align-items-center">
+    <form id="outfitFilter" asp-action="Index" method="get" class="ts-collection-filter row g-2 align-items-center">
         <div class="col-md-5"><input type="search" name="search" value="@ViewBag.Search" class="form-control" aria-label="@T["Search"]" placeholder="@T["SearchOutfits"]" /></div>
         <div class="col-md-3"><div class="form-check"><input type="checkbox" id="favoritesOnly" name="favoritesOnly" value="true" checked="@favoritesOnly" class="form-check-input" /><label for="favoritesOnly" class="form-check-label">@T["FavoritesOnly"]</label></div></div>
-        <div class="col-md-4"><button type="submit" class="btn btn-dark">@T["Search"]</button> <a asp-action="Index" class="btn btn-outline-secondary">@T["Reset"]</a></div>
+        <div class="col-md-4"><button type="submit" class="btn btn-dark">@T["Search"]</button> <a id="outfitReset" asp-action="Index" class="btn btn-outline-secondary">@T["Reset"]</a></div>
     </form>
-    @if (!Model.Any())
-    {
-        <div class="ts-collection-empty"><h3>@T["NoOutfits"]</h3><p class="text-muted">@T["NoOutfitsDescription"]</p><a asp-action="Create" class="btn btn-dark">@T["AddOutfit"]</a></div>
-    }
-    else
-    {
-        <div class="ts-editorial-grid">
-        @foreach (var outfit in Model)
-        {
-            var ownItems = outfit.OutfitItems.Where(oi => oi.ClothingItem != null && oi.ClothingItem.UserId == outfit.UserId).OrderBy(oi => oi.ClothingItemId).ToList();
-            <article class="ts-editorial-look" data-outfit-card><div class="ts-look-frame">
-                <a class="ts-look-mosaic" asp-action="Details" asp-route-id="@outfit.Id" aria-label="@outfit.Name">
-                @if (ownItems.Count == 0) { <span class="ts-look-placeholder">@T["NoPhoto"]</span> }
-                @foreach (var link in ownItems.Take(4))
-                {
-                    var item = link.ClothingItem!;
-                    <div class="ts-look-tile">
-                    @if (!string.IsNullOrEmpty(item.ImageUrl))
-                    { <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })"  alt="@item.Name" loading="lazy" /> }
-                    else { <div class="ts-look-placeholder">@item.Name</div> }
-                    </div>
-                }
-                </a>
-                <div class="ts-look-caption"><div class="d-flex justify-content-between"><h2>@outfit.Name</h2>
-                    <form asp-action="ToggleFavorite" asp-route-id="@outfit.Id" method="post" data-ajax-favorite="true"><button type="submit" class="btn btn-sm @(outfit.IsFavorite ? "btn-danger" : "btn-outline-danger")" aria-label="@T["ToggleFavorite"]" aria-pressed="@(outfit.IsFavorite ? "true" : "false")">@(outfit.IsFavorite ? "♥" : "♡")</button></form>
-                </div><p class="text-muted">@(string.IsNullOrWhiteSpace(outfit.Occasion) ? T["NoOccasion"].Value : outfit.Occasion)</p><p>@T["ClothingCount", ownItems.Count]</p></div>
-                <div class="ts-piece-actions"><a asp-action="Details" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a> <a asp-action="Edit" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-primary">@T["Edit"]</a> <a asp-action="Delete" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a></div>
-            </div></article>
-        }
-        </div>
-    }
+    <div id="outfitSearchStatus" class="text-muted" data-loading="@T["Loading"]" data-updated="@T["ResultsUpdated"]" data-error="@T["ResultsError"]" role="status" aria-live="polite"></div>
+    <div id="outfitResults" aria-busy="false"><partial name="_OutfitResults" model="Model" /></div>
 </div>
 @section Scripts {
     <script src="~/js/outfits.js" asp-append-version="true"></script>

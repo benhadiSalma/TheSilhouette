@@ -1,0 +1,28 @@
+@page
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@{
+    ViewData["Title"] = T["AccountDataTitle"].Value;
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h1>@T["AccountDataTitle"]</h1>
+    <p>@T["AccountDataIntro"]</p>
+
+    <section class="mb-4" aria-labelledby="account-data-download">
+        <h2 id="account-data-download" class="h4">@T["AccountDataDownload"]</h2>
+        <p>@T["AccountDataDownloadInfo"]</p>
+        @* Hergebruik de beveiligde downloadactie van Identity. *@
+        <form asp-page="./DownloadPersonalData" method="post" asp-antiforgery="true">
+            <button type="submit" class="btn btn-dark">@T["AccountDataDownload"]</button>
+        </form>
+    </section>
+
+    <section class="mb-4" aria-labelledby="account-data-delete">
+        <h2 id="account-data-delete" class="h4">@T["AccountDataDelete"]</h2>
+        <p class="text-danger">@T["AccountDataDeleteWarning"]</p>
+        <a asp-page="./DeletePersonalData" class="btn btn-outline-danger">@T["AccountDataDelete"]</a>
+    </section>
+
+    <a asp-page="./Index" class="btn btn-outline-secondary">@T["AccountDataBack"]</a>
+</div>

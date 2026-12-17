@@ -1,6 +1,46 @@
 @{
-    ViewData["Title"] = T["Privacy"].Value;
+    ViewData["Title"] = T["PrivacyNoticeTitle"].Value;
 }
-<h1>@ViewData["Title"]</h1>
-
-<p>@T["PrivacyDescription"]</p>
+@* Privacy-informatie voor het onderwijsproject, via gedeelde taalresources. *@
+<article class="ts-overview" aria-labelledby="privacy-heading" style="max-width: 860px; margin-inline: auto;">
+    <header class="mb-4">
+        <p class="ts-overline">THE SILHOUETTE · PRIVACY</p>
+        <h1 id="privacy-heading">@T["PrivacyNoticeTitle"]</h1>
+        <p>@T["PrivacyNoticeIntro"]</p>
+    </header>
+    <section class="mb-4 p-4" aria-labelledby="privacy-account" style="background: var(--ts-studio-paper); border: 1px solid var(--ts-line);">
+        <h2 class="h4" id="privacy-account">@T["PrivacyNoticeAccountTitle"]</h2>
+        <p class="mb-0">@T["PrivacyNoticeAccountBody"]</p>
+    </section>
+    <section class="mb-4 p-4" aria-labelledby="privacy-wardrobe" style="background: var(--ts-studio-paper); border: 1px solid var(--ts-line);">
+        <h2 class="h4" id="privacy-wardrobe">@T["PrivacyNoticeWardrobeTitle"]</h2>
+        <p class="mb-0">@T["PrivacyNoticeWardrobeBody"]</p>
+    </section>
+    <section class="mb-4 p-4" aria-labelledby="privacy-lens" style="background: var(--ts-studio-paper); border: 1px solid var(--ts-line);">
+        <h2 class="h4" id="privacy-lens">@T["PrivacyNoticeLensTitle"]</h2>
+        <p class="mb-0">@T["PrivacyNoticeLensBody"]</p>
+    </section>
+    <section class="mb-4 p-4" aria-labelledby="privacy-search" style="background: var(--ts-studio-paper); border: 1px solid var(--ts-line);">
+        <h2 class="h4" id="privacy-search">@T["PrivacyNoticeSearchTitle"]</h2>
+        <p class="mb-0">@T["PrivacyNoticeSearchBody"]</p>
+    </section>
+    <section class="mb-4 p-4" aria-labelledby="privacy-preferences" style="background: var(--ts-studio-paper); border: 1px solid var(--ts-line);">
+        <h2 class="h4" id="privacy-preferences">@T["PrivacyNoticePreferencesTitle"]</h2>
+        <p class="mb-0">@T["PrivacyNoticePreferencesBody"]</p>
+    </section>
+    <section class="mb-4 p-4" aria-labelledby="privacy-security" style="background: var(--ts-studio-paper); border: 1px solid var(--ts-line);">
+        <h2 class="h4" id="privacy-security">@T["PrivacyNoticeSecurityTitle"]</h2>
+        <p class="mb-0">@T["PrivacyNoticeSecurityBody"]</p>
+    </section>
+    <section class="mb-4 p-4" aria-labelledby="privacy-control" style="background: var(--ts-studio-paper); border: 1px solid var(--ts-line);">
+        <h2 class="h4" id="privacy-control">@T["PrivacyNoticeControlTitle"]</h2>
+        <p class="mb-0">@T["PrivacyNoticeControlBody"]</p>
+    </section>
+    <section class="mb-4" aria-labelledby="privacy-providers">
+        <h2 class="h4" id="privacy-providers">@T["PrivacyNoticeProviders"]</h2>
+        <ul>
+            <li><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Google Gemini — API terms</a></li>
+            <li><a href="https://serpapi.com/privacy" target="_blank" rel="noopener noreferrer">SerpApi — Privacy policy</a></li>
+        </ul>
+    </section>
+</article>

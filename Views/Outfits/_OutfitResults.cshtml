@@ -1,0 +1,32 @@
+@model IEnumerable<TheSilhouette.Models.Outfit>
+    @if (!Model.Any())
+    {
+        <div class="ts-collection-empty"><h3>@T["NoOutfits"]</h3><p class="text-muted">@T["NoOutfitsDescription"]</p><a asp-action="Create" class="btn btn-dark">@T["AddOutfit"]</a></div>
+    }
+    else
+    {
+        <div class="ts-editorial-grid">
+        @foreach (var outfit in Model)
+        {
+            var ownItems = outfit.OutfitItems.Where(oi => oi.ClothingItem != null && oi.ClothingItem.UserId == outfit.UserId).OrderBy(oi => oi.ClothingItemId).ToList();
+            <article class="ts-editorial-look" data-outfit-card><div class="ts-look-frame">
+                <a class="ts-look-mosaic" asp-action="Details" asp-route-id="@outfit.Id" aria-label="@outfit.Name">
+                @if (ownItems.Count == 0) { <span class="ts-look-placeholder">@T["NoPhoto"]</span> }
+                @foreach (var link in ownItems.Take(4))
+                {
+                    var item = link.ClothingItem!;
+                    <div class="ts-look-tile">
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    { <img src="@Url.Action("Photo", "ClothingItems", new { id = item.Id })"  alt="@item.Name" loading="lazy" /> }
+                    else { <div class="ts-look-placeholder">@item.Name</div> }
+                    </div>
+                }
+                </a>
+                <div class="ts-look-caption"><div class="d-flex justify-content-between"><h2>@outfit.Name</h2>
+                    <form asp-action="ToggleFavorite" asp-route-id="@outfit.Id" method="post" data-ajax-favorite="true"><button type="submit" class="btn btn-sm @(outfit.IsFavorite ? "btn-danger" : "btn-outline-danger")" aria-label="@T["ToggleFavorite"]" aria-pressed="@(outfit.IsFavorite ? "true" : "false")">@(outfit.IsFavorite ? "♥" : "♡")</button></form>
+                </div><p class="text-muted">@(string.IsNullOrWhiteSpace(outfit.Occasion) ? T["NoOccasion"].Value : outfit.Occasion)</p><p>@T["ClothingCount", ownItems.Count]</p></div>
+                <div class="ts-piece-actions"><a asp-action="Details" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-dark">@T["Details"]</a> <a asp-action="Edit" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-primary">@T["Edit"]</a> <a asp-action="Delete" asp-route-id="@outfit.Id" class="btn btn-sm btn-outline-danger">@T["Delete"]</a></div>
+            </div></article>
+        }
+        </div>
+    }

@@ -77,6 +77,12 @@ namespace TheSilhouette.Controllers
                 .OrderByDescending(o => o.CreatedAt)
                 .ToListAsync();
 
+            // Geeft bij AJAX alleen de gefilterde resultaten terug.
+            if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+            {
+                return PartialView("_OutfitResults", outfits);
+            }
+
             return View(outfits);
         }
 

@@ -1,0 +1,22 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<TheSilhouette.SharedResource> AccountLabels
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    var current = ViewContext.RouteData.Values["page"]?.ToString();
+}
+<div class="container mt-4">
+    <h2>@AccountLabels["AccountSettingsHeading"]</h2>
+    <hr />
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <nav class="list-group" aria-label="@AccountLabels["AccountSettingsHeading"]">
+                <a asp-area="Identity" asp-page="/Account/Manage/Index" class="list-group-item list-group-item-action @(current == "/Account/Manage/Index" ? "active" : "")">@AccountLabels["Profile"]</a>
+                <a asp-area="Identity" asp-page="/Account/Manage/Email" class="list-group-item list-group-item-action @(current == "/Account/Manage/Email" ? "active" : "")">@AccountLabels["Email"]</a>
+                <a asp-area="Identity" asp-page="/Account/Manage/ChangePassword" class="list-group-item list-group-item-action @(current == "/Account/Manage/ChangePassword" ? "active" : "")">@AccountLabels["ChangePassword"]</a>
+            </nav>
+        </div>
+        <div class="col-lg-9">@RenderBody()</div>
+    </div>
+</div>
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

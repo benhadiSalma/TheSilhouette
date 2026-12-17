@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const status = document.getElementById("wardrobeStatus");
     const reset = document.getElementById("wardrobeReset");
     if (!form || !search || !category || !results || !status || !reset) return;
+    // Verberg de zoekknop alleen wanneer JavaScript actief is.
+    form.querySelector("button[type=submit]")?.classList.add("d-none");
     let timer, activeRequest, revision = 0;
     // Haalt enkel de gefilterde resultaten op.
     async function loadResults(requestRevision) {

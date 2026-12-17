@@ -35,3 +35,8 @@
 /* Houd witte tekst ook op lichte houtsoorten voldoende contrastrijk. */
 .ts-salon--account .ts-av-link{background:linear-gradient(110deg,#00000040,#00000028),var(--av-wood)}
 @media(min-width:768px){.ts-salon--account .ts-account-content .row>.col-md-3{flex:0 0 34%;width:34%}.ts-salon--account .ts-account-content .row>.col-md-9{flex:0 0 66%;width:66%}}
+
+/* Laat één beschikbare accountkaart de volledige breedte innemen. */
+.ts-av-links > .ts-av-link:only-child {
+    grid-column: 1 / -1;
+}

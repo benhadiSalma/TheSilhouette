@@ -948,4 +948,94 @@
   <data name="HelloUser" xml:space="preserve">
         <value>Bonjour, {0} !</value>
     </data>
+  <data name="PrivacyNoticeTitle" xml:space="preserve">
+    <value>Confidentialité et données</value>
+  </data>
+  <data name="PrivacyNoticeIntro" xml:space="preserve">
+    <value>Ta garde-robe, tes choix. Découvre comment TheSilhouette utilise tes données et comment Silhouette Lens traite les images.</value>
+  </data>
+  <data name="PrivacyNoticeProviders" xml:space="preserve">
+    <value>Informations des prestataires externes</value>
+  </data>
+  <data name="PrivacyNoticeAccountTitle" xml:space="preserve">
+    <value>Compte et données personnelles</value>
+  </data>
+  <data name="PrivacyNoticeAccountBody" xml:space="preserve">
+    <value>Lors de l’inscription, nous traitons ton nom, ton adresse e-mail, ta préférence linguistique et les données de ton compte pour gérer celui-ci, sécuriser la connexion et vérifier ton adresse e-mail. Les messages de confirmation passent par le service SMTP configuré. Les mots de passe sont hachés par ASP.NET Core Identity.</value>
+  </data>
+  <data name="PrivacyNoticeWardrobeTitle" xml:space="preserve">
+    <value>Ta garde-robe personnelle</value>
+  </data>
+  <data name="PrivacyNoticeWardrobeBody" xml:space="preserve">
+    <value>Les vêtements, tenues et favoris sont associés à ton compte dans la base de données. Les photos enregistrées sont conservées dans un dossier interne du serveur, hors du répertoire web public. L’application vérifie la propriété des vêtements et tenues personnels avant d’en autoriser l’accès. Tu peux modifier ou supprimer ces éléments.</value>
+  </data>
+  <data name="PrivacyNoticeLensTitle" xml:space="preserve">
+    <value>Silhouette Lens — Gemini</value>
+  </data>
+  <data name="PrivacyNoticeLensBody" xml:space="preserve">
+    <value>Lorsque tu acceptes une analyse, ton image est transmise à Google Gemini pour reconnaître les vêtements visibles. L’application ne conserve pas durablement cette photo dans le cadre de l’analyse. Le paramètre store=false désactive la conservation de l’état de l’interaction, mais ne garantit pas une suppression immédiate chez le prestataire externe. Privilégie les images sans visages ni autres données personnelles.</value>
+  </data>
+  <data name="PrivacyNoticeSearchTitle" xml:space="preserve">
+    <value>Recherche visuelle — SerpApi</value>
+  </data>
+  <data name="PrivacyNoticeSearchBody" xml:space="preserve">
+    <value>Si tu acceptes la recherche visuelle, le vêtement sélectionné est recadré dans ton navigateur. Le serveur transmet ce recadrage à SerpApi pour obtenir des résultats Google Lens. Les prestataires externes peuvent traiter ou conserver les images et données de recherche selon leurs conditions. Si tu ouvres une boutique ou un lien externe, les règles de ce site s’appliquent. Les résultats, prix et disponibilités ne sont pas garantis.</value>
+  </data>
+  <data name="PrivacyNoticePreferencesTitle" xml:space="preserve">
+    <value>Cookies et préférences</value>
+  </data>
+  <data name="PrivacyNoticePreferencesBody" xml:space="preserve">
+    <value>L’application utilise des cookies pour la connexion, la protection des formulaires et le choix de la langue. Ton navigateur peut également enregistrer localement les préférences de thème, de navigation et d’affichage. Tu peux effacer ces données du navigateur ; certaines préférences seront alors réinitialisées.</value>
+  </data>
+  <data name="PrivacyNoticeSecurityTitle" xml:space="preserve">
+    <value>Sécurité et journaux techniques</value>
+  </data>
+  <data name="PrivacyNoticeSecurityBody" xml:space="preserve">
+    <value>Les rôles, contrôles des comptes et contrôles de propriété limitent l’accès aux données. Les journaux techniques enregistrent notamment la méthode HTTP, le point de terminaison, le statut, la durée de traitement et un identifiant de requête afin de détecter les erreurs. Ne partage pas de données sensibles ou de photos pour lesquelles tu n’as pas d’autorisation.</value>
+  </data>
+  <data name="PrivacyNoticeControlTitle" xml:space="preserve">
+    <value>Gérer tes données</value>
+  </data>
+  <data name="PrivacyNoticeControlBody" xml:space="preserve">
+    <value>Tu peux modifier ton profil dans les paramètres du compte et supprimer les vêtements et tenues depuis ta garde-robe. Il s’agit d’un projet pédagogique. Avant une mise en service publique, le responsable du traitement, ses coordonnées, les durées de conservation et la procédure de demande relative aux données doivent être définis.</value>
+  </data>
+  <data name="AccountDataTitle" xml:space="preserve">
+    <value>Données personnelles</value>
+  </data>
+  <data name="AccountDataIntro" xml:space="preserve">
+    <value>Gérez les données de votre compte. Vous pouvez télécharger les données mises à disposition par Identity ou accéder à la page de suppression du compte.</value>
+  </data>
+  <data name="AccountDataDownload" xml:space="preserve">
+    <value>Télécharger mes données</value>
+  </data>
+  <data name="AccountDataDownloadInfo" xml:space="preserve">
+    <value>L’export standard contient les données personnelles mises à disposition par Identity. Il ne constitue pas un export complet de votre garde-robe, de vos tenues et de vos photos.</value>
+  </data>
+  <data name="AccountDataDelete" xml:space="preserve">
+    <value>Supprimer mon compte</value>
+  </data>
+  <data name="AccountDataDeleteWarning" xml:space="preserve">
+    <value>La suppression du compte est définitive lorsqu’elle a été effectuée avec succès. Vérifiez vos données avant de continuer.</value>
+  </data>
+  <data name="AccountDataBack" xml:space="preserve">
+    <value>Retour à mon profil</value>
+  </data>
+  <data name="AccountSettingsHeading" xml:space="preserve"><value>Paramètres du compte</value></data>
+  <data name="AccountSecurityHeading" xml:space="preserve"><value>Sécurité du compte</value></data>
+  <data name="Account2faHeading" xml:space="preserve"><value>Authentification à deux facteurs (2FA)</value></data>
+  <data name="Account2faIntro" xml:space="preserve"><value>Protégez votre compte avec un code de vérification supplémentaire.</value></data>
+  <data name="Account2faEnabled" xml:space="preserve"><value>L’authentification à deux facteurs est activée.</value></data>
+  <data name="Account2faDisabled" xml:space="preserve"><value>L’authentification à deux facteurs est désactivée.</value></data>
+  <data name="Account2faRecoveryCount" xml:space="preserve"><value>Codes de récupération restants : {0}.</value></data>
+  <data name="Account2faRecoveryWarning" xml:space="preserve"><value>Générez de nouveaux codes de récupération et conservez-les en lieu sûr.</value></data>
+  <data name="Account2faForgetBrowser" xml:space="preserve"><value>Oublier ce navigateur</value></data>
+  <data name="Account2faBrowserForgotten" xml:space="preserve"><value>Ce navigateur a été oublié. Un code de vérification sera demandé lors de la prochaine connexion.</value></data>
+  <data name="Account2faDisable" xml:space="preserve"><value>Désactiver la double authentification</value></data>
+  <data name="Account2faResetCodes" xml:space="preserve"><value>Renouveler les codes de récupération</value></data>
+  <data name="Account2faApp" xml:space="preserve"><value>Application d’authentification</value></data>
+  <data name="Account2faAddApp" xml:space="preserve"><value>Ajouter une application d’authentification</value></data>
+  <data name="Account2faSetupApp" xml:space="preserve"><value>Configurer l’application d’authentification</value></data>
+  <data name="Account2faResetApp" xml:space="preserve"><value>Réinitialiser l’application d’authentification</value></data>
+  <data name="Account2faConsent" xml:space="preserve"><value>Acceptez d’abord la politique de cookies avant de configurer la double authentification.</value></data>
+  <data name="Account2faMobileNotice" xml:space="preserve"><value>L’API mobile ne prend actuellement pas en charge la connexion avec la double authentification.</value></data>
 </root>
