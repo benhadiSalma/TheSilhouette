@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+<ItemGroup>
+  <Compile Include="..\Models\DTOs\WardrobeDtos.cs" Link="DTOs\WardrobeDtos.cs" />
+  <Compile Include="..\Models\DTOs\AuthDtos.cs" Link="DTOs\AuthDtos.cs" />
+</ItemGroup>
+
+</Project>

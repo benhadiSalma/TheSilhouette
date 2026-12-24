@@ -17,4 +17,9 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1" />
   </ItemGroup>
 
+<PropertyGroup>
+  <!-- De mobiele app en de gedeelde bibliotheek worden afzonderlijk gebouwd. -->
+  <DefaultItemExcludes>$(DefaultItemExcludes);TheSilhouette.Mobile/**;TheSilhouette.Shared/**</DefaultItemExcludes>
+</PropertyGroup>
+
 </Project>

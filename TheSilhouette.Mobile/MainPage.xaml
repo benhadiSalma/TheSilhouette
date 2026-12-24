@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TheSilhouette.Mobile.MainPage"
+             Title="Connexion">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="28,48"
+                             Spacing="12"
+                             MaximumWidthRequest="440">
+
+            <Label Text="The Silhouette"
+                   FontFamily="Georgia"
+                   FontSize="36" />
+
+            <Label Text="Connecte-toi à ton dressing."
+                   FontSize="18"
+                   Margin="0,0,0,16" />
+
+            <Label Text="Adresse e-mail" />
+            <Entry x:Name="EmailEntry"
+                   Keyboard="Email"
+                   Placeholder="nom@exemple.be"
+                   ClearButtonVisibility="WhileEditing" />
+
+            <Label Text="Mot de passe" />
+            <Entry x:Name="PasswordEntry"
+                   IsPassword="True" />
+
+            <Button x:Name="LoginButton"
+                    Text="Se connecter"
+                    Clicked="OnLoginClicked"
+                    Margin="0,12,0,0" />
+
+            <Label x:Name="StatusLabel" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
