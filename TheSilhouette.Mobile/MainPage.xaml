@@ -31,6 +31,9 @@
                     Text="Se connecter"
                     Clicked="OnLoginClicked"
                     Margin="0,12,0,0" />
+<Button x:Name="OfflineButton"
+        Text="Ouvrir mon dressing hors ligne"
+        Clicked="OnOfflineClicked" />
 
             <Label x:Name="StatusLabel" />
         </VerticalStackLayout>

@@ -58,6 +58,8 @@ public partial class MainPage : ContentPage
                 StatusLabel.Text = "L’API a répondu sans jeton de connexion.";
                 return;
             }
+// Bij een nieuwe sessie vervalt de verwijzing naar het vorige offline account.
+SecureStorage.Default.Remove("offline_account");
 
             // Bewaart het toegangstoken voor de volgende aanvraag naar de kleding-API.
             await SecureStorage.Default.SetAsync("access_token", session.AccessToken);
@@ -81,12 +83,31 @@ try
     // De gedeelde DTO zet de JSON-gegevens om in kledingstukken.
     var kledingstukken = await wardrobeResponse.Content.ReadFromJsonAsync<List<ClothingDto>>();
 
-    StatusLabel.Text = kledingstukken switch
-    {
-        null => "Connexion réussie. Réponse du dressing illisible.",
-        { Count: 0 } => "Connexion réussie. Ton dressing est vide.",
-        _ => "Mon dressing\n" + string.Join("\n", kledingstukken.Select(k => k.Name))
-    };
+    if (kledingstukken is null)
+{
+    StatusLabel.Text = "Connexion réussie. Réponse du dressing illisible.";
+    return;
+}
+
+StatusLabel.Text = string.Empty;
+try
+{
+    await WardrobeCache.SaveAsync(email, kledingstukken);
+// Onthoud het account pas nadat de lokale kopie succesvol is opgeslagen.
+await SecureStorage.Default.SetAsync("offline_account", email.Trim().ToUpperInvariant());
+}
+catch (Exception cacheError)
+{
+    // De online kledinglijst blijft beschikbaar als lokaal opslaan mislukt.
+    System.Diagnostics.Debug.WriteLine(
+        $"Opslaan van de kledingkast mislukt: {cacheError.GetType().Name}");
+
+    await DisplayAlertAsync(
+        "Mode hors ligne",
+        "Ton dressing est chargé, mais la sauvegarde sur cet appareil a échoué.",
+        "OK");
+}
+await Navigation.PushAsync(new WardrobePage(kledingstukken));
 }
 catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or JsonException)
 {
@@ -116,6 +137,48 @@ catch (Exception ex) when (ex is HttpRequestException or OperationCanceledExcept
             LoginButton.IsEnabled = true;
         }
     }
+private async void OnOfflineClicked(object? sender, EventArgs e)
+{
+    if (!LoginButton.IsEnabled)
+        return;
+
+    OfflineButton.IsEnabled = false;
+    LoginButton.IsEnabled = false;
+
+    try
+    {
+        // Gebruik het laatst aangemelde account op dit apparaat.
+        var account = await SecureStorage.Default.GetAsync("offline_account");
+        if (string.IsNullOrWhiteSpace(account))
+        {
+            StatusLabel.Text = "Connecte-toi une première fois en ligne pour enregistrer ton dressing.";
+            return;
+        }
+
+        var kledingstukken = await WardrobeCache.LoadAsync(account);
+        if (kledingstukken is null)
+        {
+            StatusLabel.Text = "Aucun dressing sauvegardé pour ce compte.";
+            return;
+        }
+
+        StatusLabel.Text = string.Empty;
+        await Navigation.PushAsync(new WardrobePage(kledingstukken)
+        {
+            Title = "Mon dressing · Hors ligne"
+        });
+    }
+    catch (Exception ex)
+    {
+        System.Diagnostics.Debug.WriteLine($"Offline lezen mislukt: {ex.GetType().Name}");
+        StatusLabel.Text = "Impossible d’ouvrir la sauvegarde sur cet appareil.";
+    }
+    finally
+    {
+        OfflineButton.IsEnabled = true;
+        LoginButton.IsEnabled = true;
+    }
+}
 
     private sealed record LoginResponse(string AccessToken);
 }
