@@ -9,6 +9,7 @@
 <ItemGroup>
   <Compile Include="..\Models\DTOs\WardrobeDtos.cs" Link="DTOs\WardrobeDtos.cs" />
   <Compile Include="..\Models\DTOs\AuthDtos.cs" Link="DTOs\AuthDtos.cs" />
+<Compile Include="..\Models\DTOs\OutfitDtos.cs" Link="DTOs\OutfitDtos.cs" />
 </ItemGroup>
 
 </Project>

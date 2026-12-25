@@ -107,7 +107,7 @@ catch (Exception cacheError)
         "Ton dressing est chargé, mais la sauvegarde sur cet appareil a échoué.",
         "OK");
 }
-await Navigation.PushAsync(new WardrobePage(kledingstukken));
+await Navigation.PushAsync(new WardrobePage(kledingstukken, Api, session.AccessToken, email));
 }
 catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or JsonException)
 {
@@ -163,10 +163,10 @@ private async void OnOfflineClicked(object? sender, EventArgs e)
         }
 
         StatusLabel.Text = string.Empty;
-        await Navigation.PushAsync(new WardrobePage(kledingstukken)
-        {
-            Title = "Mon dressing · Hors ligne"
-        });
+       await Navigation.PushAsync(new WardrobePage(kledingstukken, account)
+{
+    Title = "Mon dressing · Hors ligne"
+});
     }
     catch (Exception ex)
     {
